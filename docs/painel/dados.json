@@ -1,9 +1,9 @@
 {
- "atualizado": "29/11/2026 00:15",
+ "atualizado": "29/11/2026 15:52",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 24904,
+   "views_total": 24924,
    "videos": 71,
    "views_28d": 18247,
    "views_7d": 8680,
@@ -166,117 +166,12 @@
   },
   "vini_qa": {
    "seguidores": 1,
-   "views_total": 609,
+   "views_total": 611,
    "videos": 18,
-   "views_28d": 278,
-   "views_7d": 52,
-   "seguidores_28d": 1,
-   "dia": [
-    [
-     "2026-11-01",
-     0
-    ],
-    [
-     "2026-11-02",
-     80
-    ],
-    [
-     "2026-11-03",
-     10
-    ],
-    [
-     "2026-11-04",
-     11
-    ],
-    [
-     "2026-11-05",
-     4
-    ],
-    [
-     "2026-11-06",
-     35
-    ],
-    [
-     "2026-11-07",
-     1
-    ],
-    [
-     "2026-11-08",
-     0
-    ],
-    [
-     "2026-11-09",
-     30
-    ],
-    [
-     "2026-11-10",
-     7
-    ],
-    [
-     "2026-11-11",
-     7
-    ],
-    [
-     "2026-11-12",
-     5
-    ],
-    [
-     "2026-11-13",
-     16
-    ],
-    [
-     "2026-11-14",
-     5
-    ],
-    [
-     "2026-11-15",
-     1
-    ],
-    [
-     "2026-11-16",
-     11
-    ],
-    [
-     "2026-11-17",
-     2
-    ],
-    [
-     "2026-11-18",
-     1
-    ],
-    [
-     "2026-11-19",
-     0
-    ],
-    [
-     "2026-11-20",
-     8
-    ],
-    [
-     "2026-11-21",
-     1
-    ],
-    [
-     "2026-11-22",
-     0
-    ],
-    [
-     "2026-11-23",
-     23
-    ],
-    [
-     "2026-11-24",
-     3
-    ],
-    [
-     "2026-11-25",
-     11
-    ],
-    [
-     "2026-11-26",
-     6
-    ]
-   ],
+   "views_28d": 0,
+   "views_7d": 0,
+   "seguidores_28d": 0,
+   "dia": [],
    "top": [
     {
      "titulo": "O teste que todo iniciante esquece",
@@ -318,10 +213,10 @@
   },
   "tiktok": {
    "usuario": "MICROVERSO 🔬",
-   "seguidores": 125,
-   "curtidas": 989,
+   "seguidores": 124,
+   "curtidas": 990,
    "videos": 52,
-   "views_total": 6860,
+   "views_total": 6862,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -332,7 +227,7 @@
     {
      "titulo": "Você usa chaves todos os dias, mas já imaginou o que realmente acontece dentro de uma fech",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712457898051259669?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 169,
+     "views": 170,
      "likes": 12
     },
     {
