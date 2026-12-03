@@ -1,5 +1,5 @@
 {
- "data": "2026-12-02",
+ "data": "2026-12-03",
  "por_formato_12m": [
   {
    "creatorContentType": "creatorContentTypeUnspecified",
@@ -9,14 +9,14 @@
   },
   {
    "creatorContentType": "shorts",
-   "views": 24830,
-   "estimatedMinutesWatched": 10024,
+   "views": 24875,
+   "estimatedMinutesWatched": 10035,
    "subscribersGained": 132
   },
   {
    "creatorContentType": "videoOnDemand",
-   "views": 150,
-   "estimatedMinutesWatched": 376,
+   "views": 152,
+   "estimatedMinutesWatched": 377,
    "subscribersGained": 1
   }
  ],
@@ -29,24 +29,18 @@
   },
   {
    "creatorContentType": "shorts",
-   "views": 3482,
-   "estimatedMinutesWatched": 1261,
-   "subscribersGained": 28
+   "views": 2299,
+   "estimatedMinutesWatched": 900,
+   "subscribersGained": 17
   },
   {
    "creatorContentType": "videoOnDemand",
-   "views": 8,
-   "estimatedMinutesWatched": 8,
+   "views": 10,
+   "estimatedMinutesWatched": 9,
    "subscribersGained": 0
   }
  ],
  "dia_a_dia_28d": [
-  {
-   "day": "2026-11-04",
-   "views": 181,
-   "estimatedMinutesWatched": 127,
-   "subscribersGained": 1
-  },
   {
    "day": "2026-11-05",
    "views": 290,
@@ -187,7 +181,7 @@
   },
   {
    "day": "2026-11-28",
-   "views": 86,
+   "views": 84,
    "estimatedMinutesWatched": 35,
    "subscribersGained": 0
   },
@@ -196,33 +190,39 @@
    "views": 40,
    "estimatedMinutesWatched": 15,
    "subscribersGained": 0
+  },
+  {
+   "day": "2026-11-30",
+   "views": 49,
+   "estimatedMinutesWatched": 11,
+   "subscribersGained": 0
   }
  ],
  "origem_28d": [
   {
    "insightTrafficSourceType": "SHORTS",
-   "views": 14773,
-   "estimatedMinutesWatched": 5966
+   "views": 14672,
+   "estimatedMinutesWatched": 5875
   },
   {
    "insightTrafficSourceType": "YT_SEARCH",
-   "views": 1215,
-   "estimatedMinutesWatched": 315
+   "views": 1195,
+   "estimatedMinutesWatched": 301
   },
   {
    "insightTrafficSourceType": "YT_CHANNEL",
-   "views": 248,
+   "views": 249,
    "estimatedMinutesWatched": 143
   },
   {
    "insightTrafficSourceType": "SUBSCRIBER",
-   "views": 94,
-   "estimatedMinutesWatched": 38
+   "views": 85,
+   "estimatedMinutesWatched": 32
   },
   {
    "insightTrafficSourceType": "YT_OTHER_PAGE",
-   "views": 61,
-   "estimatedMinutesWatched": 35
+   "views": 59,
+   "estimatedMinutesWatched": 33
   },
   {
    "insightTrafficSourceType": "RELATED_VIDEO",
@@ -236,17 +236,12 @@
   },
   {
    "insightTrafficSourceType": "NOTIFICATION",
-   "views": 13,
-   "estimatedMinutesWatched": 4
+   "views": 11,
+   "estimatedMinutesWatched": 3
   },
   {
    "insightTrafficSourceType": "PLAYLIST",
-   "views": 2,
-   "estimatedMinutesWatched": 0
-  },
-  {
-   "insightTrafficSourceType": "NO_LINK_OTHER",
-   "views": 1,
+   "views": 3,
    "estimatedMinutesWatched": 0
   },
   {
@@ -257,6 +252,11 @@
   {
    "insightTrafficSourceType": "SOUND_PAGE",
    "views": 1,
+   "estimatedMinutesWatched": 0
+  },
+  {
+   "insightTrafficSourceType": "NO_LINK_OTHER",
+   "views": 0,
    "estimatedMinutesWatched": 0
   }
  ],
@@ -302,10 +302,6 @@
    "views": 4
   },
   {
-   "insightTrafficSourceDetail": "itapemirim",
-   "views": 4
-  },
-  {
    "insightTrafficSourceDetail": "pan am",
    "views": 4
   },
@@ -319,6 +315,10 @@
   },
   {
    "insightTrafficSourceDetail": "chaminé",
+   "views": 3
+  },
+  {
+   "insightTrafficSourceDetail": "itapemirim",
    "views": 3
   },
   {
@@ -365,10 +365,10 @@
  "videos_28d": [
   {
    "video": "NiQ_aBHYmAo",
-   "views": 2070,
-   "estimatedMinutesWatched": 661,
+   "views": 2075,
+   "estimatedMinutesWatched": 662,
    "averageViewDuration": 41,
-   "averageViewPercentage": 67.75,
+   "averageViewPercentage": 67.72,
    "subscribersGained": 6,
    "likes": 49,
    "comments": 0,
@@ -420,12 +420,12 @@
   },
   {
    "video": "BwyJ6oMJ7v4",
-   "views": 1064,
-   "estimatedMinutesWatched": 437,
+   "views": 1089,
+   "estimatedMinutesWatched": 446,
    "averageViewDuration": 36,
-   "averageViewPercentage": 43.09,
+   "averageViewPercentage": 42.71,
    "subscribersGained": 9,
-   "likes": 38,
+   "likes": 39,
    "comments": 0,
    "shares": 0
   },
@@ -497,7 +497,7 @@
   },
   {
    "video": "YkIz5RnrYAU",
-   "views": 298,
+   "views": 300,
    "estimatedMinutesWatched": 50,
    "averageViewDuration": 29,
    "averageViewPercentage": 42.08,
@@ -530,7 +530,7 @@
   },
   {
    "video": "SAxmPtxl-mE",
-   "views": 255,
+   "views": 256,
    "estimatedMinutesWatched": 79,
    "averageViewDuration": 50,
    "averageViewPercentage": 64.56,
@@ -541,7 +541,7 @@
   },
   {
    "video": "lVQGKtY21Aw",
-   "views": 197,
+   "views": 198,
    "estimatedMinutesWatched": 49,
    "averageViewDuration": 42,
    "averageViewPercentage": 51.35999999999999,
@@ -563,36 +563,25 @@
   },
   {
    "video": "2bKwMEzu16U",
-   "views": 135,
-   "estimatedMinutesWatched": 66,
-   "averageViewDuration": 60,
-   "averageViewPercentage": 39.37,
+   "views": 120,
+   "estimatedMinutesWatched": 55,
+   "averageViewDuration": 56,
+   "averageViewPercentage": 36.79,
    "subscribersGained": 0,
-   "likes": 4,
+   "likes": 2,
    "comments": 0,
-   "shares": 0
-  },
-  {
-   "video": "sq4YHBVtMdY",
-   "views": 125,
-   "estimatedMinutesWatched": 103,
-   "averageViewDuration": 99,
-   "averageViewPercentage": 92.69,
-   "subscribersGained": 1,
-   "likes": 11,
-   "comments": 1,
    "shares": 0
   },
   {
    "video": "PSEeDLDb7PA",
-   "views": 109,
-   "estimatedMinutesWatched": 44,
-   "averageViewDuration": 45,
-   "averageViewPercentage": 46.25,
+   "views": 73,
+   "estimatedMinutesWatched": 25,
+   "averageViewDuration": 42,
+   "averageViewPercentage": 43.36,
    "subscribersGained": 0,
-   "likes": 2,
+   "likes": 1,
    "comments": 0,
-   "shares": 1
+   "shares": 0
   },
   {
    "video": "ulAgMGaatoE",
@@ -618,7 +607,7 @@
   },
   {
    "video": "SHDhtV9NY6Q",
-   "views": 63,
+   "views": 66,
    "estimatedMinutesWatched": 17,
    "averageViewDuration": 35,
    "averageViewPercentage": 48.26,
@@ -639,19 +628,8 @@
    "shares": 0
   },
   {
-   "video": "ClsF6r4QR2g",
-   "views": 50,
-   "estimatedMinutesWatched": 12,
-   "averageViewDuration": 40,
-   "averageViewPercentage": 37.5,
-   "subscribersGained": 1,
-   "likes": 3,
-   "comments": 1,
-   "shares": 1
-  },
-  {
    "video": "SwLsOWxYOCE",
-   "views": 47,
+   "views": 49,
    "estimatedMinutesWatched": 13,
    "averageViewDuration": 53,
    "averageViewPercentage": 67.09,
@@ -661,8 +639,19 @@
    "shares": 0
   },
   {
+   "video": "ClsF6r4QR2g",
+   "views": 41,
+   "estimatedMinutesWatched": 10,
+   "averageViewDuration": 38,
+   "averageViewPercentage": 35.96,
+   "subscribersGained": 1,
+   "likes": 2,
+   "comments": 0,
+   "shares": 1
+  },
+  {
    "video": "j0suqUVjg3Y",
-   "views": 40,
+   "views": 41,
    "estimatedMinutesWatched": 7,
    "averageViewDuration": 25,
    "averageViewPercentage": 32.15,
@@ -694,26 +683,26 @@
    "shares": 0
   },
   {
+   "video": "sq4YHBVtMdY",
+   "views": 23,
+   "estimatedMinutesWatched": 13,
+   "averageViewDuration": 59,
+   "averageViewPercentage": 55.50000000000001,
+   "subscribersGained": 0,
+   "likes": 4,
+   "comments": 0,
+   "shares": 0
+  },
+  {
    "video": "dz3i8jILjBA",
-   "views": 22,
-   "estimatedMinutesWatched": 5,
-   "averageViewDuration": 33,
-   "averageViewPercentage": 72.21,
+   "views": 20,
+   "estimatedMinutesWatched": 4,
+   "averageViewDuration": 32,
+   "averageViewPercentage": 69.64,
    "subscribersGained": 0,
    "likes": 1,
    "comments": 0,
    "shares": 1
-  },
-  {
-   "video": "7enHVaVNTOI",
-   "views": 18,
-   "estimatedMinutesWatched": 10,
-   "averageViewDuration": 68,
-   "averageViewPercentage": 92.69,
-   "subscribersGained": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0
   },
   {
    "video": "-GZbd2Z6gak",
@@ -727,22 +716,22 @@
    "shares": 0
   },
   {
-   "video": "4WuKNxpR188",
-   "views": 17,
-   "estimatedMinutesWatched": 9,
-   "averageViewDuration": 136,
-   "averageViewPercentage": 31.15,
+   "video": "7enHVaVNTOI",
+   "views": 16,
+   "estimatedMinutesWatched": 10,
+   "averageViewDuration": 68,
+   "averageViewPercentage": 92.69,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
    "shares": 0
   },
   {
-   "video": "_aYquXLalP0",
-   "views": 15,
-   "estimatedMinutesWatched": 5,
-   "averageViewDuration": 47,
-   "averageViewPercentage": 56.25,
+   "video": "4WuKNxpR188",
+   "views": 14,
+   "estimatedMinutesWatched": 9,
+   "averageViewDuration": 136,
+   "averageViewPercentage": 31.15,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -760,11 +749,33 @@
    "shares": 0
   },
   {
+   "video": "_aYquXLalP0",
+   "views": 12,
+   "estimatedMinutesWatched": 3,
+   "averageViewDuration": 44,
+   "averageViewPercentage": 52.68999999999999,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  {
    "video": "7JO3W7TzrME",
    "views": 11,
    "estimatedMinutesWatched": 1,
    "averageViewDuration": 26,
    "averageViewPercentage": 44.71,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  {
+   "video": "_EvPaiyk3nU",
+   "views": 10,
+   "estimatedMinutesWatched": 1,
+   "averageViewDuration": 25,
+   "averageViewPercentage": 4.43,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -793,17 +804,6 @@
    "shares": 0
   },
   {
-   "video": "_EvPaiyk3nU",
-   "views": 9,
-   "estimatedMinutesWatched": 1,
-   "averageViewDuration": 32,
-   "averageViewPercentage": 5.52,
-   "subscribersGained": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0
-  },
-  {
    "video": "9awKfkEdKH4",
    "views": 8,
    "estimatedMinutesWatched": 0,
@@ -815,22 +815,11 @@
    "shares": 0
   },
   {
-   "video": "V0QI5BH5mmo",
+   "video": "sdWbo_dK2oE",
    "views": 8,
-   "estimatedMinutesWatched": 3,
-   "averageViewDuration": 46,
-   "averageViewPercentage": 63.470000000000006,
-   "subscribersGained": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0
-  },
-  {
-   "video": "3e-eXXCL27s",
-   "views": 6,
    "estimatedMinutesWatched": 1,
-   "averageViewDuration": 22,
-   "averageViewPercentage": 4.6,
+   "averageViewDuration": 19,
+   "averageViewPercentage": 57.00999999999999,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -848,22 +837,22 @@
    "shares": 0
   },
   {
-   "video": "sdWbo_dK2oE",
+   "video": "V0QI5BH5mmo",
    "views": 5,
-   "estimatedMinutesWatched": 1,
-   "averageViewDuration": 35,
-   "averageViewPercentage": 103.58000000000001,
+   "estimatedMinutesWatched": 2,
+   "averageViewDuration": 51,
+   "averageViewPercentage": 70.93,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
    "shares": 0
   },
   {
-   "video": "yNJZLs2KTh8",
-   "views": 5,
-   "estimatedMinutesWatched": 3,
-   "averageViewDuration": 64,
-   "averageViewPercentage": 96.56,
+   "video": "3e-eXXCL27s",
+   "views": 4,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 4.16,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -897,6 +886,17 @@
    "estimatedMinutesWatched": 0,
    "averageViewDuration": 15,
    "averageViewPercentage": 31.679999999999996,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  {
+   "video": "yNJZLs2KTh8",
+   "views": 4,
+   "estimatedMinutesWatched": 3,
+   "averageViewDuration": 94,
+   "averageViewPercentage": 141.04,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -2192,12 +2192,100 @@
   }
  },
  "canal": {
-  "viewCount": "25010",
+  "viewCount": "25057",
   "subscriberCount": "118",
   "hiddenSubscriberCount": false,
   "videoCount": "71"
  },
  "todos_os_videos": [
+  {
+   "id": "NiQ_aBHYmAo",
+   "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
+   "publicado": "2026-11-19T23:53:34Z",
+   "duracao": "PT1M1S",
+   "status": "public",
+   "agendado": null,
+   "views": 2093,
+   "likes": 49,
+   "comentarios": 0
+  },
+  {
+   "id": "ISnXOgL8j5k",
+   "titulo": "🤯 Como a BORRACHA faz o lápis DESAPARECER? ✏️ #Shorts",
+   "publicado": "2026-11-23T12:45:19Z",
+   "duracao": "PT1M6S",
+   "status": "public",
+   "agendado": null,
+   "views": 2019,
+   "likes": 107,
+   "comentarios": 3
+  },
+  {
+   "id": "2bKwMEzu16U",
+   "titulo": "Bombril: a marca que virou sinônimo de lã de aço — O Custo de Ser Gigante EP. 09",
+   "publicado": "2026-11-02T14:25:42Z",
+   "duracao": "PT2M33S",
+   "status": "public",
+   "agendado": null,
+   "views": 1441,
+   "likes": 68,
+   "comentarios": 2
+  },
+  {
+   "id": "PSEeDLDb7PA",
+   "titulo": "A gambiarra que transformou a Havaianas em ícone mundial 🩴",
+   "publicado": "2026-11-01T14:37:24Z",
+   "duracao": "PT1M39S",
+   "status": "public",
+   "agendado": null,
+   "views": 1346,
+   "likes": 65,
+   "comentarios": 7
+  },
+  {
+   "id": "_eMUNaCDaF8",
+   "titulo": "🍿 A EXPLOSÃO escondida dentro da PIPOCA! 🤯 #Shorts",
+   "publicado": "2026-11-20T13:43:01Z",
+   "duracao": "PT1M6S",
+   "status": "public",
+   "agendado": null,
+   "views": 1275,
+   "likes": 94,
+   "comentarios": 0
+  },
+  {
+   "id": "YhyXwYqZm8s",
+   "titulo": "🧅 A ARMA INVISÍVEL que faz você CHORAR! 😱 #Shorts",
+   "publicado": "2026-11-22T13:53:18Z",
+   "duracao": "PT1M5S",
+   "status": "public",
+   "agendado": null,
+   "views": 1274,
+   "likes": 87,
+   "comentarios": 0
+  },
+  {
+   "id": "t8W991jJeOo",
+   "titulo": "A Lego quase faliu com o brinquedo mais famoso do mundo | A Jogada que Mudou Tudo EP. 07",
+   "publicado": "2026-11-11T14:07:25Z",
+   "duracao": "PT1M17S",
+   "status": "public",
+   "agendado": null,
+   "views": 1262,
+   "likes": 33,
+   "comentarios": 1
+  },
+  {
+   "id": "BwyJ6oMJ7v4",
+   "titulo": "Como um bastão BRILHA sem bateria nem fogo? 🟢 #Shorts",
+   "publicado": "2026-11-27T14:59:02Z",
+   "duracao": "PT1M25S",
+   "status": "public",
+   "agendado": null,
+   "views": 1091,
+   "likes": 39,
+   "comentarios": 0
+  },
   {
    "id": "sdWbo_dK2oE",
    "titulo": "Essa pasta de dente vendia o dobro da Colgate #shorts",
@@ -2208,6 +2296,83 @@
    "views": 1067,
    "likes": 9,
    "comentarios": 1
+  },
+  {
+   "id": "kead0wOtMM4",
+   "titulo": "A Gradiente registrou o nome iPhone antes da Apple | O Custo de Ser Gigante EP. 12",
+   "publicado": "2026-11-08T13:48:31Z",
+   "duracao": "PT1M13S",
+   "status": "public",
+   "agendado": null,
+   "views": 1057,
+   "likes": 34,
+   "comentarios": 0
+  },
+  {
+   "id": "XUB1NyKHRt0",
+   "titulo": "Como o detergente consegue remover a gordura? #Shorts",
+   "publicado": "2026-11-25T09:33:28Z",
+   "duracao": "PT1M9S",
+   "status": "public",
+   "agendado": null,
+   "views": 1044,
+   "likes": 57,
+   "comentarios": 0
+  },
+  {
+   "id": "Kvl9tw1syYs",
+   "titulo": "Como uma chave consegue abrir uma fechadura? #Shorts",
+   "publicado": "2026-11-26T12:07:22Z",
+   "duracao": "PT1M15S",
+   "status": "public",
+   "agendado": null,
+   "views": 1010,
+   "likes": 41,
+   "comentarios": 1
+  },
+  {
+   "id": "tvcOdzJZ3ZI",
+   "titulo": "🤯 O EXÉRCITO INVISÍVEL escondido no VELCRO! #Shorts",
+   "publicado": "2026-11-21T14:18:33Z",
+   "duracao": "PT1M19S",
+   "status": "public",
+   "agendado": null,
+   "views": 801,
+   "likes": 49,
+   "comentarios": 0
+  },
+  {
+   "id": "xQAsC7S2KO8",
+   "titulo": "Banco Master: parte 1 de 4 #shorts",
+   "publicado": "2026-10-14T11:00:27Z",
+   "duracao": "PT1M41S",
+   "status": "public",
+   "agendado": null,
+   "views": 715,
+   "likes": 41,
+   "comentarios": 2
+  },
+  {
+   "id": "ciVFjVI4oPs",
+   "titulo": "93 mil pessoas reservaram voo para a Lua com a Pan Am | O Custo de Ser Gigante EP. 16",
+   "publicado": "2026-11-16T16:14:44Z",
+   "duracao": "PT1M22S",
+   "status": "public",
+   "agendado": null,
+   "views": 612,
+   "likes": 25,
+   "comentarios": 0
+  },
+  {
+   "id": "UrTUaUWMFDU",
+   "titulo": "A Nintendo começou vendendo baralho em 1889 | A Jogada que Mudou Tudo EP. 05",
+   "publicado": "2026-11-07T13:56:43Z",
+   "duracao": "PT1M22S",
+   "status": "public",
+   "agendado": null,
+   "views": 470,
+   "likes": 24,
+   "comentarios": 0
   },
   {
    "id": "KwwgU40ljtE",
@@ -2232,6 +2397,17 @@
    "comentarios": 0
   },
   {
+   "id": "dz3i8jILjBA",
+   "titulo": "A Colgate pagou US$ 1 bilhão pra sumir com essa marca #shorts",
+   "publicado": "2026-10-18T00:04:28Z",
+   "duracao": "PT46S",
+   "status": "public",
+   "agendado": null,
+   "views": 320,
+   "likes": 12,
+   "comentarios": 1
+  },
+  {
    "id": "9sKzFjE6KYs",
    "titulo": "7/7 O verdadeiro custo da WeWork",
    "publicado": "2026-10-11T19:35:17Z",
@@ -2240,6 +2416,17 @@
    "agendado": null,
    "views": 313,
    "likes": 6,
+   "comentarios": 0
+  },
+  {
+   "id": "YkIz5RnrYAU",
+   "titulo": "A Cacau Show começou com uma encomenda impossível | A Jogada que Mudou Tudo EP. 08",
+   "publicado": "2026-11-13T14:06:16Z",
+   "duracao": "PT1M11S",
+   "status": "public",
+   "agendado": null,
+   "views": 302,
+   "likes": 10,
    "comentarios": 0
   },
   {
@@ -2254,6 +2441,50 @@
    "comentarios": 0
   },
   {
+   "id": "pZeBFwy__aI",
+   "titulo": "O verdadeiro negócio do McDonald's não é hambúrguer | A Jogada que Mudou Tudo EP. 04",
+   "publicado": "2026-11-05T14:10:02Z",
+   "duracao": "PT1M14S",
+   "status": "public",
+   "agendado": null,
+   "views": 281,
+   "likes": 28,
+   "comentarios": 3
+  },
+  {
+   "id": "ClsF6r4QR2g",
+   "titulo": "A loja virtual que o Magazine Luiza criou em 1992 — antes da internet dominar | EP. 03",
+   "publicado": "2026-11-03T14:05:22Z",
+   "duracao": "PT1M47S",
+   "status": "public",
+   "agendado": null,
+   "views": 280,
+   "likes": 17,
+   "comentarios": 1
+  },
+  {
+   "id": "SAxmPtxl-mE",
+   "titulo": "A Bauducco começou com um italiano que veio cobrar uma dívida | A Jogada que Mudou Tudo EP. 09",
+   "publicado": "2026-11-15T15:39:48Z",
+   "duracao": "PT1M18S",
+   "status": "public",
+   "agendado": null,
+   "views": 263,
+   "likes": 6,
+   "comentarios": 1
+  },
+  {
+   "id": "hordL_nqCMc",
+   "titulo": "📱 Como a TELA do celular sabe ONDE você tocou? 🤯 #Shorts",
+   "publicado": "2026-11-24T10:53:46Z",
+   "duracao": "PT1M8S",
+   "status": "public",
+   "agendado": null,
+   "views": 259,
+   "likes": 8,
+   "comentarios": 0
+  },
+  {
    "id": "RaLw0BDDX1U",
    "titulo": "46 mil pessoas perderam o voo de Natal no mesmo dia",
    "publicado": "2026-10-11T23:12:20Z",
@@ -2263,6 +2494,28 @@
    "views": 245,
    "likes": 6,
    "comentarios": 1
+  },
+  {
+   "id": "lLjZTTWAyXI",
+   "titulo": "RICARDO ELETRO: como uma gigante do varejo perdeu tudo? | EP.08",
+   "publicado": "2026-10-31T15:58:37Z",
+   "duracao": "PT1M31S",
+   "status": "public",
+   "agendado": null,
+   "views": 234,
+   "likes": 21,
+   "comentarios": 0
+  },
+  {
+   "id": "9awKfkEdKH4",
+   "titulo": "A Varig foi arrematada por US$ 24 milhões. Menos de 1 ano depois, até US$ 320 milhões #shorts",
+   "publicado": "2026-10-24T21:00:30Z",
+   "duracao": "PT1M14S",
+   "status": "public",
+   "agendado": null,
+   "views": 225,
+   "likes": 8,
+   "comentarios": 0
   },
   {
    "id": "FuuRBCl6ozY",
@@ -2276,6 +2529,17 @@
    "comentarios": 0
   },
   {
+   "id": "lVQGKtY21Aw",
+   "titulo": "O Post-it nasceu de uma cola que deu errado | A Jogada que Mudou Tudo EP. 06",
+   "publicado": "2026-11-09T14:18:06Z",
+   "duracao": "PT1M22S",
+   "status": "public",
+   "agendado": null,
+   "views": 199,
+   "likes": 8,
+   "comentarios": 2
+  },
+  {
    "id": "z6dXgM3pY_c",
    "titulo": "1,6 milhão de pessoas no mesmo banco. E ele quebrou. #shorts",
    "publicado": "2026-10-13T15:16:40Z",
@@ -2287,6 +2551,72 @@
    "comentarios": 2
   },
   {
+   "id": "2dxf1dO_zcU",
+   "titulo": "Preso no aeroporto no dia em que o banco ia ser vendido #shorts",
+   "publicado": "2026-10-17T21:00:32Z",
+   "duracao": "PT29S",
+   "status": "public",
+   "agendado": null,
+   "views": 159,
+   "likes": 2,
+   "comentarios": 1
+  },
+  {
+   "id": "BINMGZPYx1c",
+   "titulo": "A Xerox inventou o futuro e deixou a Apple levar | O Custo de Ser Gigante EP. 11",
+   "publicado": "2026-11-06T13:23:30Z",
+   "duracao": "PT1M19S",
+   "status": "public",
+   "agendado": null,
+   "views": 158,
+   "likes": 6,
+   "comentarios": 1
+  },
+  {
+   "id": "uHUtM940Ue0",
+   "titulo": "A Nokia Não Ignorou o Smartphone — Então Por Que Ela Perdeu?",
+   "publicado": "2026-10-25T16:56:17Z",
+   "duracao": "PT46S",
+   "status": "public",
+   "agendado": null,
+   "views": 145,
+   "likes": 6,
+   "comentarios": 0
+  },
+  {
+   "id": "-GZbd2Z6gak",
+   "titulo": "Brahma e Antarctica viraram uma só e ficaram com 3 de cada 4 cervejas do Brasil #shorts",
+   "publicado": "2026-10-21T21:00:28Z",
+   "duracao": "PT1M9S",
+   "status": "public",
+   "agendado": null,
+   "views": 142,
+   "likes": 4,
+   "comentarios": 0
+  },
+  {
+   "id": "sq4YHBVtMdY",
+   "titulo": "O Mappin já foi símbolo do varejo brasileiro. Até quebrar | O Custo de Ser Gigante EP. 10",
+   "publicado": "2026-11-04T13:43:33Z",
+   "duracao": "PT1M47S",
+   "status": "public",
+   "agendado": null,
+   "views": 127,
+   "likes": 11,
+   "comentarios": 1
+  },
+  {
+   "id": "7JO3W7TzrME",
+   "titulo": "A Saraiva tinha mais de 100 lojas. Em 2023, fechou as últimas 5.",
+   "publicado": "2026-10-28T18:48:19Z",
+   "duracao": "PT1M",
+   "status": "public",
+   "agendado": null,
+   "views": 99,
+   "likes": 1,
+   "comentarios": 0
+  },
+  {
    "id": "bLlZo9T-tO8",
    "titulo": "5/7 Como US$ 47 bilhões viraram cerca de US$ 8 bilhões",
    "publicado": "2026-10-11T19:34:16Z",
@@ -2295,6 +2625,50 @@
    "agendado": null,
    "views": 91,
    "likes": 2,
+   "comentarios": 0
+  },
+  {
+   "id": "_aYquXLalP0",
+   "titulo": "Kolynos vendia o dobro da Colgate. Então ela sumiu (parte 1) #shorts",
+   "publicado": "2026-10-18T11:00:20Z",
+   "duracao": "PT1M25S",
+   "status": "public",
+   "agendado": null,
+   "views": 80,
+   "likes": 1,
+   "comentarios": 1
+  },
+  {
+   "id": "ulAgMGaatoE",
+   "titulo": "A Coca-Cola vendia 9 copos por dia no primeiro ano | A Jogada que Mudou Tudo EP. 10",
+   "publicado": "2026-11-17T17:38:20Z",
+   "duracao": "PT1M18S",
+   "status": "public",
+   "agendado": null,
+   "views": 74,
+   "likes": 4,
+   "comentarios": 0
+  },
+  {
+   "id": "SHDhtV9NY6Q",
+   "titulo": "A Motorola inventou o celular… e foi vendida por menos de 1/4 do que valia",
+   "publicado": "2026-11-18T14:04:26Z",
+   "duracao": "PT1M14S",
+   "status": "public",
+   "agendado": null,
+   "views": 68,
+   "likes": 2,
+   "comentarios": 0
+  },
+  {
+   "id": "zpGHBfxYYGM",
+   "titulo": "A Atari enterrou caminhões de videogames no deserto | O Custo de Ser Gigante EP. 13",
+   "publicado": "2026-11-10T14:42:13Z",
+   "duracao": "PT1M19S",
+   "status": "public",
+   "agendado": null,
+   "views": 67,
+   "likes": 1,
    "comentarios": 0
   },
   {
@@ -2309,6 +2683,72 @@
    "comentarios": 0
   },
   {
+   "id": "Po7fZ2-6vNg",
+   "titulo": "Banco Master: parte 2 de 4 #shorts",
+   "publicado": "2026-10-15T11:00:42Z",
+   "duracao": "PT2M18S",
+   "status": "public",
+   "agendado": null,
+   "views": 56,
+   "likes": 6,
+   "comentarios": 1
+  },
+  {
+   "id": "u_n01fzotFM",
+   "titulo": "Esse CDB pagava 140% do CDI. Era bom demais. #shorts",
+   "publicado": "2026-10-14T21:00:32Z",
+   "duracao": "PT29S",
+   "status": "public",
+   "agendado": null,
+   "views": 54,
+   "likes": 1,
+   "comentarios": 1
+  },
+  {
+   "id": "FHltNOMCClI",
+   "titulo": "Banco Master: parte 3 de 4 #shorts",
+   "publicado": "2026-10-16T11:00:18Z",
+   "duracao": "PT2M33S",
+   "status": "public",
+   "agendado": null,
+   "views": 53,
+   "likes": 5,
+   "comentarios": 1
+  },
+  {
+   "id": "f_-IeWHhPig",
+   "titulo": "Eu embalei seu bombom por 30 anos 🍫 #shorts",
+   "publicado": "2026-11-16T12:51:36Z",
+   "duracao": "PT1M5S",
+   "status": "public",
+   "agendado": null,
+   "views": 52,
+   "likes": 3,
+   "comentarios": 0
+  },
+  {
+   "id": "SwLsOWxYOCE",
+   "titulo": "O Yahoo recusou comprar o Google por US$ 1 milhão | O Custo de Ser Gigante EP. 14",
+   "publicado": "2026-11-12T14:09:44Z",
+   "duracao": "PT1M19S",
+   "status": "public",
+   "agendado": null,
+   "views": 49,
+   "likes": 1,
+   "comentarios": 1
+  },
+  {
+   "id": "cl7saCSReIk",
+   "titulo": "A Microsoft pagou US$ 8,5 bilhões pelo Skype. 14 anos depois, acabou.",
+   "publicado": "2026-10-27T15:45:42Z",
+   "duracao": "PT49S",
+   "status": "public",
+   "agendado": null,
+   "views": 48,
+   "likes": 2,
+   "comentarios": 2
+  },
+  {
    "id": "3e-eXXCL27s",
    "titulo": "BANCO MASTER: O Que Aconteceu e Quem Vai Pagar a Conta de R$ 41 Bilhões",
    "publicado": "2026-10-13T15:00:05Z",
@@ -2318,6 +2758,83 @@
    "views": 45,
    "likes": 2,
    "comentarios": 3
+  },
+  {
+   "id": "xhA47M-Ueq8",
+   "titulo": "A Sadia perdeu R$ 2,5 bilhões apostando no dólar. Meses depois, se juntou à Perdigão #shorts",
+   "publicado": "2026-10-20T21:00:04Z",
+   "duracao": "PT49S",
+   "status": "public",
+   "agendado": null,
+   "views": 44,
+   "likes": 2,
+   "comentarios": 0
+  },
+  {
+   "id": "6hhsJO6vgpo",
+   "titulo": "Banco Master: parte 4 de 4 #shorts",
+   "publicado": "2026-10-17T11:00:22Z",
+   "duracao": "PT1M33S",
+   "status": "public",
+   "agendado": null,
+   "views": 44,
+   "likes": 1,
+   "comentarios": 2
+  },
+  {
+   "id": "V0QI5BH5mmo",
+   "titulo": "A Kodak inventou a câmera digital. E mesmo assim perdeu a guerra do digital #shorts",
+   "publicado": "2026-10-23T21:00:33Z",
+   "duracao": "PT1M13S",
+   "status": "public",
+   "agendado": null,
+   "views": 42,
+   "likes": 0,
+   "comentarios": 0
+  },
+  {
+   "id": "j0suqUVjg3Y",
+   "titulo": "A Netflix perdeu 800 mil clientes de propósito | A Jogada que Mudou Tudo EP. 11",
+   "publicado": "2026-11-19T13:43:35Z",
+   "duracao": "PT1M19S",
+   "status": "public",
+   "agendado": null,
+   "views": 41,
+   "likes": 1,
+   "comentarios": 0
+  },
+  {
+   "id": "7enHVaVNTOI",
+   "titulo": "A Polishop já teve 280 lojas. O que aconteceu? | EP. 07",
+   "publicado": "2026-10-29T14:18:15Z",
+   "duracao": "PT1M14S",
+   "status": "public",
+   "agendado": null,
+   "views": 39,
+   "likes": 1,
+   "comentarios": 1
+  },
+  {
+   "id": "r9t1a5rQW8U",
+   "titulo": "A Blockbuster podia ter comprado a Netflix por 50 milhões de dólares. E recusou #shorts",
+   "publicado": "2026-10-22T21:00:13Z",
+   "duracao": "PT1M12S",
+   "status": "public",
+   "agendado": null,
+   "views": 37,
+   "likes": 1,
+   "comentarios": 0
+  },
+  {
+   "id": "YL2JUCrwns8",
+   "titulo": "O Orkut ainda crescia. Então como o Facebook acabou com ele?",
+   "publicado": "2026-10-26T20:27:33Z",
+   "duracao": "PT45S",
+   "status": "public",
+   "agendado": null,
+   "views": 34,
+   "likes": 1,
+   "comentarios": 1
   },
   {
    "id": "A5cWOeTZqe0",
@@ -2340,6 +2857,39 @@
    "views": 27,
    "likes": 1,
    "comentarios": 0
+  },
+  {
+   "id": "RuM228vuE9s",
+   "titulo": "O MySpace foi comprado por US$ 580 milhões e vendido por 35 | O Custo de Ser Gigante EP. 15",
+   "publicado": "2026-11-14T14:00:26Z",
+   "duracao": "PT1M13S",
+   "status": "public",
+   "agendado": null,
+   "views": 25,
+   "likes": 1,
+   "comentarios": 0
+  },
+  {
+   "id": "yNJZLs2KTh8",
+   "titulo": "A PRIMEIRA VENDA DO MERCADO LIVRE FOI 10 CERVOS VIVOS? 🦌",
+   "publicado": "2026-10-30T22:41:23Z",
+   "duracao": "PT1M7S",
+   "status": "public",
+   "agendado": null,
+   "views": 19,
+   "likes": 1,
+   "comentarios": 1
+  },
+  {
+   "id": "TZLpKjOWKH4",
+   "titulo": "Você pode estar pagando a conta do Banco Master #shorts",
+   "publicado": "2026-10-16T21:00:12Z",
+   "duracao": "PT33S",
+   "status": "public",
+   "agendado": null,
+   "views": 18,
+   "likes": 2,
+   "comentarios": 1
   },
   {
    "id": "TIv6Sg8n_rI",
