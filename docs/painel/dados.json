@@ -1,18 +1,14 @@
 {
- "atualizado": "02/12/2026 05:15",
+ "atualizado": "03/12/2026 09:52",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25036,
+   "views_total": 25057,
    "videos": 71,
-   "views_28d": 16446,
-   "views_7d": 5752,
-   "seguidores_28d": 108,
+   "views_28d": 16312,
+   "views_7d": 3827,
+   "seguidores_28d": 107,
    "dia": [
-    [
-     "2026-11-04",
-     181
-    ],
     [
      "2026-11-05",
      290
@@ -107,18 +103,22 @@
     ],
     [
      "2026-11-28",
-     86
+     84
     ],
     [
      "2026-11-29",
      40
+    ],
+    [
+     "2026-11-30",
+     49
     ]
    ],
    "top": [
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 2070,
+     "views": 2075,
      "retencao": 68,
      "likes": 49
     },
@@ -166,16 +166,12 @@
   },
   "vini_qa": {
    "seguidores": 1,
-   "views_total": 622,
+   "views_total": 623,
    "videos": 18,
-   "views_28d": 202,
-   "views_7d": 57,
+   "views_28d": 195,
+   "views_7d": 38,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-11-04",
-     11
-    ],
     [
      "2026-11-05",
      4
@@ -275,6 +271,10 @@
     [
      "2026-11-29",
      3
+    ],
+    [
+     "2026-11-30",
+     4
     ]
    ],
    "top": [
@@ -295,7 +295,7 @@
     {
      "titulo": "Rode só o teste que você está mexendo",
      "url": "https://youtu.be/4etHmE1ZR7s",
-     "views": 26,
+     "views": 27,
      "retencao": 87,
      "likes": 0
     },
@@ -307,11 +307,11 @@
      "likes": 1
     },
     {
-     "titulo": "Pare de repetir código nos testes",
-     "url": "https://youtu.be/5VEl6YEkOfI",
-     "views": 16,
-     "retencao": 70,
-     "likes": 1
+     "titulo": "O básico de automação que todo QA júnior precisa",
+     "url": "https://youtu.be/DjLMS9PT03w",
+     "views": 18,
+     "retencao": 75,
+     "likes": 0
     }
    ],
    "nome": "Vini QA (YouTube)"
@@ -321,7 +321,7 @@
    "seguidores": 124,
    "curtidas": 992,
    "videos": 52,
-   "views_total": 6879,
+   "views_total": 6884,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -332,13 +332,13 @@
     {
      "titulo": "Você usa chaves todos os dias, mas já imaginou o que realmente acontece dentro de uma fech",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712457898051259669?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 170,
+     "views": 171,
      "likes": 12
     },
     {
      "titulo": "Você usa detergente todos os dias, mas sabe como ele realmente remove a gordura? Dentro de",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712041874717969685?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 333,
+     "views": 334,
      "likes": 34
     },
     {
@@ -350,7 +350,7 @@
     {
      "titulo": "✏️ A BORRACHA NÃO FAZ O GRAFITE DESAPARECER! 🤯 Você usa uma borracha desde criança, mas pr",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7711347176558955796?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 400,
+     "views": 401,
      "likes": 22
     },
     {
