@@ -1,18 +1,14 @@
 {
- "atualizado": "03/12/2026 09:52",
+ "atualizado": "04/12/2026 08:15",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25057,
+   "views_total": 25062,
    "videos": 71,
-   "views_28d": 16312,
-   "views_7d": 3827,
+   "views_28d": 16065,
+   "views_7d": 3580,
    "seguidores_28d": 107,
    "dia": [
-    [
-     "2026-11-05",
-     290
-    ],
     [
      "2026-11-06",
      139
@@ -107,18 +103,22 @@
     ],
     [
      "2026-11-29",
-     40
+     39
     ],
     [
      "2026-11-30",
      49
+    ],
+    [
+     "2026-12-01",
+     44
     ]
    ],
    "top": [
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 2075,
+     "views": 2092,
      "retencao": 68,
      "likes": 49
     },
@@ -166,16 +166,12 @@
   },
   "vini_qa": {
    "seguidores": 1,
-   "views_total": 623,
+   "views_total": 628,
    "videos": 18,
-   "views_28d": 195,
-   "views_7d": 38,
+   "views_28d": 196,
+   "views_7d": 40,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-11-05",
-     4
-    ],
     [
      "2026-11-06",
      35
@@ -275,6 +271,10 @@
     [
      "2026-11-30",
      4
+    ],
+    [
+     "2026-12-01",
+     5
     ]
    ],
    "top": [
@@ -309,7 +309,7 @@
     {
      "titulo": "O básico de automação que todo QA júnior precisa",
      "url": "https://youtu.be/DjLMS9PT03w",
-     "views": 18,
+     "views": 20,
      "retencao": 75,
      "likes": 0
     }
@@ -319,15 +319,15 @@
   "tiktok": {
    "usuario": "MICROVERSO 🔬",
    "seguidores": 124,
-   "curtidas": 992,
+   "curtidas": 993,
    "videos": 52,
-   "views_total": 6884,
+   "views_total": 6895,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712867061273251078?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 392,
-     "likes": 34
+     "views": 394,
+     "likes": 35
     },
     {
      "titulo": "Você usa chaves todos os dias, mas já imaginou o que realmente acontece dentro de uma fech",
@@ -338,7 +338,7 @@
     {
      "titulo": "Você usa detergente todos os dias, mas sabe como ele realmente remove a gordura? Dentro de",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712041874717969685?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 334,
+     "views": 335,
      "likes": 34
     },
     {
@@ -350,7 +350,7 @@
     {
      "titulo": "✏️ A BORRACHA NÃO FAZ O GRAFITE DESAPARECER! 🤯 Você usa uma borracha desde criança, mas pr",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7711347176558955796?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 401,
+     "views": 403,
      "likes": 22
     },
     {
