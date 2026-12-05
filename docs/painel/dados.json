@@ -1,18 +1,14 @@
 {
- "atualizado": "04/12/2026 08:15",
+ "atualizado": "05/12/2026 00:49",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25062,
+   "views_total": 25078,
    "videos": 71,
-   "views_28d": 16065,
-   "views_7d": 3580,
+   "views_28d": 15935,
+   "views_7d": 2361,
    "seguidores_28d": 107,
    "dia": [
-    [
-     "2026-11-06",
-     139
-    ],
     [
      "2026-11-07",
      514
@@ -112,13 +108,17 @@
     [
      "2026-12-01",
      44
+    ],
+    [
+     "2026-12-02",
+     9
     ]
    ],
    "top": [
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 2092,
+     "views": 2096,
      "retencao": 68,
      "likes": 49
     },
@@ -166,16 +166,12 @@
   },
   "vini_qa": {
    "seguidores": 1,
-   "views_total": 628,
+   "views_total": 631,
    "videos": 18,
-   "views_28d": 196,
-   "views_7d": 40,
+   "views_28d": 166,
+   "views_7d": 34,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-11-06",
-     35
-    ],
     [
      "2026-11-07",
      1
@@ -275,6 +271,10 @@
     [
      "2026-12-01",
      5
+    ],
+    [
+     "2026-12-02",
+     5
     ]
    ],
    "top": [
@@ -284,13 +284,6 @@
      "views": 38,
      "retencao": 41,
      "likes": 1
-    },
-    {
-     "titulo": "Teste vermelho com Timed out retrying",
-     "url": "https://youtu.be/2seOWOBn4AQ",
-     "views": 33,
-     "retencao": 63,
-     "likes": 0
     },
     {
      "titulo": "Rode só o teste que você está mexendo",
@@ -312,6 +305,13 @@
      "views": 20,
      "retencao": 75,
      "likes": 0
+    },
+    {
+     "titulo": "Seu primeiro teste automatizado",
+     "url": "https://youtu.be/lyfD8rJ6F30",
+     "views": 15,
+     "retencao": 79,
+     "likes": 0
     }
    ],
    "nome": "Vini QA (YouTube)"
@@ -321,12 +321,12 @@
    "seguidores": 124,
    "curtidas": 993,
    "videos": 52,
-   "views_total": 6895,
+   "views_total": 6903,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712867061273251078?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 394,
+     "views": 396,
      "likes": 35
     },
     {
@@ -338,7 +338,7 @@
     {
      "titulo": "Você usa detergente todos os dias, mas sabe como ele realmente remove a gordura? Dentro de",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712041874717969685?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 335,
+     "views": 336,
      "likes": 34
     },
     {
