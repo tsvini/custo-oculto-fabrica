@@ -1,18 +1,14 @@
 {
- "atualizado": "11/12/2026 00:51",
+ "atualizado": "12/12/2026 00:42",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25125,
+   "views_total": 25135,
    "videos": 71,
-   "views_28d": 12878,
-   "views_7d": 66,
+   "views_28d": 12662,
+   "views_7d": 67,
    "seguidores_28d": 96,
    "dia": [
-    [
-     "2026-11-13",
-     226
-    ],
     [
      "2026-11-14",
      142
@@ -112,13 +108,17 @@
     [
      "2026-12-08",
      6
+    ],
+    [
+     "2026-12-09",
+     10
     ]
    ],
    "top": [
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 2099,
+     "views": 2102,
      "retencao": 68,
      "likes": 48
     },
@@ -166,16 +166,12 @@
   },
   "vini_qa": {
    "seguidores": 1,
-   "views_total": 643,
+   "views_total": 647,
    "videos": 18,
-   "views_28d": 130,
-   "views_7d": 19,
+   "views_28d": 115,
+   "views_7d": 15,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-11-13",
-     16
-    ],
     [
      "2026-11-14",
      5
@@ -275,6 +271,10 @@
     [
      "2026-12-08",
      0
+    ],
+    [
+     "2026-12-09",
+     1
     ]
    ],
    "top": [
@@ -293,16 +293,9 @@
      "likes": 0
     },
     {
-     "titulo": "cypress open ou cypress run",
-     "url": "https://youtu.be/PeO1_aVL5A8",
-     "views": 22,
-     "retencao": 94,
-     "likes": 1
-    },
-    {
      "titulo": "Seu primeiro teste automatizado",
      "url": "https://youtu.be/lyfD8rJ6F30",
-     "views": 17,
+     "views": 16,
      "retencao": 79,
      "likes": 0
     },
@@ -311,6 +304,13 @@
      "url": "https://youtu.be/BLi8oll_W_8",
      "views": 11,
      "retencao": 39,
+     "likes": 0
+    },
+    {
+     "titulo": "Cypress ou Playwright: qual aprender primeiro?",
+     "url": "https://youtu.be/Mi-ZkLYbZ_E",
+     "views": 11,
+     "retencao": 87,
      "likes": 0
     }
    ],
@@ -321,7 +321,7 @@
    "seguidores": 124,
    "curtidas": 993,
    "videos": 52,
-   "views_total": 6932,
+   "views_total": 6933,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
