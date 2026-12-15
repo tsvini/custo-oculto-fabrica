@@ -1,6 +1,6 @@
 {
  "canal": "Vini QA",
- "link_curso": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=LANCAMENTO",
+ "link_curso": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
  "videos": [
   {
    "short": 1,
@@ -88,7 +88,9 @@
   }
  ],
  "cupom": {
-  "texto": "🔥 Até 3/12, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
-  "ate": "2026-12-03"
- }
+  "texto": "🔥 Até 7/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+  "ate": "2027-01-07",
+  "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+ },
+ "site": "https://tsvini.github.io/flowdesk/vida-de-qa/"
 }

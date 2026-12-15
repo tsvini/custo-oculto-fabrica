@@ -27,12 +27,26 @@ def token():
     return r.json()["access_token"]
 
 
-def descricao(item, link, cupom=None):
+def descricao(item, link, cupom=None, ag=None):
+    """ag: a agenda inteira (opcional). Cada vídeo pode trocar o curso: item["link"], item["cupom"], item["curso_txt"].
+    ag["site"]: link da página com todos os cursos. cupom["link_depois"]: link usado quando o cupom vence."""
+    ag = ag or {}
+    link = item.get("link") or link
+    cupom = item.get("cupom", cupom)
     leg = item["legenda"]
     corpo, _, tags = leg.partition(" #")
-    corpo = corpo.replace("Curso completo de Cypress do zero: link na bio.", "").strip()
-    promo = f"{cupom['texto']}\n" if cupom and dt.date.today().isoformat() < cupom["ate"] else ""
-    return (f"{corpo}\n\n🎓 Curso completo de Cypress pra quem tá começando do zero:\n{promo}{link}\n\n"
+    for fixo in ("Curso completo de Cypress do zero: link na bio.", "Link na bio.", "link na bio."):
+        corpo = corpo.replace(fixo, "")
+    corpo = corpo.strip()
+    hoje = dt.date.today().isoformat()
+    valendo = bool(cupom) and hoje < cupom["ate"]
+    promo = f"{cupom['texto']}\n" if valendo else ""
+    if cupom and not valendo and cupom.get("link_depois"):
+        link = cupom["link_depois"]
+    curso = item.get("curso_txt") or ag.get("curso_txt") or "Curso completo de Cypress pra quem tá começando do zero"
+    site = ag.get("site")
+    extra = f"\n\n🌐 Todos os meus cursos, com os cupons do mês:\n{site}" if site else ""
+    return (f"{corpo}\n\n🎓 {curso}:\n{promo}{link}{extra}\n\n"
             f"Sou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#" + tags).strip()
 
 
@@ -58,7 +72,7 @@ def atualizar_descricoes(tk_fn, reg):
     for ag in glob.glob(os.path.join(RAIZ, "projetos", "*", "agenda.json")):
         a = json.load(open(ag, encoding="utf8")); slug = os.path.basename(os.path.dirname(ag)).replace("-", "_")
         for it in a["videos"]:
-            agendas[f"{slug}_short{it['short']}.mp4"] = descricao(it, a["link_curso"], a.get("cupom"))
+            agendas[f"{slug}_short{it['short']}.mp4"] = descricao(it, a["link_curso"], a.get("cupom"), a)
     feitos = []; tk = None
     for r in reg:
         nova = agendas.get(r["arquivo"])
@@ -129,7 +143,7 @@ def main():
                 with tempfile.TemporaryDirectory() as t:
                     if subprocess.run(["gh", "release", "download", "outros-videos", "-p", arq, "-D", t, "--clobber"]).returncode:  # vídeo do canal fica em outros-videos
                         subprocess.run(["gh", "release", "download", "videos", "-p", arq, "-D", t, "--clobber"], check=True)
-                    desc = descricao(it, a["link_curso"], a.get("cupom"))
+                    desc = descricao(it, a["link_curso"], a.get("cupom"), a)
                     vid = subir(tk, os.path.join(t, arq), it["titulo"], desc, quando)
                 reg.append({"arquivo": arq, "titulo": it["titulo"], "video_id": vid, "publishAt": quando.isoformat(), "desc": desc})
                 json.dump(reg, open(REG, "w", encoding="utf8"), ensure_ascii=False, indent=1)
