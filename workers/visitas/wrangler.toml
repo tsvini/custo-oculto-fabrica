@@ -1,0 +1,13 @@
+name = "flowdesk-visitas"
+main = "worker.js"
+account_id = "186070f2baf246ec5fa9128243a9ddf0"
+compatibility_date = "2026-10-01"
+
+# o workflow visitas.yml cria o KV VISITAS na primeira vez e cola o id aqui
+[[kv_namespaces]]
+binding = "VISITAS"
+id = "COLAR_O_ID_AQUI"
+
+[vars]
+ORIGEM = "https://tsvini.github.io"
+# a senha do resumo é a mesma do painel do FlowDesk: npx wrangler secret put ADMIN
