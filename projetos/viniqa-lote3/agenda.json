@@ -1,0 +1,824 @@
+{
+ "canal": "Vini QA",
+ "link_curso": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+ "site": "https://tsvini.github.io/flowdesk/vida-de-qa/",
+ "midia": "viniqa-lote3",
+ "videos": [
+  {
+   "short": 1,
+   "data": "2026-12-17",
+   "hora": "12:00",
+   "titulo": "Seu primeiro dia como QA",
+   "legenda": "Daqui a algumas semanas você vai achar um bug que ninguém viu. Mas hoje é o seu primeiro dia. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 2,
+   "data": "2026-12-18",
+   "hora": "12:00",
+   "titulo": "O que é CI na prática (integração contínua)",
+   "legenda": "Um robô que roda os seus testes sozinho a cada push. Isso é CI. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 3,
+   "data": "2026-12-19",
+   "hora": "12:00",
+   "titulo": "Seletor frágil: o motivo nº 1 de teste quebrando à toa",
+   "legenda": "Um caminho enorme de div copiado do navegador. É o pior tipo de seletor. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 4,
+   "data": "2026-12-20",
+   "hora": "12:00",
+   "titulo": "Um curso de QA onde cada bug vira uma criatura",
+   "legenda": "No Vida de QA cada bug que você acha vira uma criatura no seu bestiário. E tem lendário escondido todo mês. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 5,
+   "data": "2026-12-21",
+   "hora": "12:00",
+   "titulo": "CI, CD e onde o QA entra nisso tudo",
+   "legenda": "Continuous Delivery, Continuous Deployment e o QA como porteiro do pipeline. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 6,
+   "data": "2026-12-22",
+   "hora": "12:00",
+   "titulo": "Playwright Nível 2: o FlowDesk precisa de você",
+   "legenda": "Lá fora chove forte, mas a TV da filial mostra céu limpo. O FlowDesk precisa de você. Link na bio. #qa #playwright #testesautomatizados #lancamento",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/",
+   "curso_txt": "Ainda não lançou. Deixa o seu e-mail no site e ganha um cupom no lançamento",
+   "cupom": null
+  },
+  {
+   "short": 7,
+   "data": "2026-12-23",
+   "hora": "12:00",
+   "titulo": "QA e dev não estão em guerra",
+   "legenda": "Muita gente imagina que o dev joga bug e o QA desvia. Na vida real os dois estão do mesmo lado. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 8,
+   "data": "2026-12-24",
+   "hora": "12:00",
+   "titulo": "Codegen: o Playwright escreve o teste pra você",
+   "legenda": "Você usa o site e cada clique vira uma linha de código. Mas sempre revisa. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 9,
+   "data": "2026-12-25",
+   "hora": "12:00",
+   "titulo": "GitHub Actions explicado: evento, job e runner",
+   "legenda": "Evento, job e runner. As peças do GitHub Actions sem precisar decorar nada. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 10,
+   "data": "2026-12-26",
+   "hora": "12:00",
+   "titulo": "PM, PO, dev e tech lead: quem faz o quê",
+   "legenda": "Product manager, product owner, dev e tech lead. Muita gente confunde, principalmente os dois primeiros. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 11,
+   "data": "2026-12-27",
+   "hora": "12:00",
+   "titulo": "Refinamento: chegue com perguntas",
+   "legenda": "A conversa com o product owner começa assim: perguntas, não suposições. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 12,
+   "data": "2026-12-28",
+   "hora": "12:00",
+   "titulo": "YAML em 3 regrinhas",
+   "legenda": "YAML não é linguagem de programação. É só um jeito organizado de escrever. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 13,
+   "data": "2026-12-29",
+   "hora": "12:00",
+   "titulo": "Auto-wait: por que você não precisa de espera fixa no Playwright",
+   "legenda": "Esperar três segundos sempre deixa tudo lento. E ainda pode falhar. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 14,
+   "data": "2026-12-30",
+   "hora": "12:00",
+   "titulo": "Onde os bugs se escondem",
+   "legenda": "O título tem limite de 100 caracteres. Qual pergunta você faria pro product owner? Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 15,
+   "data": "2026-12-31",
+   "hora": "12:00",
+   "titulo": "Action ou run? Os dois tipos de step",
+   "legenda": "Action é mistura pronta de bolo. Run é um comando seu. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 16,
+   "data": "2027-01-01",
+   "hora": "12:00",
+   "titulo": "Vida de QA 2: a IA que inventou uma política",
+   "legenda": "A IA do FlowDesk citou uma política de reembolso que não existe. Sua missão é testar essa IA antes do lançamento. Link na bio. #qa #playwright #testesautomatizados #lancamento",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/",
+   "curso_txt": "Ainda não lançou. Deixa o seu e-mail no site e ganha um cupom no lançamento",
+   "cupom": null
+  },
+  {
+   "short": 17,
+   "data": "2027-01-02",
+   "hora": "12:00",
+   "titulo": "A câmera que caça bugs",
+   "legenda": "No FlowDesk você caça bug com a câmera de evidência. Mas a foto só vale se pegar o bug acontecendo. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 18,
+   "data": "2027-01-03",
+   "hora": "12:00",
+   "titulo": "UI Mode do Playwright: veja cada passo do teste",
+   "legenda": "O terminal te dá o erro em texto. O UI Mode te mostra a tela de cada passo. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 19,
+   "data": "2027-01-04",
+   "hora": "12:00",
+   "titulo": "Os seus testes rodando sozinhos no GitHub Actions",
+   "legenda": "Dez testes rodando num computador do GitHub, sem você encostar em nada. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 20,
+   "data": "2027-01-05",
+   "hora": "12:00",
+   "titulo": "Deve dar erro não é resultado esperado",
+   "legenda": "Que erro? Onde? Quanto mais específico o resultado esperado, menos dúvida no teste. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 21,
+   "data": "2027-01-06",
+   "hora": "12:00",
+   "titulo": "Gherkin sem mistério: Dado, Quando, Então",
+   "legenda": "Gherkin é um jeito de escrever cenário que o time inteiro entende. São três palavras. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 22,
+   "data": "2027-01-07",
+   "hora": "12:00",
+   "titulo": "A action oficial do Cypress no GitHub Actions",
+   "legenda": "Instala, guarda o Cypress na cache e roda os testes. Tudo numa linha. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 23,
+   "data": "2027-01-08",
+   "hora": "12:00",
+   "titulo": "Trace Viewer: a caixa-preta dos seus testes",
+   "legenda": "Um teste falhou no GitHub de madrugada. Como descobrir o que aconteceu? Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 24,
+   "data": "2027-01-09",
+   "hora": "12:00",
+   "titulo": "3 jeitos de estragar um cenário em Gherkin",
+   "legenda": "Então vago, roteiro de clique e Dado que vira ação. Os três são muito comuns. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 25,
+   "data": "2027-01-10",
+   "hora": "12:00",
+   "titulo": "Print e vídeo do teste que falhou no GitHub Actions",
+   "legenda": "O runner é apagado no fim. O upload-artifact guarda as provas antes disso. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 26,
+   "data": "2027-01-11",
+   "hora": "12:00",
+   "titulo": "Playwright Nível 2: um robô que testa sozinho todo dia",
+   "legenda": "Todo dia às 7 da manhã, um robô que você mesmo constrói confere o painel e avisa a equipe se algo quebrar. Link na bio. #qa #playwright #testesautomatizados #lancamento",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/",
+   "curso_txt": "Ainda não lançou. Deixa o seu e-mail no site e ganha um cupom no lançamento",
+   "cupom": null
+  },
+  {
+   "short": 27,
+   "data": "2027-01-12",
+   "hora": "12:00",
+   "titulo": "Achou um bug. Manda no chat ou abre um report?",
+   "legenda": "Achou o seu primeiro bug. Manda no chat pra dev ou abre um bug do jeito certo? Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 28,
+   "data": "2027-01-13",
+   "hora": "12:00",
+   "titulo": "Investigando um teste que falhou em 3 perguntas",
+   "legenda": "Qual passo falhou, o que a tela mostrava e o que o erro diz. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 29,
+   "data": "2027-01-14",
+   "hora": "12:00",
+   "titulo": "Branch e pull request sem mistério",
+   "legenda": "Uma branch é um save paralelo. O pull request é o pedido pra juntar na main. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 30,
+   "data": "2027-01-15",
+   "hora": "12:00",
+   "titulo": "Um bom report de bug tem 5 partes",
+   "legenda": "Título, passos, resultado esperado, resultado obtido e evidência. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 31,
+   "data": "2027-01-16",
+   "hora": "12:00",
+   "titulo": "Pode testar não é resolvido: o reteste",
+   "legenda": "A dev disse que corrigiu. Você fecha o bug ou testa de novo? Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 32,
+   "data": "2027-01-17",
+   "hora": "12:00",
+   "titulo": "Protegendo a main: nada entra sem os testes passarem",
+   "legenda": "Require status checks to pass. Os testes precisam passar antes de qualquer merge. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 33,
+   "data": "2027-01-18",
+   "hora": "12:00",
+   "titulo": "Testes em paralelo: de 15 minutos pra 4",
+   "legenda": "Por que cada teste precisa ser independente quando roda em paralelo. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 34,
+   "data": "2027-01-19",
+   "hora": "12:00",
+   "titulo": "3 erros que acontecem muito no reteste",
+   "legenda": "Retestar só o que a dev contou, retestar na versão errada e fechar sem evidência. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 35,
+   "data": "2027-01-20",
+   "hora": "12:00",
+   "titulo": "Agendando testes com cron: por que 8h17 e não 8h",
+   "legenda": "Cron em UTC e o minuto quebrado que foge da fila. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 36,
+   "data": "2027-01-21",
+   "hora": "12:00",
+   "titulo": "Vida de QA 2: do pleno ao sênior na era da IA",
+   "legenda": "Um gestor novo que acha que com IA talvez nem precise mais de QA. Link na bio. #qa #playwright #testesautomatizados #lancamento",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/",
+   "curso_txt": "Ainda não lançou. Deixa o seu e-mail no site e ganha um cupom no lançamento",
+   "cupom": null
+  },
+  {
+   "short": 37,
+   "data": "2027-01-22",
+   "hora": "12:00",
+   "titulo": "Reteste não é regressão",
+   "legenda": "Os bugs passaram no reteste. Já dá pra subir na sexta? Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 38,
+   "data": "2027-01-23",
+   "hora": "12:00",
+   "titulo": "Testando a tela do celular com o Playwright",
+   "legenda": "O menu que vira três risquinhos, o botão fora da tela, o texto por cima do outro. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 39,
+   "data": "2027-01-24",
+   "hora": "12:00",
+   "titulo": "Por que rodar os testes todo dia, mesmo sem mudar nada",
+   "legenda": "O site não é seu. Se mudarem um botão, os seus testes quebram sem você mudar uma vírgula. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 40,
+   "data": "2027-01-25",
+   "hora": "12:00",
+   "titulo": "3 erros na hora de montar a regressão",
+   "legenda": "Escolher pelo que você acha, deixar o caminho feliz de fora e não anotar a versão. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 41,
+   "data": "2027-01-26",
+   "hora": "12:00",
+   "titulo": "A regressão que pegou o limite de 100 virando 99",
+   "legenda": "Passou na Sprint 14, quebrou na 15. Isso tem nome: regressão. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 42,
+   "data": "2027-01-27",
+   "hora": "12:00",
+   "titulo": "Senha no código não: use o Secrets do GitHub",
+   "legenda": "Um cofre no GitHub que mostra o nome do segredo, mas nunca mais mostra o valor. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 43,
+   "data": "2027-01-28",
+   "hora": "12:00",
+   "titulo": "O que é uma API, explicado do zero",
+   "legenda": "Você não entra na cozinha. Você faz o pedido ao garçom. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 44,
+   "data": "2027-01-29",
+   "hora": "12:00",
+   "titulo": "Como avisar a product manager de um bug antes da release",
+   "legenda": "Nada de acho que tem problema. O fato, o impacto e a recomendação. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 45,
+   "data": "2027-01-30",
+   "hora": "12:00",
+   "titulo": "Testes em 3 navegadores ao mesmo tempo",
+   "legenda": "Chrome, Firefox e Edge, ao mesmo tempo, com a matrix do GitHub Actions. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 46,
+   "data": "2027-01-31",
+   "hora": "12:00",
+   "titulo": "Playwright Nível 2: o painel que não pode mentir",
+   "legenda": "Se a tela erra o clima, o plantão sai errado. E é isso que você vai testar com Playwright. Link na bio. #qa #playwright #testesautomatizados #lancamento",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/",
+   "curso_txt": "Ainda não lançou. Deixa o seu e-mail no site e ganha um cupom no lançamento",
+   "cupom": null
+  },
+  {
+   "short": 47,
+   "data": "2027-02-01",
+   "hora": "12:00",
+   "titulo": "Bug corrigido vira cenário fixo",
+   "legenda": "Como impedir que um bug corrigido volte? Suíte de regressão. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 48,
+   "data": "2027-02-02",
+   "hora": "12:00",
+   "titulo": "Teste flaky: às vezes passa, às vezes falha",
+   "legenda": "O time para de confiar e começa a ignorar o vermelho. Até o dia em que era bug de verdade. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 49,
+   "data": "2027-02-03",
+   "hora": "12:00",
+   "titulo": "O selo de testes passando no seu README",
+   "legenda": "Quem entra no seu GitHub vê na hora que os seus testes rodam e estão passando. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 50,
+   "data": "2027-02-04",
+   "hora": "12:00",
+   "titulo": "O bug que só aparece às vezes",
+   "legenda": "A dev tentou e não aconteceu. Deve ser coisa do computador da cliente. Será? Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 51,
+   "data": "2027-02-05",
+   "hora": "12:00",
+   "titulo": "Simulando internet lenta no navegador pra achar bug",
+   "legenda": "Rede em 3G e dois cliques. O mesmo chamado criado duas vezes. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 52,
+   "data": "2027-02-06",
+   "hora": "12:00",
+   "titulo": "Como falar de CI/CD na entrevista de QA",
+   "legenda": "Não fala só que conhece. Conta o que você montou. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 53,
+   "data": "2027-02-07",
+   "hora": "12:00",
+   "titulo": "Teste visual: o bug que nenhum teste pegava",
+   "legenda": "O botão mudou de cor e de tamanho, e nenhum teste ia reclamar. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 54,
+   "data": "2027-02-08",
+   "hora": "12:00",
+   "titulo": "O bug está na tela ou no servidor?",
+   "legenda": "Tela ou servidor? Chutar um dos dois é mandar a dev procurar no lugar errado. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 55,
+   "data": "2027-02-09",
+   "hora": "12:00",
+   "titulo": "E se a empresa não usar GitHub? GitLab e Azure DevOps",
+   "legenda": "Muda o nome do arquivo. A receita é a mesma. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 56,
+   "data": "2027-02-10",
+   "hora": "12:00",
+   "titulo": "Playwright Nível 2: conhece o time",
+   "legenda": "O Lucas cobra que o teste prove alguma coisa, não que só fique verde. Link na bio. #qa #playwright #testesautomatizados #lancamento",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/",
+   "curso_txt": "Ainda não lançou. Deixa o seu e-mail no site e ganha um cupom no lançamento",
+   "cupom": null
+  },
+  {
+   "short": 57,
+   "data": "2027-02-11",
+   "hora": "12:00",
+   "titulo": "Na minha máquina funciona",
+   "legenda": "Às vezes funciona na sua máquina porque o seu navegador guardou alguma coisa. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  },
+  {
+   "short": 58,
+   "data": "2027-02-12",
+   "hora": "12:00",
+   "titulo": "Cypress ou Playwright: o que muda",
+   "legenda": "cy.visit lembra page.goto. Mas o modelo muda. Link na bio. #playwright #qa #testesautomatizados #automacao",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   }
+  },
+  {
+   "short": 59,
+   "data": "2027-02-13",
+   "hora": "12:00",
+   "titulo": "Pipeline vermelho: o alarme do time",
+   "legenda": "O GitHub só manda e-mail quando falha. Esse e-mail é o alarme do time. Link na bio. #cypress #cicd #githubactions #qa #testesautomatizados",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   }
+  },
+  {
+   "short": 60,
+   "data": "2027-02-14",
+   "hora": "12:00",
+   "titulo": "O desafio de efetivação: 3 portais e 3 chefões",
+   "legenda": "Pra ser efetivado no Vida de QA, você enfrenta um covil com três chefões escondidos num card. Link na bio. #qa #vidadeqa #testes #carreiraqa #bugs",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "Vida de QA: de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  }
+ ]
+}

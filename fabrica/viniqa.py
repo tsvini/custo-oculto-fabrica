@@ -45,14 +45,32 @@ def descricao(item, link, cupom=None, ag=None):
         link = cupom["link_depois"]
     curso = item.get("curso_txt") or ag.get("curso_txt") or "Curso completo de Cypress pra quem tá começando do zero"
     site = ag.get("site")
-    extra = f"\n\n🌐 Todos os meus cursos, com os cupons do mês:\n{site}" if site else ""
+    extra = f"\n\n🌐 Todos os meus cursos, com os cupons do mês:\n{site}" if site and site != link else ""
     return (f"{corpo}\n\n🎓 {curso}:\n{promo}{link}{extra}\n\n"
             f"Sou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#" + tags).strip()
 
 
-def subir(tk, path, titulo, desc, quando):
+def baixar(arq, pasta, midia=None):
+    """o MP4 vem do release outros-videos, do release videos ou, se a agenda disser, de um branch do repositório custo-oculto-midia"""
+    for tag in ("outros-videos", "videos"):
+        if subprocess.run(["gh", "release", "download", tag, "-p", arq, "-D", pasta, "--clobber"]).returncode == 0:
+            return
+    if not midia:
+        raise SystemExit(f"{arq} não está nos releases")
+    r = requests.get(f"https://raw.githubusercontent.com/tsvini/custo-oculto-midia/{midia}/{arq}", timeout=600)
+    r.raise_for_status()
+    open(os.path.join(pasta, arq), "wb").write(r.content)
+
+
+def tags_de(item):
+    """as tags do vídeo saem das hashtags da legenda (Vida de QA e Playwright não ficam marcados como Cypress)"""
+    hs = [w.lstrip("#") for w in item.get("legenda", "").split() if w.startswith("#") and len(w) > 1]
+    return (hs + ["testes automatizados", "automação de testes"])[:12] if hs else None
+
+
+def subir(tk, path, titulo, desc, quando, tags=None):
     corpo = {"snippet": {"title": titulo[:100], "description": desc, "categoryId": "27", "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR",
-                         "tags": ["cypress", "qa", "testes automatizados", "automação de testes", "curso de cypress"]},
+                         "tags": tags or ["cypress", "qa", "testes automatizados", "automação de testes", "curso de cypress"]},
              "status": {"privacyStatus": "private", "publishAt": quando.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
                         "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}}
     tam = os.path.getsize(path)
@@ -141,10 +159,9 @@ def main():
                     nota("Vini QA", f"{arq} passou da data ({it['data']}) e não subiu", "warning"); continue
                 tk = tk or token()
                 with tempfile.TemporaryDirectory() as t:
-                    if subprocess.run(["gh", "release", "download", "outros-videos", "-p", arq, "-D", t, "--clobber"]).returncode:  # vídeo do canal fica em outros-videos
-                        subprocess.run(["gh", "release", "download", "videos", "-p", arq, "-D", t, "--clobber"], check=True)
+                    baixar(arq, t, a.get("midia"))
                     desc = descricao(it, a["link_curso"], a.get("cupom"), a)
-                    vid = subir(tk, os.path.join(t, arq), it["titulo"], desc, quando)
+                    vid = subir(tk, os.path.join(t, arq), it["titulo"], desc, quando, tags_de(it))
                 reg.append({"arquivo": arq, "titulo": it["titulo"], "video_id": vid, "publishAt": quando.isoformat(), "desc": desc})
                 json.dump(reg, open(REG, "w", encoding="utf8"), ensure_ascii=False, indent=1)
                 ok.append(f"{it['titulo']} → {quando:%d/%m %Hh} (youtu.be/{vid})")
