@@ -1,7 +1,9 @@
 // Contador de visitas do site dos cursos (tsvini.github.io/flowdesk/vida-de-qa/).
-// Sem cookie e sem dado pessoal: guarda só o dia, a página e de qual site a pessoa veio.
-// POST /v  {p: caminho da página, r: site de onde veio}   -> conta +1
-// GET  /resumo?k=SENHA                                     -> visitas dos últimos 30 dias
+// Sem cookie e sem dado pessoal: guarda só o dia, a página, de onde a pessoa veio e em qual curso ela clicou.
+// POST /v  {p: caminho da página, r: de onde veio}     -> conta +1 visita
+// POST /c  {c: curso clicado, r: de onde veio}          -> conta +1 clique pra Udemy
+// GET  /resumo?k=SENHA                                  -> tudo em JSON
+// GET  /painel?k=SENHA                                  -> a mesma coisa numa página fácil de ler
 const hoje = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);  // dia no horário de Brasília
 
 function cors(env) {
@@ -17,13 +19,80 @@ async function soma(env, chave) {
   await env.VISITAS.put(chave, String(n), { expirationTtl: 60 * 60 * 24 * 120 });
 }
 
+async function corpo(req) {
+  try { return JSON.parse(await req.text()); } catch (e) { return {}; }
+}
+
+async function resumo(env) {
+  const dias = {}, origens = {}, paginas = {}, cursos = {}, origem_cliques = {};
+  let cursor;
+  do {
+    const l = await env.VISITAS.list({ cursor });
+    for (const k of l.keys) {
+      const [tipo, dia, nome] = k.name.split('|');
+      const n = parseInt((await env.VISITAS.get(k.name)) || '0', 10);
+      if (tipo === 'd') { dias[dia] = (dias[dia] || 0) + n; paginas[nome] = (paginas[nome] || 0) + n; }
+      if (tipo === 'o') origens[nome] = (origens[nome] || 0) + n;
+      if (tipo === 'c') cursos[nome] = (cursos[nome] || 0) + n;
+      if (tipo === 'x') origem_cliques[nome] = (origem_cliques[nome] || 0) + n;
+    }
+    cursor = l.list_complete ? null : l.cursor;
+  } while (cursor);
+  const total = Object.values(dias).reduce((a, b) => a + b, 0);
+  const cliques = Object.values(cursos).reduce((a, b) => a + b, 0);
+  return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas };
+}
+
+// nomes legíveis pras origens
+function nomeOrigem(o) {
+  let m = o.match(/^yt-viniqa_lote(\d+)-(\d+)$/);
+  if (m) return `YouTube · short ${m[2]} (lote ${m[1]})`;
+  const fixos = {
+    'yt-canal': 'YouTube · link do canal', 'udemy-perfil': 'Udemy · seu perfil de instrutor', 'direto': 'Direto (digitou ou link sem origem)',
+    'flowdesk': 'O próprio FlowDesk', 'www.youtube.com': 'YouTube (sem marca)', 'youtube.com': 'YouTube (sem marca)', 'm.youtube.com': 'YouTube (sem marca)',
+    'www.linkedin.com': 'LinkedIn', 'linkedin.com': 'LinkedIn', 'lnkd.in': 'LinkedIn', 'www.udemy.com': 'Udemy (sem marca)', 'www.google.com': 'Google',
+    'teste-claude': 'Teste (pode ignorar)',
+  };
+  return fixos[o] || o;
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function tabela(titulo, obj, nome = x => x, vazio = 'Nada ainda.') {
+  const l = Object.entries(obj).sort((a, b) => b[1] - a[1]);
+  const max = l.length ? l[0][1] : 1;
+  const linhas = l.map(([k, n]) => `<tr><td>${esc(nome(k))}</td><td class="n">${n}</td><td class="b"><i style="width:${Math.max(3, Math.round(n / max * 100))}%"></i></td></tr>`).join('');
+  return `<section><h2>${titulo}</h2>${l.length ? `<table>${linhas}</table>` : `<p class="v">${vazio}</p>`}</section>`;
+}
+
+function painel(r) {
+  const dias = Object.fromEntries(Object.entries(r.por_dia).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 30));
+  const nomeDia = d => d.split('-').reverse().join('/');
+  const ultimos = Object.entries(dias).map(([d, n]) => `<tr><td>${nomeDia(d)}</td><td class="n">${n}</td></tr>`).join('');
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Visitas do site dos cursos</title><style>
+body{margin:0;background:#0f0b1a;color:#ece8f6;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px}h1{font-size:24px;margin:0 0 4px}p.s{color:#a99fc4;margin:0 0 22px}
+.k{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}.k div{background:#1c1530;border:1px solid #33285a;border-radius:10px;padding:14px 18px;min-width:150px}
+.k b{display:block;font-size:30px;color:#fff}.k span{color:#a99fc4;font-size:13px}
+section{background:#16112a;border:1px solid #2c2350;border-radius:10px;padding:16px 18px;margin-bottom:16px}h2{font-size:16px;margin:0 0 10px;color:#cbb8ff}
+table{width:100%;border-collapse:collapse}td{padding:5px 6px;border-top:1px solid #241c40}tr:first-child td{border-top:0}td.n{text-align:right;width:60px;font-variant-numeric:tabular-nums;color:#fff}
+td.b{width:34%}td.b i{display:block;height:8px;border-radius:4px;background:#8b5cf6}p.v{color:#a99fc4;margin:0}</style></head><body><main>
+<h1>Visitas do site dos cursos</h1><p class="s">tsvini.github.io/flowdesk/vida-de-qa · últimos 120 dias · cada pessoa conta uma vez por visita</p>
+<div class="k"><div><b>${r.total}</b><span>visitas</span></div><div><b>${r.cliques_udemy}</b><span>cliques pra Udemy</span></div></div>
+${tabela('De onde veio quem visitou', r.de_onde_veio, nomeOrigem)}
+${tabela('Em qual curso clicaram', r.cliques_por_curso, x => ({ 'vida-de-qa': 'Vida de QA', cypress: 'Cypress para Leigos', playwright: 'Playwright para Leigos' }[x] || x), 'Ninguém clicou num curso ainda.')}
+${tabela('De onde veio quem clicou pra Udemy', r.cliques_por_origem, nomeOrigem, 'Ninguém clicou num curso ainda.')}
+<section><h2>Visitas por dia</h2>${ultimos ? `<table>${ultimos}</table>` : '<p class="v">Nada ainda.</p>'}</section>
+</main></body></html>`;
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url); const h = cors(env);
     if (req.method === 'OPTIONS') return new Response(null, { headers: h });
     if (u.pathname === '/v' && req.method === 'POST') {
-      let b = {};
-      try { b = await req.json(); } catch (e) { }
+      const b = await corpo(req);
       const p = limpa(b.p, 60) || '/';
       const r = limpa(b.r, 40) || 'direto';
       const d = hoje();
@@ -31,23 +100,22 @@ export default {
       await soma(env, `o|${d}|${r}`);
       return new Response('ok', { headers: h });
     }
-    if (u.pathname === '/resumo' && req.method === 'GET') {
+    if (u.pathname === '/c' && req.method === 'POST') {
+      const b = await corpo(req);
+      const c = limpa(b.c, 30);
+      if (!['vida-de-qa', 'cypress', 'playwright'].includes(c)) return new Response('?', { status: 400, headers: h });
+      const r = limpa(b.r, 40) || 'direto';
+      const d = hoje();
+      await soma(env, `c|${d}|${c}`);
+      await soma(env, `x|${d}|${r}`);
+      return new Response('ok', { headers: h });
+    }
+    if ((u.pathname === '/resumo' || u.pathname === '/painel') && req.method === 'GET') {
       if (!env.ADMIN || u.searchParams.get('k') !== env.ADMIN) return new Response('senha errada', { status: 403, headers: h });
-      const dias = {}, origens = {}, paginas = {};
-      let cursor;
-      do {
-        const l = await env.VISITAS.list({ cursor });
-        for (const k of l.keys) {
-          const [tipo, dia, nome] = k.name.split('|');
-          const n = parseInt((await env.VISITAS.get(k.name)) || '0', 10);
-          if (tipo === 'd') { dias[dia] = (dias[dia] || 0) + n; paginas[nome] = (paginas[nome] || 0) + n; }
-          if (tipo === 'o') origens[nome] = (origens[nome] || 0) + n;
-        }
-        cursor = l.list_complete ? null : l.cursor;
-      } while (cursor);
-      const total = Object.values(dias).reduce((a, b) => a + b, 0);
-      return new Response(JSON.stringify({ total, por_dia: dias, de_onde_veio: origens, paginas }, null, 1),
-        { headers: { ...h, 'Content-Type': 'application/json; charset=utf-8' } });
+      const r = await resumo(env);
+      if (u.pathname === '/painel')
+        return new Response(painel(r), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+      return new Response(JSON.stringify(r, null, 1), { headers: { ...h, 'Content-Type': 'application/json; charset=utf-8' } });
     }
     return new Response('visitas', { headers: h });
   },
