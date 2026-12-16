@@ -1,1 +1,8 @@
-16/12 02:00 · 84 no canal · nada novo
+16/12 02:20 · 84 no canal · playlists: pôr na playlist: erro 409: {
+  "error": {
+    "code": 409,
+    "message": "Requested entity already exists",
+    "errors": [
+      {
+        "message": "Requested entity already exists",
+        "doma
