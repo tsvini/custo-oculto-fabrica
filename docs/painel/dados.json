@@ -1,18 +1,14 @@
 {
- "atualizado": "15/12/2026 04:56",
+ "atualizado": "16/12/2026 01:51",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25169,
+   "views_total": 25176,
    "videos": 71,
-   "views_28d": 11589,
-   "views_7d": 72,
+   "views_28d": 11477,
+   "views_7d": 65,
    "seguidores_28d": 95,
    "dia": [
-    [
-     "2026-11-17",
-     116
-    ],
     [
      "2026-11-18",
      75
@@ -112,13 +108,17 @@
     [
      "2026-12-12",
      19
+    ],
+    [
+     "2026-12-13",
+     4
     ]
    ],
    "top": [
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 2108,
+     "views": 2111,
      "retencao": 68,
      "likes": 48
     },
@@ -168,14 +168,10 @@
    "seguidores": 1,
    "views_total": 647,
    "videos": 18,
-   "views_28d": 102,
+   "views_28d": 100,
    "views_7d": 12,
    "seguidores_28d": 0,
    "dia": [
-    [
-     "2026-11-17",
-     2
-    ],
     [
      "2026-11-18",
      1
@@ -275,6 +271,10 @@
     [
      "2026-12-12",
      0
+    ],
+    [
+     "2026-12-13",
+     0
     ]
    ],
    "top": [
@@ -295,8 +295,8 @@
     {
      "titulo": "Seu primeiro teste automatizado",
      "url": "https://youtu.be/lyfD8rJ6F30",
-     "views": 16,
-     "retencao": 79,
+     "views": 14,
+     "retencao": 81,
      "likes": 0
     },
     {
@@ -321,7 +321,7 @@
    "seguidores": 124,
    "curtidas": 993,
    "videos": 52,
-   "views_total": 6940,
+   "views_total": 6942,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -338,7 +338,7 @@
     {
      "titulo": "Você usa detergente todos os dias, mas sabe como ele realmente remove a gordura? Dentro de",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712041874717969685?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 339,
+     "views": 340,
      "likes": 34
     },
     {
@@ -394,6 +394,601 @@
    ]
   }
  },
- "agenda": [],
+ "agenda": [
+  {
+   "quando": "2026-12-17T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Seu primeiro dia como QA",
+   "tipo": "short",
+   "id": "IzEf_0kvMKE",
+   "url": "https://studio.youtube.com/video/IzEf_0kvMKE/edit"
+  },
+  {
+   "quando": "2026-12-17T19:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Seu primeiro dia como QA: os 3 primeiros episódios do Vida de QA",
+   "tipo": "short",
+   "id": "9NhK2mzfKdQ",
+   "url": "https://studio.youtube.com/video/9NhK2mzfKdQ/edit"
+  },
+  {
+   "quando": "2026-12-18T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "O que é CI na prática (integração contínua)",
+   "tipo": "short",
+   "id": "gmAnIWOtXkk",
+   "url": "https://studio.youtube.com/video/gmAnIWOtXkk/edit"
+  },
+  {
+   "quando": "2026-12-19T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Seletor frágil: o motivo nº 1 de teste quebrando à toa",
+   "tipo": "short",
+   "id": "y6JTkjjRQOU",
+   "url": "https://studio.youtube.com/video/y6JTkjjRQOU/edit"
+  },
+  {
+   "quando": "2026-12-20T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Um curso de QA onde cada bug vira uma criatura",
+   "tipo": "short",
+   "id": "J6UXAw8YsR8",
+   "url": "https://studio.youtube.com/video/J6UXAw8YsR8/edit"
+  },
+  {
+   "quando": "2026-12-21T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "CI, CD e onde o QA entra nisso tudo",
+   "tipo": "short",
+   "id": "im3Aik4u2hg",
+   "url": "https://studio.youtube.com/video/im3Aik4u2hg/edit"
+  },
+  {
+   "quando": "2026-12-22T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Playwright Nível 2: o FlowDesk precisa de você",
+   "tipo": "short",
+   "id": "J6BUXKYJ7BA",
+   "url": "https://studio.youtube.com/video/J6BUXKYJ7BA/edit"
+  },
+  {
+   "quando": "2026-12-22T19:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Playwright do zero: criando o projeto e rodando o primeiro teste (aulas completas)",
+   "tipo": "short",
+   "id": "x4BGSXI7gs4",
+   "url": "https://studio.youtube.com/video/x4BGSXI7gs4/edit"
+  },
+  {
+   "quando": "2026-12-23T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "QA e dev não estão em guerra",
+   "tipo": "short",
+   "id": "ccGsAKtdips",
+   "url": "https://studio.youtube.com/video/ccGsAKtdips/edit"
+  },
+  {
+   "quando": "2026-12-24T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Codegen: o Playwright escreve o teste pra você",
+   "tipo": "short",
+   "id": "v6_3aohyng8",
+   "url": "https://studio.youtube.com/video/v6_3aohyng8/edit"
+  },
+  {
+   "quando": "2026-12-25T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "GitHub Actions explicado: evento, job e runner",
+   "tipo": "short",
+   "id": "yUZFQ13MFKI",
+   "url": "https://studio.youtube.com/video/yUZFQ13MFKI/edit"
+  },
+  {
+   "quando": "2026-12-26T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "PM, PO, dev e tech lead: quem faz o quê",
+   "tipo": "short",
+   "id": "PZO1Mtw14cA",
+   "url": "https://studio.youtube.com/video/PZO1Mtw14cA/edit"
+  },
+  {
+   "quando": "2026-12-27T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Refinamento: chegue com perguntas",
+   "tipo": "short",
+   "id": "mJkzeUZEzXk",
+   "url": "https://studio.youtube.com/video/mJkzeUZEzXk/edit"
+  },
+  {
+   "quando": "2026-12-28T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "YAML em 3 regrinhas",
+   "tipo": "short",
+   "id": "dL6TZSmh2wY",
+   "url": "https://studio.youtube.com/video/dL6TZSmh2wY/edit"
+  },
+  {
+   "quando": "2026-12-29T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Auto-wait: por que você não precisa de espera fixa no Playwright",
+   "tipo": "short",
+   "id": "iwNty2V-T_Q",
+   "url": "https://studio.youtube.com/video/iwNty2V-T_Q/edit"
+  },
+  {
+   "quando": "2026-12-29T19:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Cypress do zero: o que é teste automatizado e o seu primeiro arquivo de teste (aulas completas)",
+   "tipo": "short",
+   "id": "WfSf-7TCG-0",
+   "url": "https://studio.youtube.com/video/WfSf-7TCG-0/edit"
+  },
+  {
+   "quando": "2026-12-30T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Onde os bugs se escondem",
+   "tipo": "short",
+   "id": "83Eb4G1JMr8",
+   "url": "https://studio.youtube.com/video/83Eb4G1JMr8/edit"
+  },
+  {
+   "quando": "2026-12-31T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Action ou run? Os dois tipos de step",
+   "tipo": "short",
+   "id": "dQZZC-7HCoc",
+   "url": "https://studio.youtube.com/video/dQZZC-7HCoc/edit"
+  },
+  {
+   "quando": "2027-01-01T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Vida de QA 2: a IA que inventou uma política",
+   "tipo": "short",
+   "id": "z1DGjmtrk5Q",
+   "url": "https://studio.youtube.com/video/z1DGjmtrk5Q/edit"
+  },
+  {
+   "quando": "2027-01-02T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "A câmera que caça bugs",
+   "tipo": "short",
+   "id": "gWwTk1el6JU",
+   "url": "https://studio.youtube.com/video/gWwTk1el6JU/edit"
+  },
+  {
+   "quando": "2027-01-03T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "UI Mode do Playwright: veja cada passo do teste",
+   "tipo": "short",
+   "id": "vJ-NOvOX53Y",
+   "url": "https://studio.youtube.com/video/vJ-NOvOX53Y/edit"
+  },
+  {
+   "quando": "2027-01-04T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Os seus testes rodando sozinhos no GitHub Actions",
+   "tipo": "short",
+   "id": "VSfOoGMDmNI",
+   "url": "https://studio.youtube.com/video/VSfOoGMDmNI/edit"
+  },
+  {
+   "quando": "2027-01-05T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Deve dar erro não é resultado esperado",
+   "tipo": "short",
+   "id": "purbRc6TaGc",
+   "url": "https://studio.youtube.com/video/purbRc6TaGc/edit"
+  },
+  {
+   "quando": "2027-01-05T19:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Seu primeiro teste de login com Playwright, linha por linha (aulas completas)",
+   "tipo": "short",
+   "id": "35tiZCmVYXE",
+   "url": "https://studio.youtube.com/video/35tiZCmVYXE/edit"
+  },
+  {
+   "quando": "2027-01-06T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Gherkin sem mistério: Dado, Quando, Então",
+   "tipo": "short",
+   "id": "Ypso8PFsTTI",
+   "url": "https://studio.youtube.com/video/Ypso8PFsTTI/edit"
+  },
+  {
+   "quando": "2027-01-07T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "A action oficial do Cypress no GitHub Actions",
+   "tipo": "short",
+   "id": "yyxl4g9nOfg",
+   "url": "https://studio.youtube.com/video/yyxl4g9nOfg/edit"
+  },
+  {
+   "quando": "2027-01-08T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Trace Viewer: a caixa-preta dos seus testes",
+   "tipo": "short",
+   "id": "K9FwUErYaSI",
+   "url": "https://studio.youtube.com/video/K9FwUErYaSI/edit"
+  },
+  {
+   "quando": "2027-01-09T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "3 jeitos de estragar um cenário em Gherkin",
+   "tipo": "short",
+   "id": "rbkGRn39PnY",
+   "url": "https://studio.youtube.com/video/rbkGRn39PnY/edit"
+  },
+  {
+   "quando": "2027-01-10T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Print e vídeo do teste que falhou no GitHub Actions",
+   "tipo": "short",
+   "id": "3TgZlQt4KgE",
+   "url": "https://studio.youtube.com/video/3TgZlQt4KgE/edit"
+  },
+  {
+   "quando": "2027-01-11T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Playwright Nível 2: um robô que testa sozinho todo dia",
+   "tipo": "short",
+   "id": "bRqtoTJFEco",
+   "url": "https://studio.youtube.com/video/bRqtoTJFEco/edit"
+  },
+  {
+   "quando": "2027-01-12T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Achou um bug. Manda no chat ou abre um report?",
+   "tipo": "short",
+   "id": "UIwKg2Fq4T0",
+   "url": "https://studio.youtube.com/video/UIwKg2Fq4T0/edit"
+  },
+  {
+   "quando": "2027-01-12T19:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "CI/CD do zero: seus testes do Cypress rodando sozinhos no GitHub Actions",
+   "tipo": "short",
+   "id": "66sim-OTsOk",
+   "url": "https://studio.youtube.com/video/66sim-OTsOk/edit"
+  },
+  {
+   "quando": "2027-01-13T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Investigando um teste que falhou em 3 perguntas",
+   "tipo": "short",
+   "id": "4-HsKl_4y2A",
+   "url": "https://studio.youtube.com/video/4-HsKl_4y2A/edit"
+  },
+  {
+   "quando": "2027-01-14T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Branch e pull request sem mistério",
+   "tipo": "short",
+   "id": "GcYrIAwGj08",
+   "url": "https://studio.youtube.com/video/GcYrIAwGj08/edit"
+  },
+  {
+   "quando": "2027-01-15T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Um bom report de bug tem 5 partes",
+   "tipo": "short",
+   "id": "7rUvdjPh2Zg",
+   "url": "https://studio.youtube.com/video/7rUvdjPh2Zg/edit"
+  },
+  {
+   "quando": "2027-01-16T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Pode testar não é resolvido: o reteste",
+   "tipo": "short",
+   "id": "kfe3l7SMtLI",
+   "url": "https://studio.youtube.com/video/kfe3l7SMtLI/edit"
+  },
+  {
+   "quando": "2027-01-17T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Protegendo a main: nada entra sem os testes passarem",
+   "tipo": "short",
+   "id": "zz4jalo7M-0",
+   "url": "https://studio.youtube.com/video/zz4jalo7M-0/edit"
+  },
+  {
+   "quando": "2027-01-18T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Testes em paralelo: de 15 minutos pra 4",
+   "tipo": "short",
+   "id": "Ng4ybM-rUuM",
+   "url": "https://studio.youtube.com/video/Ng4ybM-rUuM/edit"
+  },
+  {
+   "quando": "2027-01-19T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "3 erros que acontecem muito no reteste",
+   "tipo": "short",
+   "id": "v7eUfKIH3XU",
+   "url": "https://studio.youtube.com/video/v7eUfKIH3XU/edit"
+  },
+  {
+   "quando": "2027-01-19T19:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Seu primeiro teste no Cypress: visit, get, type, click e should (aulas completas)",
+   "tipo": "short",
+   "id": "_ifrgrDcgTM",
+   "url": "https://studio.youtube.com/video/_ifrgrDcgTM/edit"
+  },
+  {
+   "quando": "2027-01-20T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Agendando testes com cron: por que 8h17 e não 8h",
+   "tipo": "short",
+   "id": "RBe_blEOnKk",
+   "url": "https://studio.youtube.com/video/RBe_blEOnKk/edit"
+  },
+  {
+   "quando": "2027-01-21T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Vida de QA 2: do pleno ao sênior na era da IA",
+   "tipo": "short",
+   "id": "1i1z8r-AILY",
+   "url": "https://studio.youtube.com/video/1i1z8r-AILY/edit"
+  },
+  {
+   "quando": "2027-01-22T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Reteste não é regressão",
+   "tipo": "short",
+   "id": "mAz8wzvTzes",
+   "url": "https://studio.youtube.com/video/mAz8wzvTzes/edit"
+  },
+  {
+   "quando": "2027-01-23T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Testando a tela do celular com o Playwright",
+   "tipo": "short",
+   "id": "68FhvJXYggM",
+   "url": "https://studio.youtube.com/video/68FhvJXYggM/edit"
+  },
+  {
+   "quando": "2027-01-24T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Por que rodar os testes todo dia, mesmo sem mudar nada",
+   "tipo": "short",
+   "id": "E9RNi9ukZAM",
+   "url": "https://studio.youtube.com/video/E9RNi9ukZAM/edit"
+  },
+  {
+   "quando": "2027-01-25T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "3 erros na hora de montar a regressão",
+   "tipo": "short",
+   "id": "ouL4Q51QRU8",
+   "url": "https://studio.youtube.com/video/ouL4Q51QRU8/edit"
+  },
+  {
+   "quando": "2027-01-26T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "A regressão que pegou o limite de 100 virando 99",
+   "tipo": "short",
+   "id": "m9v_7vL7cug",
+   "url": "https://studio.youtube.com/video/m9v_7vL7cug/edit"
+  },
+  {
+   "quando": "2027-01-27T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Senha no código não: use o Secrets do GitHub",
+   "tipo": "short",
+   "id": "9xh-cfukyLM",
+   "url": "https://studio.youtube.com/video/9xh-cfukyLM/edit"
+  },
+  {
+   "quando": "2027-01-28T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "O que é uma API, explicado do zero",
+   "tipo": "short",
+   "id": "5PVfGE06R3I",
+   "url": "https://studio.youtube.com/video/5PVfGE06R3I/edit"
+  },
+  {
+   "quando": "2027-01-29T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Como avisar a product manager de um bug antes da release",
+   "tipo": "short",
+   "id": "2loSVv2abOw",
+   "url": "https://studio.youtube.com/video/2loSVv2abOw/edit"
+  },
+  {
+   "quando": "2027-01-30T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Testes em 3 navegadores ao mesmo tempo",
+   "tipo": "short",
+   "id": "gqhazRdrYsc",
+   "url": "https://studio.youtube.com/video/gqhazRdrYsc/edit"
+  },
+  {
+   "quando": "2027-01-31T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Playwright Nível 2: o painel que não pode mentir",
+   "tipo": "short",
+   "id": "OyDqbsGe7Hg",
+   "url": "https://studio.youtube.com/video/OyDqbsGe7Hg/edit"
+  },
+  {
+   "quando": "2027-02-01T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Bug corrigido vira cenário fixo",
+   "tipo": "short",
+   "id": "EEfxwXzYGg0",
+   "url": "https://studio.youtube.com/video/EEfxwXzYGg0/edit"
+  },
+  {
+   "quando": "2027-02-02T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Teste flaky: às vezes passa, às vezes falha",
+   "tipo": "short",
+   "id": "fdUYKSM3Eek",
+   "url": "https://studio.youtube.com/video/fdUYKSM3Eek/edit"
+  },
+  {
+   "quando": "2027-02-03T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "O selo de testes passando no seu README",
+   "tipo": "short",
+   "id": "nbCc4TgzWLs",
+   "url": "https://studio.youtube.com/video/nbCc4TgzWLs/edit"
+  },
+  {
+   "quando": "2027-02-04T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "O bug que só aparece às vezes",
+   "tipo": "short",
+   "id": "99lQkVMf9ok",
+   "url": "https://studio.youtube.com/video/99lQkVMf9ok/edit"
+  },
+  {
+   "quando": "2027-02-05T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Simulando internet lenta no navegador pra achar bug",
+   "tipo": "short",
+   "id": "6nSE3KI_p3w",
+   "url": "https://studio.youtube.com/video/6nSE3KI_p3w/edit"
+  },
+  {
+   "quando": "2027-02-06T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Como falar de CI/CD na entrevista de QA",
+   "tipo": "short",
+   "id": "G10vo02jjCE",
+   "url": "https://studio.youtube.com/video/G10vo02jjCE/edit"
+  },
+  {
+   "quando": "2027-02-07T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Teste visual: o bug que nenhum teste pegava",
+   "tipo": "short",
+   "id": "iY0KOEr6X2I",
+   "url": "https://studio.youtube.com/video/iY0KOEr6X2I/edit"
+  },
+  {
+   "quando": "2027-02-08T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "O bug está na tela ou no servidor?",
+   "tipo": "short",
+   "id": "8U3R_tb2bXs",
+   "url": "https://studio.youtube.com/video/8U3R_tb2bXs/edit"
+  },
+  {
+   "quando": "2027-02-09T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "E se a empresa não usar GitHub? GitLab e Azure DevOps",
+   "tipo": "short",
+   "id": "S4BgPcs8Soo",
+   "url": "https://studio.youtube.com/video/S4BgPcs8Soo/edit"
+  },
+  {
+   "quando": "2027-02-10T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Playwright Nível 2: conhece o time",
+   "tipo": "short",
+   "id": "bk0jHWUEW7U",
+   "url": "https://studio.youtube.com/video/bk0jHWUEW7U/edit"
+  },
+  {
+   "quando": "2027-02-11T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Na minha máquina funciona",
+   "tipo": "short",
+   "id": "cG0R5_j05cw",
+   "url": "https://studio.youtube.com/video/cG0R5_j05cw/edit"
+  },
+  {
+   "quando": "2027-02-12T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Cypress ou Playwright: o que muda",
+   "tipo": "short",
+   "id": "cIt1BDra1qs",
+   "url": "https://studio.youtube.com/video/cIt1BDra1qs/edit"
+  },
+  {
+   "quando": "2027-02-13T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Pipeline vermelho: o alarme do time",
+   "tipo": "short",
+   "id": "uZVzH6oyAVk",
+   "url": "https://studio.youtube.com/video/uZVzH6oyAVk/edit"
+  },
+  {
+   "quando": "2027-02-14T12:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "O desafio de efetivação: 3 portais e 3 chefões",
+   "tipo": "short",
+   "id": "YW536pFMXGg",
+   "url": "https://studio.youtube.com/video/YW536pFMXGg/edit"
+  }
+ ],
  "esperando": []
 }
