@@ -551,5 +551,40 @@
   "video_id": "9NhK2mzfKdQ",
   "publishAt": "2026-12-17T19:00:00-03:00",
   "desc": "Segunda-feira, 8h50. Você acabou de chegar no FlowDesk como QA estagiário. Esses são os 3 primeiros episódios do Vida de QA, completos: o primeiro card, a primeira decisão e a primeira conversa com o product owner.\n\nCapítulos:\n0:00 Primeiro dia no FlowDesk\n3:42 O que falta no card\n8:19 A conversa com o Rafael\n11:15 Onde continua\n\nQuer jogar junto? O FlowDesk, o sistema onde as missões acontecem, é aberto pra qualquer pessoa: https://tsvini.github.io/flowdesk/\n\n🎓 O curso completo, de estagiário a pleno com Cypress, em formato de jogo:\n🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).\nhttps://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_longos-1\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#qa #vidadeqa #carreiraqa #testes #cypress"
+ },
+ {
+  "arquivo": "viniqa_longo2_playwright_parte1.mp4",
+  "titulo": "Playwright do zero: criando o projeto e rodando o primeiro teste (aulas completas)",
+  "video_id": "x4BGSXI7gs4",
+  "publishAt": "2026-12-22T19:00:00-03:00",
+  "desc": "As primeiras aulas do Playwright para Leigos, completas: você cria o projeto, instala o Playwright, entende cada arquivo que ele criou e roda o primeiro teste, com o relatório HTML. Pra acompanhar, você precisa do VS Code e do Node.js instalados (no curso tem o passo a passo de cada um).\n\nCapítulos:\n0:00 O que você vai construir\n1:08 Criando o projeto e abrindo o terminal\n2:16 Instalando o Playwright\n3:31 Os arquivos que ele criou\n5:01 Rodando o teste de exemplo e o relatório HTML\n6:30 Onde continua\n\n🎓 Playwright para Leigos: testes automatizados do zero:\n🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).\nhttps://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_longos-2\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#playwright #qa #testesautomatizados #automacao"
+ },
+ {
+  "arquivo": "viniqa_longo3_cypress_parte1.mp4",
+  "titulo": "Cypress do zero: o que é teste automatizado e o seu primeiro arquivo de teste (aulas completas)",
+  "video_id": "WfSf-7TCG-0",
+  "publishAt": "2026-12-29T19:00:00-03:00",
+  "desc": "As primeiras aulas do Cypress para Leigos, completas: o que é teste automatizado, a instalação do Cypress, a primeira vez abrindo ele e a receita de um teste com describe e it. Pra acompanhar, você precisa do VS Code e do Node.js instalados (no curso tem o passo a passo de cada um).\n\nCapítulos:\n0:00 O que é teste automatizado?\n1:51 Instalando o Cypress\n3:07 Abrindo o Cypress pela primeira vez\n4:23 A receita de um teste: describe e it\n5:39 Onde continua\n\n🎓 Cypress para Leigos: do zero ao CI/CD com GitHub Actions:\n🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).\nhttps://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_longos-3\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#cypress #qa #testesautomatizados #automacao"
+ },
+ {
+  "arquivo": "viniqa_longo4_playwright_parte2.mp4",
+  "titulo": "Seu primeiro teste de login com Playwright, linha por linha (aulas completas)",
+  "video_id": "35tiZCmVYXE",
+  "publishAt": "2027-01-05T19:00:00-03:00",
+  "desc": "Continuação do Playwright do zero: você escreve do zero um teste que abre o site, preenche usuário e senha, clica em Login e confere se o login deu certo, entendendo cada linha.\n\nCapítulos:\n0:00 A receita de um teste: test e expect\n2:04 page.goto: abrindo um site\n3:15 fill: preenchendo campos\n4:34 Clicando no botão e conferindo se o login deu certo\n7:25 Onde continua\n\n🎓 Playwright para Leigos: testes automatizados do zero:\n🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).\nhttps://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_longos-4\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#playwright #qa #testesautomatizados #automacao"
+ },
+ {
+  "arquivo": "viniqa_longo5_cicd.mp4",
+  "titulo": "CI/CD do zero: seus testes do Cypress rodando sozinhos no GitHub Actions",
+  "video_id": "66sim-OTsOk",
+  "publishAt": "2027-01-12T19:00:00-03:00",
+  "desc": "As 3 primeiras aulas do módulo de CI/CD do Cypress para Leigos, completas: o que é CI e CD, as peças do GitHub Actions e o seu primeiro pipeline rodando de verdade.\n\nCapítulos:\n0:00 O que é CI/CD\n3:03 As peças do GitHub Actions\n6:56 O seu primeiro pipeline\n12:42 Onde continua\n\n🎓 Cypress para Leigos: do zero ao CI/CD com GitHub Actions:\n🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).\nhttps://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_longos-5\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#cypress #cicd #githubactions #qa #testesautomatizados"
+ },
+ {
+  "arquivo": "viniqa_longo6_cypress_parte2.mp4",
+  "titulo": "Seu primeiro teste no Cypress: visit, get, type, click e should (aulas completas)",
+  "video_id": "_ifrgrDcgTM",
+  "publishAt": "2027-01-19T19:00:00-03:00",
+  "desc": "Continuação do Cypress do zero: você abre o site de demonstração Sauce Demo, preenche usuário e senha, clica em Login e confere se o login deu certo, entendendo cada comando.\n\nCapítulos:\n0:00 cy.visit: abrindo um site\n0:58 cy.get e type: preenchendo campos\n2:30 click e should: conferindo o resultado\n4:38 Onde continua\n\n🎓 Cypress para Leigos: do zero ao CI/CD com GitHub Actions:\n🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).\nhttps://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_longos-6\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#cypress #qa #testesautomatizados #automacao"
  }
 ]
