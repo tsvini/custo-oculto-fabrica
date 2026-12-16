@@ -54,6 +54,9 @@ function nomeOrigem(o) {
     'flowdesk': 'O próprio FlowDesk', 'www.youtube.com': 'YouTube (sem marca)', 'youtube.com': 'YouTube (sem marca)', 'm.youtube.com': 'YouTube (sem marca)',
     'www.linkedin.com': 'LinkedIn', 'linkedin.com': 'LinkedIn', 'lnkd.in': 'LinkedIn', 'www.udemy.com': 'Udemy (sem marca)', 'www.google.com': 'Google',
     'teste-claude': 'Teste (pode ignorar)',
+    'tabnews': 'TabNews · seu post', 'www.tabnews.com.br': 'TabNews', 'tabnews.com.br': 'TabNews',
+    'devto': 'dev.to · seu post', 'dev.to': 'dev.to',
+    'linkedin-artigo': 'LinkedIn · seu artigo',
   };
   return fixos[o] || o;
 }
