@@ -186,14 +186,16 @@ def curso_de(link):
 
 
 def playlists(tk_fn, reg):
-    """põe cada vídeo na playlist do curso dele (cria a playlist na primeira vez). Marca r["playlist"] pra não repetir."""
+    """deixa cada vídeo na playlist do curso dele (cria a playlist na primeira vez). Confere o que já está em cada playlist,
+    então um vídeo que não entrou num dia entra no outro."""
+    import time
     mapa = {}
     for ag in glob.glob(os.path.join(RAIZ, "projetos", "*", "agenda.json")):
         a = json.load(open(ag, encoding="utf8")); slug = os.path.basename(os.path.dirname(ag)).replace("-", "_")
         for it in a["videos"]:
             mapa[it.get("arquivo") or f"{slug}_short{it['short']}.mp4"] = curso_de(it.get("link") or a.get("link_curso"))
-    pend = sorted([r for r in reg if not r.get("playlist") and mapa.get(r["arquivo"])], key=lambda r: r["publishAt"])
-    if not pend:
+    todos = sorted([r for r in reg if mapa.get(r["arquivo"])], key=lambda r: r["publishAt"])
+    if not todos:
         return []
     tk = tk_fn(); H = {"Authorization": f"Bearer {tk}"}
     ids, pagina = {}, None
@@ -205,21 +207,38 @@ def playlists(tk_fn, reg):
         pagina = q.get("nextPageToken")
         if not pagina:
             break
+    dentro = {}
+    for titulo, _ in PLAYLISTS.values():
+        dentro[titulo] = set(); pagina = None
+        while titulo in ids:
+            q = checar(requests.get("https://www.googleapis.com/youtube/v3/playlistItems", headers=H, timeout=30,
+                                    params={"part": "contentDetails", "playlistId": ids[titulo], "maxResults": 50, **({"pageToken": pagina} if pagina else {})}), "ler playlist").json()
+            dentro[titulo] |= {x["contentDetails"]["videoId"] for x in q.get("items", [])}
+            pagina = q.get("nextPageToken")
+            if not pagina:
+                break
     feitos = []
-    for r in pend:
+    for r in todos:
         chave = mapa[r["arquivo"]]; titulo, desc = PLAYLISTS[chave]
+        if r["video_id"] in dentro[titulo]:
+            r["playlist"] = chave; continue
         if titulo not in ids:
             q = checar(requests.post("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", headers=H, timeout=30,
                                      json={"snippet": {"title": titulo, "description": desc, "defaultLanguage": "pt-BR"}, "status": {"privacyStatus": "public"}}), "criar playlist")
             ids[titulo] = q.json()["id"]
-        q = requests.post("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", headers=H, timeout=30,
-                          json={"snippet": {"playlistId": ids[titulo], "resourceId": {"kind": "youtube#video", "videoId": r["video_id"]}}})
-        if q.status_code != 409:  # 409: o vídeo já está nessa playlist
-            checar(q, "pôr na playlist")
-        r["playlist"] = chave; feitos.append(r["titulo"])
+        for tentativa in range(3):
+            q = requests.post("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", headers=H, timeout=30,
+                              json={"snippet": {"playlistId": ids[titulo], "resourceId": {"kind": "youtube#video", "videoId": r["video_id"]}}})
+            if q.status_code != 409:
+                break
+            time.sleep(3)  # 409 às vezes vem quando entram vários seguidos; tenta de novo
+        if q.status_code == 409:
+            nota("Vini QA: playlist", f"{r['titulo']} não entrou agora (409), tenta de novo amanhã", "warning"); continue
+        checar(q, "pôr na playlist")
+        dentro[titulo].add(r["video_id"]); r["playlist"] = chave; feitos.append(r["titulo"])
         json.dump(reg, open(REG, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+        time.sleep(0.5)
     return feitos
-
 
 def main():
     if not os.environ.get(ENV, "").strip():
