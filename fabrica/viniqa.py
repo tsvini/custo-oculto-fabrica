@@ -159,6 +159,65 @@ def comentar(tk_fn, reg):
             nota("Vini QA: comentário falhou", f"{r['titulo']}: {q.status_code} " + " ".join(q.text.split())[:300], "warning"); break
     return feitos
 
+SITE_PL = "https://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-playlist"
+PLAYLISTS = {
+    "vqa": ("Vida de QA: o dia a dia de um QA",
+            "Shorts e episódios do Vida de QA, o curso em formato de jogo onde você entra como estagiário no FlowDesk e vai até pleno, com Cypress.\n\nTodos os meus cursos, com os cupons do mês: " + SITE_PL),
+    "cy": ("Cypress para Leigos: testes automatizados do zero",
+           "Aulas e shorts do Cypress para Leigos, do primeiro teste ao CI/CD com GitHub Actions, pra quem nunca programou.\n\nTodos os meus cursos, com os cupons do mês: " + SITE_PL),
+    "pw": ("Playwright para Leigos: testes automatizados do zero",
+           "Aulas e shorts do Playwright para Leigos, explicadas linha por linha pra quem nunca programou.\n\nTodos os meus cursos, com os cupons do mês: " + SITE_PL),
+    "lanc": ("Próximos cursos: Playwright Nível 2 e Vida de QA 2",
+             "O que vem por aí. Deixa o seu e-mail no site pra ganhar um cupom no lançamento: " + SITE_PL),
+}
+
+
+def curso_de(link):
+    l = link or ""
+    if "udemy.com/course/vida-de-qa" in l:
+        return "vqa"
+    if "cypress-para-leigos" in l:
+        return "cy"
+    if "playwright-para-leigos" in l:
+        return "pw"
+    if "tsvini.github.io" in l:
+        return "lanc"
+    return None
+
+
+def playlists(tk_fn, reg):
+    """põe cada vídeo na playlist do curso dele (cria a playlist na primeira vez). Marca r["playlist"] pra não repetir."""
+    mapa = {}
+    for ag in glob.glob(os.path.join(RAIZ, "projetos", "*", "agenda.json")):
+        a = json.load(open(ag, encoding="utf8")); slug = os.path.basename(os.path.dirname(ag)).replace("-", "_")
+        for it in a["videos"]:
+            mapa[it.get("arquivo") or f"{slug}_short{it['short']}.mp4"] = curso_de(it.get("link") or a.get("link_curso"))
+    pend = sorted([r for r in reg if not r.get("playlist") and mapa.get(r["arquivo"])], key=lambda r: r["publishAt"])
+    if not pend:
+        return []
+    tk = tk_fn(); H = {"Authorization": f"Bearer {tk}"}
+    ids, pagina = {}, None
+    while True:
+        q = checar(requests.get("https://www.googleapis.com/youtube/v3/playlists", headers=H, timeout=30,
+                                params={"part": "snippet", "mine": "true", "maxResults": 50, **({"pageToken": pagina} if pagina else {})}), "ler playlists").json()
+        for pl in q.get("items", []):
+            ids[pl["snippet"]["title"]] = pl["id"]
+        pagina = q.get("nextPageToken")
+        if not pagina:
+            break
+    feitos = []
+    for r in pend:
+        chave = mapa[r["arquivo"]]; titulo, desc = PLAYLISTS[chave]
+        if titulo not in ids:
+            q = checar(requests.post("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", headers=H, timeout=30,
+                                     json={"snippet": {"title": titulo, "description": desc, "defaultLanguage": "pt-BR"}, "status": {"privacyStatus": "public"}}), "criar playlist")
+            ids[titulo] = q.json()["id"]
+        checar(requests.post("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", headers=H, timeout=30,
+                             json={"snippet": {"playlistId": ids[titulo], "resourceId": {"kind": "youtube#video", "videoId": r["video_id"]}}}), "pôr na playlist")
+        r["playlist"] = chave; feitos.append(r["titulo"])
+        json.dump(reg, open(REG, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    return feitos
+
 
 def main():
     if not os.environ.get(ENV, "").strip():
@@ -196,6 +255,14 @@ def main():
         at = atualizar_descricoes(lambda: tk or token(), reg)
         if at:
             ok.append(f"descrição nova em {len(at)} vídeo(s)")
+        try:
+            pl = playlists(lambda: tk or token(), reg)
+            if pl:
+                ok.append(f"{len(pl)} vídeo(s) nas playlists dos cursos")
+        except Cota:
+            raise
+        except Exception as e:
+            ok.append(f"playlists: {str(e)[:200]}")
     except Cota as e:
         ok.append(f"limite do YouTube: o resto sobe amanhã ({str(e)[:200]})")
     except Exception as e:
