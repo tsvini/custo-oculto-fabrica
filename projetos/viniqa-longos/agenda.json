@@ -1,0 +1,24 @@
+{
+ "canal": "Vini QA",
+ "link_curso": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+ "site": "https://tsvini.github.io/flowdesk/vida-de-qa/",
+ "midia": "viniqa-lote3",
+ "videos": [
+  {
+   "short": 1,
+   "arquivo": "viniqa_longo1_vida_de_qa_ep00_02.mp4",
+   "miniatura": "viniqa_longo1_miniatura.jpg",
+   "data": "2026-12-17",
+   "hora": "19:00",
+   "titulo": "Seu primeiro dia como QA: os 3 primeiros episódios do Vida de QA",
+   "legenda": "Segunda-feira, 8h50. Você acabou de chegar no FlowDesk como QA estagiário. Esses são os 3 primeiros episódios do Vida de QA, completos: o primeiro card, a primeira decisão e a primeira conversa com o product owner.\n\nCapítulos:\n0:00 Primeiro dia no FlowDesk\n3:42 O que falta no card\n8:19 A conversa com o Rafael\n11:15 Onde continua\n\nQuer jogar junto? O FlowDesk, o sistema onde as missões acontecem, é aberto pra qualquer pessoa: https://tsvini.github.io/flowdesk/ #qa #vidadeqa #carreiraqa #testes #cypress",
+   "link": "https://www.udemy.com/course/vida-de-qa/?couponCode=LANCAMENTO",
+   "curso_txt": "O curso completo, de estagiário a pleno com Cypress, em formato de jogo",
+   "cupom": {
+    "texto": "🔥 Até 8/1, sai por R$ 24,90 com o cupom LANCAMENTO (já vem aplicado no link).",
+    "ate": "2027-01-09",
+    "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
+   }
+  }
+ ]
+}

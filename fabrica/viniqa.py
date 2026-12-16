@@ -78,6 +78,19 @@ def tags_de(item):
     return (hs + ["testes automatizados", "automação de testes"])[:12] if hs else None
 
 
+def miniatura(tk, vid, arq, pasta, midia=None):
+    """capa própria do vídeo (só vídeo longo). Se o YouTube recusar (canal sem verificação etc.), avisa e segue."""
+    try:
+        baixar(arq, pasta, midia)
+        with open(os.path.join(pasta, arq), "rb") as f:
+            r = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+                              headers={"Authorization": f"Bearer {tk}", "Content-Type": "image/jpeg"}, data=f.read(), timeout=120)
+        if r.status_code not in (200, 201):
+            nota("Vini QA", f"capa de {vid} não entrou: {r.status_code} {r.text[:200]}", "warning")
+    except Exception as e:
+        nota("Vini QA", f"capa de {vid} não entrou: {str(e)[:200]}", "warning")
+
+
 def subir(tk, path, titulo, desc, quando, tags=None):
     corpo = {"snippet": {"title": titulo[:100], "description": desc, "categoryId": "27", "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR",
                          "tags": tags or ["cypress", "qa", "testes automatizados", "automação de testes", "curso de cypress"]},
@@ -100,7 +113,7 @@ def atualizar_descricoes(tk_fn, reg):
     for ag in glob.glob(os.path.join(RAIZ, "projetos", "*", "agenda.json")):
         a = json.load(open(ag, encoding="utf8")); slug = os.path.basename(os.path.dirname(ag)).replace("-", "_")
         for it in a["videos"]:
-            agendas[f"{slug}_short{it['short']}.mp4"] = descricao(it, a["link_curso"], a.get("cupom"), a, f"yt-{slug}-{it['short']}")
+            agendas[it.get("arquivo") or f"{slug}_short{it['short']}.mp4"] = descricao(it, a["link_curso"], a.get("cupom"), a, f"yt-{slug}-{it['short']}")
     feitos = []; tk = None
     for r in reg:
         nova = agendas.get(r["arquivo"])
@@ -160,7 +173,7 @@ def main():
         for ag in sorted(glob.glob(os.path.join(RAIZ, "projetos", "*", "agenda.json"))):
             a = json.load(open(ag, encoding="utf8")); slug = os.path.basename(os.path.dirname(ag)).replace("-", "_")
             for it in a["videos"]:
-                arq = f"{slug}_short{it['short']}.mp4"
+                arq = it.get("arquivo") or f"{slug}_short{it['short']}.mp4"
                 h, m = map(int, it.get("hora", "12:00").split(":"))
                 quando = dt.datetime.fromisoformat(it["data"]).replace(hour=h, minute=m, tzinfo=BRT)
                 if arq in feitos:
@@ -172,6 +185,8 @@ def main():
                     baixar(arq, t, a.get("midia"))
                     desc = descricao(it, a["link_curso"], a.get("cupom"), a, f"yt-{slug}-{it['short']}")
                     vid = subir(tk, os.path.join(t, arq), it["titulo"], desc, quando, tags_de(it))
+                    if it.get("miniatura"):
+                        miniatura(tk, vid, it["miniatura"], t, a.get("midia"))
                 reg.append({"arquivo": arq, "titulo": it["titulo"], "video_id": vid, "publishAt": quando.isoformat(), "desc": desc})
                 json.dump(reg, open(REG, "w", encoding="utf8"), ensure_ascii=False, indent=1)
                 ok.append(f"{it['titulo']} → {quando:%d/%m %Hh} (youtu.be/{vid})")

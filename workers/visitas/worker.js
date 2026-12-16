@@ -47,6 +47,8 @@ async function resumo(env) {
 function nomeOrigem(o) {
   let m = o.match(/^yt-viniqa_lote(\d+)-(\d+)$/);
   if (m) return `YouTube · short ${m[2]} (lote ${m[1]})`;
+  m = o.match(/^yt-viniqa_longos-(\d+)$/);
+  if (m) return `YouTube · vídeo longo ${m[1]}`;
   const fixos = {
     'yt-canal': 'YouTube · link do canal', 'udemy-perfil': 'Udemy · seu perfil de instrutor', 'direto': 'Direto (digitou ou link sem origem)',
     'flowdesk': 'O próprio FlowDesk', 'www.youtube.com': 'YouTube (sem marca)', 'youtube.com': 'YouTube (sem marca)', 'm.youtube.com': 'YouTube (sem marca)',
