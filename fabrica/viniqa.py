@@ -212,8 +212,10 @@ def playlists(tk_fn, reg):
             q = checar(requests.post("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", headers=H, timeout=30,
                                      json={"snippet": {"title": titulo, "description": desc, "defaultLanguage": "pt-BR"}, "status": {"privacyStatus": "public"}}), "criar playlist")
             ids[titulo] = q.json()["id"]
-        checar(requests.post("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", headers=H, timeout=30,
-                             json={"snippet": {"playlistId": ids[titulo], "resourceId": {"kind": "youtube#video", "videoId": r["video_id"]}}}), "pôr na playlist")
+        q = requests.post("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", headers=H, timeout=30,
+                          json={"snippet": {"playlistId": ids[titulo], "resourceId": {"kind": "youtube#video", "videoId": r["video_id"]}}})
+        if q.status_code != 409:  # 409: o vídeo já está nessa playlist
+            checar(q, "pôr na playlist")
         r["playlist"] = chave; feitos.append(r["titulo"])
         json.dump(reg, open(REG, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     return feitos
