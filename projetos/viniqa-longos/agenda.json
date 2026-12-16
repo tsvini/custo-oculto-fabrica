@@ -19,6 +19,86 @@
     "ate": "2027-01-09",
     "link_depois": "https://www.udemy.com/course/vida-de-qa/?referralCode=E377AB184BEEBACC7A12"
    }
+  },
+  {
+   "short": 2,
+   "arquivo": "viniqa_longo2_playwright_parte1.mp4",
+   "miniatura": "viniqa_longo2_miniatura.jpg",
+   "data": "2026-12-22",
+   "hora": "19:00",
+   "titulo": "Playwright do zero: criando o projeto e rodando o primeiro teste (aulas completas)",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   },
+   "legenda": "As primeiras aulas do Playwright para Leigos, completas: você cria o projeto, instala o Playwright, entende cada arquivo que ele criou e roda o primeiro teste, com o relatório HTML. Pra acompanhar, você precisa do VS Code e do Node.js instalados (no curso tem o passo a passo de cada um).\n\nCapítulos:\n0:00 O que você vai construir\n1:08 Criando o projeto e abrindo o terminal\n2:16 Instalando o Playwright\n3:31 Os arquivos que ele criou\n5:01 Rodando o teste de exemplo e o relatório HTML\n6:30 Onde continua #playwright #qa #testesautomatizados #automacao"
+  },
+  {
+   "short": 3,
+   "arquivo": "viniqa_longo3_cypress_parte1.mp4",
+   "miniatura": "viniqa_longo3_miniatura.jpg",
+   "data": "2026-12-29",
+   "hora": "19:00",
+   "titulo": "Cypress do zero: o que é teste automatizado e o seu primeiro arquivo de teste (aulas completas)",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   },
+   "legenda": "As primeiras aulas do Cypress para Leigos, completas: o que é teste automatizado, a instalação do Cypress, a primeira vez abrindo ele e a receita de um teste com describe e it. Pra acompanhar, você precisa do VS Code e do Node.js instalados (no curso tem o passo a passo de cada um).\n\nCapítulos:\n0:00 O que é teste automatizado?\n1:51 Instalando o Cypress\n3:07 Abrindo o Cypress pela primeira vez\n4:23 A receita de um teste: describe e it\n5:39 Onde continua #cypress #qa #testesautomatizados #automacao"
+  },
+  {
+   "short": 4,
+   "arquivo": "viniqa_longo4_playwright_parte2.mp4",
+   "miniatura": "viniqa_longo4_miniatura.jpg",
+   "data": "2027-01-05",
+   "hora": "19:00",
+   "titulo": "Seu primeiro teste de login com Playwright, linha por linha (aulas completas)",
+   "link": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?couponCode=PLAYWRIGHT-DEZ26",
+   "curso_txt": "Playwright para Leigos: testes automatizados do zero",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom PLAYWRIGHT-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/?referralCode=52D989C663DD4F764096"
+   },
+   "legenda": "Continuação do Playwright do zero: você escreve do zero um teste que abre o site, preenche usuário e senha, clica em Login e confere se o login deu certo, entendendo cada linha.\n\nCapítulos:\n0:00 A receita de um teste: test e expect\n2:04 page.goto: abrindo um site\n3:15 fill: preenchendo campos\n4:34 Clicando no botão e conferindo se o login deu certo\n7:25 Onde continua #playwright #qa #testesautomatizados #automacao"
+  },
+  {
+   "short": 5,
+   "arquivo": "viniqa_longo5_cicd.mp4",
+   "miniatura": "viniqa_longo5_miniatura.jpg",
+   "data": "2027-01-12",
+   "hora": "19:00",
+   "titulo": "CI/CD do zero: seus testes do Cypress rodando sozinhos no GitHub Actions",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   },
+   "legenda": "As 3 primeiras aulas do módulo de CI/CD do Cypress para Leigos, completas: o que é CI e CD, as peças do GitHub Actions e o seu primeiro pipeline rodando de verdade.\n\nCapítulos:\n0:00 O que é CI/CD\n3:03 As peças do GitHub Actions\n6:56 O seu primeiro pipeline\n12:42 Onde continua #cypress #cicd #githubactions #qa #testesautomatizados"
+  },
+  {
+   "short": 6,
+   "arquivo": "viniqa_longo6_cypress_parte2.mp4",
+   "miniatura": "viniqa_longo6_miniatura.jpg",
+   "data": "2027-01-19",
+   "hora": "19:00",
+   "titulo": "Seu primeiro teste no Cypress: visit, get, type, click e should (aulas completas)",
+   "link": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26",
+   "curso_txt": "Cypress para Leigos: do zero ao CI/CD com GitHub Actions",
+   "cupom": {
+    "texto": "🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).",
+    "ate": "2027-01-07",
+    "link_depois": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?referralCode=B33B2FA158B649E272C1"
+   },
+   "legenda": "Continuação do Cypress do zero: você abre o site de demonstração Sauce Demo, preenche usuário e senha, clica em Login e confere se o login deu certo, entendendo cada comando.\n\nCapítulos:\n0:00 cy.visit: abrindo um site\n0:58 cy.get e type: preenchendo campos\n2:30 click e should: conferindo o resultado\n4:38 Onde continua #cypress #qa #testesautomatizados #automacao"
   }
  ]
 }
