@@ -4,6 +4,22 @@
 // POST /c  {c: curso clicado, r: de onde veio}          -> conta +1 clique pra Udemy
 // GET  /resumo?k=SENHA                                  -> tudo em JSON
 // GET  /painel?k=SENHA                                  -> a mesma coisa numa página fácil de ler
+// Robô: navegador automatizado, nome de robô no navegador ou acesso vindo de rede de servidor (Google, Amazon...).
+// Gente de verdade vem da rede da operadora de internet de casa ou do celular.
+const UA_ROBO = /bot|crawl|spider|slurp|headless|lighthouse|inspectiontool|google-|bingpreview|facebookexternalhit|preview|python|curl|wget|httpclient|axios|node-fetch|go-http/i;
+const REDE_SERVIDOR = /google|amazon|aws|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|oracle|alibaba|tencent|facebook|meta platforms|cloudflare|fastly|vultr|choopa|leaseweb|scaleway|contabo|m247|datacamp/i;
+function eRobo(req, b) {
+  const ua = req.headers.get('user-agent') || '';
+  const rede = (req.cf && req.cf.asOrganization) || '';
+  return !!(b.w || !ua || UA_ROBO.test(ua) || REDE_SERVIDOR.test(rede));
+}
+function registro(req, b, tipo, pagina, origem, robo) {
+  const ua = req.headers.get('user-agent') || '';
+  const nav = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : (ua.slice(0, 30) || '?');
+  const so = /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : '?';
+  return { quando: new Date().toISOString(), tipo, pagina, origem, pais: (req.cf && req.cf.country) || '?', rede: ((req.cf && req.cf.asOrganization) || '?').slice(0, 40), nav: `${nav}/${so}`, robo: robo ? 1 : 0 };
+}
+
 const hoje = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);  // dia no horário de Brasília
 
 function cors(env) {
@@ -18,8 +34,8 @@ function limpa(s, max) {
 // assim duas visitas ao mesmo tempo nunca se perdem (o KV perdia, porque lia o valor velho antes de gravar).
 const contador = (env) => env.CONTADOR.get(env.CONTADOR.idFromName('geral'));
 
-async function soma(env, ...chaves) {
-  await contador(env).fetch('https://contador/soma', { method: 'POST', body: JSON.stringify({ chaves }) });
+async function soma(env, chaves, log) {
+  await contador(env).fetch('https://contador/soma', { method: 'POST', body: JSON.stringify({ chaves, log }) });
 }
 
 export class Contador {
@@ -28,6 +44,7 @@ export class Contador {
     state.blockConcurrencyWhile(async () => {
       this.sql.exec('CREATE TABLE IF NOT EXISTS k (chave TEXT PRIMARY KEY, n INTEGER NOT NULL)');
       this.sql.exec('CREATE TABLE IF NOT EXISTS meta (nome TEXT PRIMARY KEY, valor TEXT)');
+      this.sql.exec('CREATE TABLE IF NOT EXISTS log (id INTEGER PRIMARY KEY AUTOINCREMENT, quando TEXT, tipo TEXT, pagina TEXT, origem TEXT, pais TEXT, rede TEXT, nav TEXT, robo INTEGER)');
       // na primeira vez, traz o que o KV já tinha contado
       if (!this.sql.exec("SELECT 1 FROM meta WHERE nome = 'importado'").toArray().length && env.VISITAS) {
         let cursor;
@@ -41,17 +58,31 @@ export class Contador {
         } while (cursor);
         this.sql.exec("INSERT INTO meta (nome, valor) VALUES ('importado', ?)", new Date().toISOString());
       }
+      // 15 e 16/12: as visitas pelos links dos shorts antigos foram robôs lendo os links novos das descrições
+      // (shorts com 1 visualização na vida "mandaram" 3 visitas, e o canal tem 1 inscrito); passam pra robôs
+      if (!this.sql.exec("SELECT 1 FROM meta WHERE nome = 'robos_1516'").toArray().length) {
+        for (const { chave, n } of this.sql.exec("SELECT chave, n FROM k WHERE chave LIKE 'o|2026-12-15|yt-viniqa_lote%' OR chave LIKE 'o|2026-12-16|yt-viniqa_lote%'").toArray()) {
+          this.sql.exec('INSERT INTO k (chave, n) VALUES (?, ?) ON CONFLICT(chave) DO UPDATE SET n = n + excluded.n', 'r' + chave.slice(1), n);
+          this.sql.exec('DELETE FROM k WHERE chave = ?', chave);
+        }
+        this.sql.exec("INSERT INTO meta (nome, valor) VALUES ('robos_1516', ?)", new Date().toISOString());
+      }
     });
   }
 
   async fetch(req) {
     const u = new URL(req.url);
     if (u.pathname === '/soma') {
-      const { chaves } = await req.json();
+      const { chaves, log } = await req.json();
       for (const c of chaves || []) this.sql.exec('INSERT INTO k (chave, n) VALUES (?, 1) ON CONFLICT(chave) DO UPDATE SET n = n + 1', String(c).slice(0, 120));
+      if (log) {
+        this.sql.exec('INSERT INTO log (quando, tipo, pagina, origem, pais, rede, nav, robo) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', log.quando, log.tipo, log.pagina, log.origem, log.pais, log.rede, log.nav, log.robo);
+        this.sql.exec('DELETE FROM log WHERE id <= (SELECT MAX(id) - 300 FROM log)');
+      }
       return new Response('ok');
     }
     if (u.pathname === '/tudo') return Response.json(this.sql.exec('SELECT chave, n FROM k').toArray());
+    if (u.pathname === '/ultimas') return Response.json(this.sql.exec('SELECT quando, tipo, pagina, origem, pais, rede, nav, robo FROM log ORDER BY id DESC LIMIT 60').toArray());
     return new Response('?', { status: 404 });
   }
 }
@@ -61,7 +92,7 @@ async function corpo(req) {
 }
 
 async function resumo(env) {
-  const dias = {}, origens = {}, paginas = {}, cursos = {}, origem_cliques = {};
+  const dias = {}, origens = {}, paginas = {}, cursos = {}, origem_cliques = {}, robos = {};
   const linhas = await (await contador(env).fetch('https://contador/tudo')).json();
   for (const { chave, n } of linhas) {
     const [tipo, dia, nome] = chave.split('|');
@@ -71,10 +102,13 @@ async function resumo(env) {
     if (tipo === 'o') { dias[dia] = (dias[dia] || 0) + n; origens[nome] = (origens[nome] || 0) + n; }
     if (tipo === 'c') cursos[nome] = (cursos[nome] || 0) + n;
     if (tipo === 'x') origem_cliques[nome] = (origem_cliques[nome] || 0) + n;
+    if (tipo === 'r') robos[nome] = (robos[nome] || 0) + n;
   }
+  const ultimas = await (await contador(env).fetch('https://contador/ultimas')).json();
   const total = Object.values(dias).reduce((a, b) => a + b, 0);
   const cliques = Object.values(cursos).reduce((a, b) => a + b, 0);
-  return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas };
+  const robos_total = Object.values(robos).reduce((a, b) => a + b, 0);
+  return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas, robos_total, robos_por_origem: robos, ultimas };
 }
 
 // nomes legíveis pras origens
@@ -118,10 +152,12 @@ section{background:#16112a;border:1px solid #2c2350;border-radius:10px;padding:1
 table{width:100%;border-collapse:collapse}td{padding:5px 6px;border-top:1px solid #241c40}tr:first-child td{border-top:0}td.n{text-align:right;width:60px;font-variant-numeric:tabular-nums;color:#fff}
 td.b{width:34%}td.b i{display:block;height:8px;border-radius:4px;background:#8b5cf6}p.v{color:#a99fc4;margin:0}</style></head><body><main>
 <h1>Visitas do site dos cursos</h1><p class="s">tsvini.github.io/flowdesk/vida-de-qa · últimos 120 dias · cada pessoa conta uma vez por visita</p>
-<div class="k"><div><b>${r.total}</b><span>visitas</span></div><div><b>${r.cliques_udemy}</b><span>cliques pra Udemy</span></div></div>
+<div class="k"><div><b>${r.total}</b><span>visitas de gente</span></div><div><b>${r.cliques_udemy}</b><span>cliques pra Udemy</span></div><div><b>${r.robos_total}</b><span>robôs (não contam)</span></div></div>
 ${tabela('De onde veio quem visitou', r.de_onde_veio, nomeOrigem)}
 ${tabela('Em qual curso clicaram', r.cliques_por_curso, x => ({ 'vida-de-qa': 'Vida de QA', cypress: 'Cypress para Leigos', playwright: 'Playwright para Leigos' }[x] || x), 'Ninguém clicou num curso ainda.')}
 ${tabela('De onde veio quem clicou pra Udemy', r.cliques_por_origem, nomeOrigem, 'Ninguém clicou num curso ainda.')}
+${tabela('Robôs (não entram nas contas acima)', r.robos_por_origem, nomeOrigem, 'Nenhum robô.')}
+<section><h2>Últimas visitas</h2>${(r.ultimas || []).length ? `<table>${r.ultimas.slice(0, 30).map(v => `<tr><td>${v.quando.slice(8, 10)}/${v.quando.slice(5, 7)} ${v.quando.slice(11, 16)}</td><td>${v.tipo}${v.pagina ? ' ' + v.pagina.replace('/flowdesk/vida-de-qa', '') : ''}</td><td>${nomeOrigem(v.origem)}</td><td>${v.pais} · ${v.nav}</td><td>${v.robo ? 'robô' : 'gente'}</td></tr>`).join('')}</table>` : '<p class="v">Nada ainda.</p>'}</section>
 <section><h2>Visitas por dia</h2>${ultimos ? `<table>${ultimos}</table>` : '<p class="v">Nada ainda.</p>'}</section>
 </main></body></html>`;
 }
@@ -134,8 +170,8 @@ export default {
       const b = await corpo(req);
       const p = limpa(b.p, 60) || '/';
       const r = limpa(b.r, 40) || 'direto';
-      const d = hoje();
-      await soma(env, `d|${d}|${p}`, `o|${d}|${r}`);
+      const d = hoje(); const robo = eRobo(req, b);
+      await soma(env, robo ? [`r|${d}|${r}`] : [`d|${d}|${p}`, `o|${d}|${r}`], registro(req, b, 'visita', p, r, robo));
       return new Response('ok', { headers: h });
     }
     if (u.pathname === '/c' && req.method === 'POST') {
@@ -143,8 +179,8 @@ export default {
       const c = limpa(b.c, 30);
       if (!['vida-de-qa', 'cypress', 'playwright'].includes(c)) return new Response('?', { status: 400, headers: h });
       const r = limpa(b.r, 40) || 'direto';
-      const d = hoje();
-      await soma(env, `c|${d}|${c}`, `x|${d}|${r}`);
+      const d = hoje(); const robo = eRobo(req, b);
+      await soma(env, robo ? [`rc|${d}|${c}`] : [`c|${d}|${c}`, `x|${d}|${r}`], registro(req, b, 'clique ' + c, '', r, robo));
       return new Response('ok', { headers: h });
     }
     if ((u.pathname === '/resumo' || u.pathname === '/painel') && req.method === 'GET') {
