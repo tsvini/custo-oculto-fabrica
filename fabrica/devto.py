@@ -14,7 +14,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PASTA = os.path.join(RAIZ, "projetos", "tutoriais")
 REG = os.path.join(RAIZ, "publicados_devto.json")
 STATUS = os.path.join(RAIZ, "devto_status.txt")
-ORDEM = ["primeiro-teste-cypress", "primeiro-teste-playwright", "cicd-github-actions", "gherkin-dado-quando-entao"]
+ORDEM = ["primeiro-teste-cypress", "primeiro-teste-playwright", "cicd-github-actions", "gherkin-dado-quando-entao",
+         "plano-de-testes", "seletores-playwright", "ia-nos-testes", "auto-wait-playwright", "como-reportar-bug",
+         "trace-viewer-playwright", "reteste-e-regressao", "teste-flaky", "teste-de-api-erros-cypress", "teste-de-acessibilidade"]
 INTERVALO_DIAS = 7
 API = "https://dev.to/api"
 
