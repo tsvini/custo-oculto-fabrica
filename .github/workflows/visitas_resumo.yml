@@ -16,6 +16,7 @@ jobs:
           r = json.load(open('/tmp/r.json'))
           ordena = lambda d: sorted(d.items(), key=lambda x: -x[1])
           print(f"Visitas de gente: {r['total']} · cliques pra Udemy: {r['cliques_udemy']} · robôs (fora da conta): {r.get('robos_total', 0)}")
+          ef = r.get('efetivacoes', {}); print(f"Efetivações no FlowDesk: júnior {ef.get('junior', 0)} · pleno {ef.get('pleno', 0)}")
           print("Por dia: " + ", ".join(f"{k} {v}" for k, v in sorted(r['por_dia'].items())[-14:]))
           print("De onde veio: " + ", ".join(f"{k} {v}" for k, v in ordena(r['de_onde_veio'])[:25]))
           print("Páginas: " + ", ".join(f"{k} {v}" for k, v in ordena(r['paginas'])[:15]))

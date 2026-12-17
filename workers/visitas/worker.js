@@ -2,6 +2,8 @@
 // Sem cookie e sem dado pessoal: guarda só o dia, a página, de onde a pessoa veio e em qual curso ela clicou.
 // POST /v  {p: caminho da página, r: de onde veio}     -> conta +1 visita
 // POST /c  {c: curso clicado, r: de onde veio}          -> conta +1 clique pra Udemy
+// POST /e  {n: 'junior' | 'pleno'}                      -> um aluno acabou de ser efetivado (só o nível, sem nome)
+// GET  /efetivacoes                                    -> as últimas efetivações (público, sem nome) pra página do curso
 // GET  /resumo?k=SENHA                                  -> tudo em JSON
 // GET  /painel?k=SENHA                                  -> a mesma coisa numa página fácil de ler
 // Robô: navegador automatizado, nome de robô no navegador ou acesso vindo de rede de servidor (Google, Amazon...).
@@ -45,6 +47,9 @@ export class Contador {
       this.sql.exec('CREATE TABLE IF NOT EXISTS k (chave TEXT PRIMARY KEY, n INTEGER NOT NULL)');
       this.sql.exec('CREATE TABLE IF NOT EXISTS meta (nome TEXT PRIMARY KEY, valor TEXT)');
       this.sql.exec('CREATE TABLE IF NOT EXISTS log (id INTEGER PRIMARY KEY AUTOINCREMENT, quando TEXT, tipo TEXT, pagina TEXT, origem TEXT, pais TEXT, rede TEXT, nav TEXT, robo INTEGER)');
+      // efetivações no FlowDesk: só o nível e quando (nada de nome); efet_vez evita contar duas vezes a mesma pessoa no mesmo dia
+      this.sql.exec('CREATE TABLE IF NOT EXISTS efet (id INTEGER PRIMARY KEY AUTOINCREMENT, quando TEXT NOT NULL, nivel TEXT NOT NULL)');
+      this.sql.exec('CREATE TABLE IF NOT EXISTS efet_vez (h TEXT PRIMARY KEY, dia TEXT NOT NULL)');
       // na primeira vez, traz o que o KV já tinha contado
       if (!this.sql.exec("SELECT 1 FROM meta WHERE nome = 'importado'").toArray().length && env.VISITAS) {
         let cursor;
@@ -81,6 +86,21 @@ export class Contador {
       }
       return new Response('ok');
     }
+    if (u.pathname === '/efet') {
+      const { nivel, h, dia } = await req.json();
+      this.sql.exec('DELETE FROM efet_vez WHERE dia < ?', dia.slice(0, 8) + '00');
+      if (this.sql.exec('SELECT 1 FROM efet_vez WHERE h = ?', h).toArray().length) return new Response('repetida');
+      this.sql.exec('INSERT INTO efet_vez (h, dia) VALUES (?, ?)', h, dia);
+      this.sql.exec('INSERT INTO efet (quando, nivel) VALUES (?, ?)', new Date().toISOString(), nivel);
+      return new Response('ok');
+    }
+    if (u.pathname === '/efet-lista') {
+      const desde = new Date(Date.now() - 30 * 864e5).toISOString(), mes = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 7);
+      const ultimas = this.sql.exec('SELECT quando, nivel FROM efet WHERE quando >= ? ORDER BY id DESC LIMIT 6', desde).toArray();
+      const conta = (onde, ...v) => Object.fromEntries(['junior', 'pleno'].map((n) => [n, this.sql.exec(`SELECT COUNT(*) AS n FROM efet WHERE nivel = ?${onde}`, n, ...v).one().n]));
+      // o mês conta no horário de Brasília
+      return Response.json({ ultimas, mes, no_mes: conta(" AND substr(datetime(quando, '-3 hours'), 1, 7) = ?", mes), total: conta('') });
+    }
     if (u.pathname === '/tudo') return Response.json(this.sql.exec('SELECT chave, n FROM k').toArray());
     if (u.pathname === '/ultimas') return Response.json(this.sql.exec('SELECT quando, tipo, pagina, origem, pais, rede, nav, robo FROM log ORDER BY id DESC LIMIT 60').toArray());
     return new Response('?', { status: 404 });
@@ -92,7 +112,7 @@ async function corpo(req) {
 }
 
 async function resumo(env) {
-  const dias = {}, origens = {}, paginas = {}, cursos = {}, origem_cliques = {}, robos = {};
+  const dias = {}, origens = {}, paginas = {}, cursos = {}, origem_cliques = {}, robos = {}, efetivacoes = {};
   const detalhe = {};  // dia -> {origem: n, 'página X': n}
   const linhas = await (await contador(env).fetch('https://contador/tudo')).json();
   for (const { chave, n } of linhas) {
@@ -105,12 +125,13 @@ async function resumo(env) {
     if (tipo === 'c') cursos[nome] = (cursos[nome] || 0) + n;
     if (tipo === 'x') origem_cliques[nome] = (origem_cliques[nome] || 0) + n;
     if (tipo === 'r') robos[nome] = (robos[nome] || 0) + n;
+    if (tipo === 'e') efetivacoes[nome] = (efetivacoes[nome] || 0) + n;
   }
   const ultimas = await (await contador(env).fetch('https://contador/ultimas')).json();
   const total = Object.values(dias).reduce((a, b) => a + b, 0);
   const cliques = Object.values(cursos).reduce((a, b) => a + b, 0);
   const robos_total = Object.values(robos).reduce((a, b) => a + b, 0);
-  return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas, robos_total, robos_por_origem: robos, ultimas, detalhe_por_dia: detalhe };
+  return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas, robos_total, robos_por_origem: robos, efetivacoes, ultimas, detalhe_por_dia: detalhe };
 }
 
 // nomes legíveis pras origens
@@ -184,6 +205,22 @@ export default {
       const d = hoje(); const robo = eRobo(req, b);
       await soma(env, robo ? [`rc|${d}|${c}`] : [`c|${d}|${c}`, `x|${d}|${r}`], registro(req, b, 'clique ' + c, '', r, robo));
       return new Response('ok', { headers: h });
+    }
+    if (u.pathname === '/e' && req.method === 'POST') {
+      const b = await corpo(req);
+      const n = b.n === 'junior' || b.n === 'pleno' ? b.n : null;
+      if (!n) return new Response('?', { status: 400, headers: h });
+      const d = hoje(); const robo = eRobo(req, b);
+      if (robo) { await soma(env, [`re|${d}|${n}`], registro(req, b, 'efetivação ' + n, '', '', true)); return new Response('ok', { headers: h }); }
+      const ip = req.headers.get('cf-connecting-ip') || 'x';
+      const hh = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${ip}|${d}|${n}`)))].map((x) => x.toString(16).padStart(2, '0')).join('');
+      const nova = (await (await contador(env).fetch('https://contador/efet', { method: 'POST', body: JSON.stringify({ nivel: n, h: hh, dia: d }) })).text()) === 'ok';
+      if (nova) await soma(env, [`e|${d}|${n}`], registro(req, b, 'efetivação ' + n, '', '', false));
+      return new Response('ok', { headers: h });
+    }
+    if (u.pathname === '/efetivacoes' && req.method === 'GET') {
+      const r = await (await contador(env).fetch('https://contador/efet-lista')).text();
+      return new Response(r, { headers: { ...h, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
     }
     if ((u.pathname === '/resumo' || u.pathname === '/painel') && req.method === 'GET') {
       if (!env.ADMIN || u.searchParams.get('k') !== env.ADMIN) return new Response('senha errada', { status: 403, headers: h });
