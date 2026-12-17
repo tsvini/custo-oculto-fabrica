@@ -14,9 +14,46 @@ function limpa(s, max) {
   return String(s || '').toLowerCase().replace(/[^a-z0-9./_-]/g, '').slice(0, max);
 }
 
-async function soma(env, chave) {
-  const n = parseInt((await env.VISITAS.get(chave)) || '0', 10) + 1;
-  await env.VISITAS.put(chave, String(n), { expirationTtl: 60 * 60 * 24 * 120 });
+// Os números ficam num Durable Object (um só, "geral"), que atende uma visita de cada vez:
+// assim duas visitas ao mesmo tempo nunca se perdem (o KV perdia, porque lia o valor velho antes de gravar).
+const contador = (env) => env.CONTADOR.get(env.CONTADOR.idFromName('geral'));
+
+async function soma(env, ...chaves) {
+  await contador(env).fetch('https://contador/soma', { method: 'POST', body: JSON.stringify({ chaves }) });
+}
+
+export class Contador {
+  constructor(state, env) {
+    this.sql = state.storage.sql;
+    state.blockConcurrencyWhile(async () => {
+      this.sql.exec('CREATE TABLE IF NOT EXISTS k (chave TEXT PRIMARY KEY, n INTEGER NOT NULL)');
+      this.sql.exec('CREATE TABLE IF NOT EXISTS meta (nome TEXT PRIMARY KEY, valor TEXT)');
+      // na primeira vez, traz o que o KV já tinha contado
+      if (!this.sql.exec("SELECT 1 FROM meta WHERE nome = 'importado'").toArray().length && env.VISITAS) {
+        let cursor;
+        do {
+          const l = await env.VISITAS.list({ cursor });
+          for (const key of l.keys) {
+            const n = parseInt((await env.VISITAS.get(key.name)) || '0', 10);
+            if (n > 0) this.sql.exec('INSERT INTO k (chave, n) VALUES (?, ?) ON CONFLICT(chave) DO UPDATE SET n = n + excluded.n', key.name, n);
+          }
+          cursor = l.list_complete ? null : l.cursor;
+        } while (cursor);
+        this.sql.exec("INSERT INTO meta (nome, valor) VALUES ('importado', ?)", new Date().toISOString());
+      }
+    });
+  }
+
+  async fetch(req) {
+    const u = new URL(req.url);
+    if (u.pathname === '/soma') {
+      const { chaves } = await req.json();
+      for (const c of chaves || []) this.sql.exec('INSERT INTO k (chave, n) VALUES (?, 1) ON CONFLICT(chave) DO UPDATE SET n = n + 1', String(c).slice(0, 120));
+      return new Response('ok');
+    }
+    if (u.pathname === '/tudo') return Response.json(this.sql.exec('SELECT chave, n FROM k').toArray());
+    return new Response('?', { status: 404 });
+  }
 }
 
 async function corpo(req) {
@@ -25,19 +62,16 @@ async function corpo(req) {
 
 async function resumo(env) {
   const dias = {}, origens = {}, paginas = {}, cursos = {}, origem_cliques = {};
-  let cursor;
-  do {
-    const l = await env.VISITAS.list({ cursor });
-    for (const k of l.keys) {
-      const [tipo, dia, nome] = k.name.split('|');
-      const n = parseInt((await env.VISITAS.get(k.name)) || '0', 10);
-      if (tipo === 'd') { dias[dia] = (dias[dia] || 0) + n; paginas[nome] = (paginas[nome] || 0) + n; }
-      if (tipo === 'o') origens[nome] = (origens[nome] || 0) + n;
-      if (tipo === 'c') cursos[nome] = (cursos[nome] || 0) + n;
-      if (tipo === 'x') origem_cliques[nome] = (origem_cliques[nome] || 0) + n;
-    }
-    cursor = l.list_complete ? null : l.cursor;
-  } while (cursor);
+  const linhas = await (await contador(env).fetch('https://contador/tudo')).json();
+  for (const { chave, n } of linhas) {
+    const [tipo, dia, nome] = chave.split('|');
+    // o dia conta pelas origens: cada visita soma 1 em exatamente uma origem
+    // (as páginas de 15 e 16/12 ficaram com menos, do tempo em que o KV perdia contagem)
+    if (tipo === 'd') paginas[nome] = (paginas[nome] || 0) + n;
+    if (tipo === 'o') { dias[dia] = (dias[dia] || 0) + n; origens[nome] = (origens[nome] || 0) + n; }
+    if (tipo === 'c') cursos[nome] = (cursos[nome] || 0) + n;
+    if (tipo === 'x') origem_cliques[nome] = (origem_cliques[nome] || 0) + n;
+  }
   const total = Object.values(dias).reduce((a, b) => a + b, 0);
   const cliques = Object.values(cursos).reduce((a, b) => a + b, 0);
   return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas };
@@ -101,8 +135,7 @@ export default {
       const p = limpa(b.p, 60) || '/';
       const r = limpa(b.r, 40) || 'direto';
       const d = hoje();
-      await soma(env, `d|${d}|${p}`);
-      await soma(env, `o|${d}|${r}`);
+      await soma(env, `d|${d}|${p}`, `o|${d}|${r}`);
       return new Response('ok', { headers: h });
     }
     if (u.pathname === '/c' && req.method === 'POST') {
@@ -111,8 +144,7 @@ export default {
       if (!['vida-de-qa', 'cypress', 'playwright'].includes(c)) return new Response('?', { status: 400, headers: h });
       const r = limpa(b.r, 40) || 'direto';
       const d = hoje();
-      await soma(env, `c|${d}|${c}`);
-      await soma(env, `x|${d}|${r}`);
+      await soma(env, `c|${d}|${c}`, `x|${d}|${r}`);
       return new Response('ok', { headers: h });
     }
     if ((u.pathname === '/resumo' || u.pathname === '/painel') && req.method === 'GET') {

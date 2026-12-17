@@ -8,6 +8,15 @@ compatibility_date = "2026-10-01"
 binding = "VISITAS"
 id = "COLAR_O_ID_AQUI"
 
+# os números ficam no Durable Object Contador (SQLite); o KV fica só pra importar o que já tinha
+[[durable_objects.bindings]]
+name = "CONTADOR"
+class_name = "Contador"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Contador"]
+
 [vars]
 ORIGEM = "https://tsvini.github.io"
 # a senha do resumo é a mesma do painel do FlowDesk: npx wrangler secret put ADMIN
