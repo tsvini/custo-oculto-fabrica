@@ -1,9 +1,9 @@
 {
- "atualizado": "16/12/2026 23:48",
+ "atualizado": "17/12/2026 13:56",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25188,
+   "views_total": 25195,
    "videos": 71,
    "views_28d": 11413,
    "views_7d": 65,
@@ -167,7 +167,7 @@
   "vini_qa": {
    "seguidores": 1,
    "views_total": 650,
-   "videos": 18,
+   "videos": 19,
    "views_28d": 99,
    "views_7d": 5,
    "seguidores_28d": 0,
@@ -321,7 +321,7 @@
    "seguidores": 124,
    "curtidas": 993,
    "videos": 52,
-   "views_total": 6943,
+   "views_total": 6944,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -395,15 +395,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-17T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Seu primeiro dia como QA",
-   "tipo": "short",
-   "id": "IzEf_0kvMKE",
-   "url": "https://studio.youtube.com/video/IzEf_0kvMKE/edit"
-  },
   {
    "quando": "2026-12-17T19:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
