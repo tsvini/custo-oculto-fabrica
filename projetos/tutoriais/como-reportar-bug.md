@@ -4,7 +4,7 @@ published: true
 description: "Título, passos, esperado, obtido e evidência: o report que a dev consegue reproduzir sem te perguntar nada, com dois exemplos reais."
 tags: testing, qa, braziliandevs, beginners
 canonical_url: https://tsvini.github.io/flowdesk/vida-de-qa/tutoriais/como-reportar-bug/
-cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa.jpg
+cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa2.jpg
 ---
 
 *Esse tutorial é baseado nos episódios 7 e 8 do meu curso Vida de QA.*

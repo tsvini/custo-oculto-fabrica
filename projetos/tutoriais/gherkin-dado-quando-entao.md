@@ -4,7 +4,7 @@ published: true
 description: "Como escrever cenários de teste que o time inteiro entende, e os 3 erros que mais aparecem."
 tags: bdd, testing, braziliandevs, beginners
 canonical_url: https://tsvini.github.io/flowdesk/vida-de-qa/tutoriais/gherkin-dado-quando-entao/
-cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa.jpg
+cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa2.jpg
 ---
 
 *Esse tutorial é baseado no episódio 5 do meu curso Vida de QA.*

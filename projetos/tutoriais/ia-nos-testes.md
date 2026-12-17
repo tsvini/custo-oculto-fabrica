@@ -4,7 +4,7 @@ published: true
 description: "Como revisar casos e testes escritos por IA, por que um teste verde pode não testar nada e o que nunca colar num assistente."
 tags: ai, testing, qa, braziliandevs
 canonical_url: https://tsvini.github.io/flowdesk/vida-de-qa/tutoriais/ia-nos-testes/
-cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa.jpg
+cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa2.jpg
 ---
 
 *Esse tutorial é baseado nos episódios 61 a 64 do meu curso Vida de QA.*

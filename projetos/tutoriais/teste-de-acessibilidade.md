@@ -4,7 +4,7 @@ published: true
 description: "Três jeitos de testar acessibilidade: só com o teclado, pelo nome que o leitor de tela fala e com o robô axe no Cypress."
 tags: a11y, cypress, testing, braziliandevs
 canonical_url: https://tsvini.github.io/flowdesk/vida-de-qa/tutoriais/teste-de-acessibilidade/
-cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa.jpg
+cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa2.jpg
 ---
 
 *Esse tutorial é baseado nos episódios 53 a 56 do meu curso Vida de QA.*

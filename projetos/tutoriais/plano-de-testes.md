@@ -4,7 +4,7 @@ published: true
 description: "Um plano de testes de verdade, cenário por cenário: o que testar, como escrever o esperado e como testar a borda de cada regra."
 tags: testing, qa, braziliandevs, beginners
 canonical_url: https://tsvini.github.io/flowdesk/vida-de-qa/tutoriais/plano-de-testes/
-cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa.jpg
+cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa2.jpg
 ---
 
 *Esse tutorial é baseado nos episódios 3 e 4 do meu curso Vida de QA.*

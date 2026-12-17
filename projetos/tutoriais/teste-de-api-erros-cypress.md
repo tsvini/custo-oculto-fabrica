@@ -4,7 +4,7 @@ published: true
 description: "Como conferir o não do servidor no Cypress: códigos de status, mensagem de erro e a pegadinha do failOnStatusCode."
 tags: cypress, api, testing, braziliandevs
 canonical_url: https://tsvini.github.io/flowdesk/vida-de-qa/tutoriais/teste-de-api-erros-cypress/
-cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa.jpg
+cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa2.jpg
 ---
 
 *Esse tutorial é baseado no episódio 41 do meu curso Vida de QA.*

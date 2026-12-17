@@ -4,7 +4,7 @@ published: true
 description: "O reteste prova que o bug sumiu. A regressão prova que o resto continua de pé. Como escolher os cenários com análise de impacto."
 tags: testing, qa, braziliandevs, beginners
 canonical_url: https://tsvini.github.io/flowdesk/vida-de-qa/tutoriais/reteste-e-regressao/
-cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa.jpg
+cover_image: https://tsvini.github.io/flowdesk/vida-de-qa/img/udemy_capa2.jpg
 ---
 
 *Esse tutorial é baseado nos episódios 10, 11 e 12 do meu curso Vida de QA.*
