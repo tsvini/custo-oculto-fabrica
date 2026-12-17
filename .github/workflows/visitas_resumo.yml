@@ -1,0 +1,24 @@
+name: Resumo das visitas do site
+# Lê o contador de visitas do site dos cursos com a senha que já está nos segredos (FLOWDESK_ADMIN)
+# e mostra só os números (a senha nunca aparece no log).
+on:
+  workflow_dispatch:
+jobs:
+  resumo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Números do contador
+        env: { ADMIN: '${{ secrets.FLOWDESK_ADMIN }}' }
+        run: |
+          curl -sf --get "https://flowdesk-visitas.tsvini111.workers.dev/resumo" --data-urlencode "k=$ADMIN" -o /tmp/r.json || { echo "::error::não consegui ler o contador"; exit 1; }
+          python3 - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open('/tmp/r.json'))
+          ordena = lambda d: sorted(d.items(), key=lambda x: -x[1])
+          print(f"Visitas no total: {r['total']} · cliques pra Udemy: {r['cliques_udemy']}")
+          print("Por dia: " + ", ".join(f"{k} {v}" for k, v in sorted(r['por_dia'].items())[-14:]))
+          print("De onde veio: " + ", ".join(f"{k} {v}" for k, v in ordena(r['de_onde_veio'])[:25]))
+          print("Páginas: " + ", ".join(f"{k} {v}" for k, v in ordena(r['paginas'])[:15]))
+          print("Cliques por curso: " + ", ".join(f"{k} {v}" for k, v in ordena(r['cliques_por_curso'])))
+          print("Cliques por origem: " + ", ".join(f"{k} {v}" for k, v in ordena(r['cliques_por_origem'])[:15]))
+          EOF
