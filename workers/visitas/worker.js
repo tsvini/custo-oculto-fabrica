@@ -72,6 +72,17 @@ export class Contador {
         }
         this.sql.exec("INSERT INTO meta (nome, valor) VALUES ('robos_1516', ?)", new Date().toISOString());
       }
+      // 17/12: as visitas "do YouTube" chegaram no mesmo minuto em que o vídeo foi publicado (12h e 19h), com o vídeo ainda com 0 visualizações: robô
+      if (!this.sql.exec("SELECT 1 FROM meta WHERE nome = 'robos_1712'").toArray().length) {
+        let tirou = 0;
+        for (const { chave, n } of this.sql.exec("SELECT chave, n FROM k WHERE chave LIKE 'o|2026-12-17|yt-viniqa_%'").toArray()) {
+          this.sql.exec('INSERT INTO k (chave, n) VALUES (?, ?) ON CONFLICT(chave) DO UPDATE SET n = n + excluded.n', 'r' + chave.slice(1), n);
+          this.sql.exec('DELETE FROM k WHERE chave = ?', chave); tirou += n;
+        }
+        if (tirou) this.sql.exec("UPDATE k SET n = MAX(0, n - ?) WHERE chave = 'd|2026-12-17|/flowdesk/vida-de-qa/'", tirou);
+        this.sql.exec("UPDATE log SET robo = 1 WHERE origem LIKE 'yt-viniqa_%' AND quando LIKE '2026-12-17%'");
+        this.sql.exec("INSERT INTO meta (nome, valor) VALUES ('robos_1712', ?)", new Date().toISOString());
+      }
     });
   }
 
