@@ -22,6 +22,8 @@ jobs:
           print("Cliques por curso: " + ", ".join(f"{k} {v}" for k, v in ordena(r['cliques_por_curso'])))
           print("Cliques por origem: " + ", ".join(f"{k} {v}" for k, v in ordena(r['cliques_por_origem'])[:15]))
           print("Robôs por origem: " + ", ".join(f"{k} {v}" for k, v in ordena(r.get('robos_por_origem', {}))[:25]))
+          for dia, det in sorted(r.get('detalhe_por_dia', {}).items()):
+              print(f"Dia {dia}: " + ", ".join(f"{k} {v}" for k, v in sorted(det.items())))
           for v in r.get('ultimas', [])[:15]:
               print(f"Última: {v['quando'][5:16]} {v['tipo']} {v['pagina']} · {v['origem']} · {v['pais']} · {v['rede']} · {v['nav']} · {'robô' if v['robo'] else 'gente'}")
           EOF

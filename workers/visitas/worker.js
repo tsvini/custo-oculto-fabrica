@@ -93,12 +93,14 @@ async function corpo(req) {
 
 async function resumo(env) {
   const dias = {}, origens = {}, paginas = {}, cursos = {}, origem_cliques = {}, robos = {};
+  const detalhe = {};  // dia -> {origem: n, 'página X': n}
   const linhas = await (await contador(env).fetch('https://contador/tudo')).json();
   for (const { chave, n } of linhas) {
     const [tipo, dia, nome] = chave.split('|');
     // o dia conta pelas origens: cada visita soma 1 em exatamente uma origem
     // (as páginas de 15 e 16/12 ficaram com menos, do tempo em que o KV perdia contagem)
     if (tipo === 'd') paginas[nome] = (paginas[nome] || 0) + n;
+    if (tipo === 'd' || tipo === 'o') { const k = tipo === 'd' ? 'página ' + nome : 'origem ' + nome; detalhe[dia] = detalhe[dia] || {}; detalhe[dia][k] = (detalhe[dia][k] || 0) + n; }
     if (tipo === 'o') { dias[dia] = (dias[dia] || 0) + n; origens[nome] = (origens[nome] || 0) + n; }
     if (tipo === 'c') cursos[nome] = (cursos[nome] || 0) + n;
     if (tipo === 'x') origem_cliques[nome] = (origem_cliques[nome] || 0) + n;
@@ -108,7 +110,7 @@ async function resumo(env) {
   const total = Object.values(dias).reduce((a, b) => a + b, 0);
   const cliques = Object.values(cursos).reduce((a, b) => a + b, 0);
   const robos_total = Object.values(robos).reduce((a, b) => a + b, 0);
-  return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas, robos_total, robos_por_origem: robos, ultimas };
+  return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas, robos_total, robos_por_origem: robos, ultimas, detalhe_por_dia: detalhe };
 }
 
 // nomes legíveis pras origens
