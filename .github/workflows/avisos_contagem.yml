@@ -1,0 +1,53 @@
+# Quantas pessoas entraram na lista "Me avisa do lançamento" (Vida de QA 2 e Playwright Nível 2).
+# Lê o armazenamento do worker flowdesk-avisos e imprime SÓ números: nenhum e-mail aparece no log (o repositório é público).
+name: Contagem da lista de lançamento
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 186070f2baf246ec5fa9128243a9ddf0
+    steps:
+      - name: Contar inscritos (só números)
+        run: |
+          python3 - <<'EOF'
+          import json, re, subprocess
+          def w(*a):
+              r = subprocess.run(['npx', '-y', 'wrangler@3', *a], capture_output=True, text=True)
+              return r.stdout if r.returncode == 0 else None
+          CURSOS = re.compile(r'(vida-de-qa-2|playwright-2|vq2|pw2)')
+          achou = False
+          # KV: conta chaves dos namespaces com "aviso" no nome (as chaves nunca são impressas)
+          kvs = json.loads(w('kv', 'namespace', 'list') or '[]')
+          for ns in kvs:
+              if 'aviso' not in ns.get('title', '').lower():
+                  continue
+              achou = True
+              chaves = json.loads(w('kv', 'key', 'list', f"--namespace-id={ns['id']}") or '[]')
+              por = {}
+              for c in chaves:
+                  m = CURSOS.search(c.get('name', ''))
+                  k = m.group(1) if m else 'sem curso no nome da chave'
+                  por[k] = por.get(k, 0) + 1
+              print(f"KV {ns['title']}: {len(chaves)} chaves · " + ', '.join(f'{k} {v}' for k, v in sorted(por.items())))
+          # D1: conta linhas das tabelas dos bancos com "aviso" no nome, e por curso se tiver essa coluna
+          dbs = json.loads(w('d1', 'list', '--json') or '[]')
+          for db in dbs:
+              if 'aviso' not in db.get('name', '').lower():
+                  continue
+              achou = True
+              q = lambda sql: json.loads(w('d1', 'execute', db['name'], '--remote', '--json', '--command', sql) or '[{"results":[]}]')[0]['results']
+              for t in [x['name'] for x in q("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%'")]:
+                  cols = [c['name'] for c in q(f'PRAGMA table_info("{t}")')]
+                  total = q(f'SELECT COUNT(*) AS n FROM "{t}"')[0]['n']
+                  linha = f"D1 {db['name']} · tabela {t} ({', '.join(cols)}): {total} linhas"
+                  if 'curso' in cols:
+                      linha += ' · ' + ', '.join(f"{r['curso']} {r['n']}" for r in q(f'SELECT curso, COUNT(*) AS n FROM "{t}" GROUP BY curso'))
+                  print(linha)
+          if not achou:
+              print('Não achei KV nem D1 com "aviso" no nome. Namespaces KV: ' + ', '.join(n.get('title', '') for n in kvs) + ' · Bancos D1: ' + ', '.join(d.get('name', '') for d in dbs))
+          EOF
