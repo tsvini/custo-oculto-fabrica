@@ -21,10 +21,10 @@ jobs:
               return r.stdout if r.returncode == 0 else None
           CURSOS = re.compile(r'(vida-de-qa-2|playwright-2|vq2|pw2)')
           achou = False
-          # KV: conta chaves dos namespaces com "aviso" no nome (as chaves nunca são impressas)
+          # KV: conta chaves dos namespaces com "aviso" ou "inscrit" no nome (as chaves nunca são impressas)
           kvs = json.loads(w('kv', 'namespace', 'list') or '[]')
           for ns in kvs:
-              if 'aviso' not in ns.get('title', '').lower():
+              if not re.search(r'aviso|inscrit', ns.get('title', '').lower()):
                   continue
               achou = True
               chaves = json.loads(w('kv', 'key', 'list', f"--namespace-id={ns['id']}") or '[]')
