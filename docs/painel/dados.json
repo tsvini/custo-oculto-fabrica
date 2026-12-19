@@ -1,18 +1,14 @@
 {
- "atualizado": "18/12/2026 13:29",
+ "atualizado": "18/12/2026 22:40",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25200,
+   "views_total": 25201,
    "videos": 71,
-   "views_28d": 10067,
-   "views_7d": 72,
-   "seguidores_28d": 90,
+   "views_28d": 9366,
+   "views_7d": 70,
+   "seguidores_28d": 81,
    "dia": [
-    [
-     "2026-11-20",
-     709
-    ],
     [
      "2026-11-21",
      1350
@@ -112,6 +108,10 @@
     [
      "2026-12-15",
      13
+    ],
+    [
+     "2026-12-16",
+     8
     ]
    ],
    "top": [
@@ -120,14 +120,7 @@
      "url": "https://youtu.be/ISnXOgL8j5k",
      "views": 2025,
      "retencao": 77,
-     "likes": 106
-    },
-    {
-     "titulo": "🍿 A EXPLOSÃO escondida dentro da PIPOCA! 🤯 #Shorts",
-     "url": "https://youtu.be/_eMUNaCDaF8",
-     "views": 1276,
-     "retencao": 65,
-     "likes": 94
+     "likes": 105
     },
     {
      "titulo": "🧅 A ARMA INVISÍVEL que faz você CHORAR! 😱 #Shorts",
@@ -149,6 +142,13 @@
      "views": 1044,
      "retencao": 38,
      "likes": 57
+    },
+    {
+     "titulo": "Como uma chave consegue abrir uma fechadura? #Shorts",
+     "url": "https://youtu.be/Kvl9tw1syYs",
+     "views": 1013,
+     "retencao": 50,
+     "likes": 41
     }
    ],
    "nome": "Custo Oculto (YouTube)"
@@ -168,14 +168,10 @@
    "seguidores": 1,
    "views_total": 661,
    "videos": 21,
-   "views_28d": 99,
-   "views_7d": 5,
+   "views_28d": 94,
+   "views_7d": 7,
    "seguidores_28d": 0,
    "dia": [
-    [
-     "2026-11-20",
-     8
-    ],
     [
      "2026-11-21",
      1
@@ -275,6 +271,10 @@
     [
      "2026-12-15",
      0
+    ],
+    [
+     "2026-12-16",
+     3
     ]
    ],
    "top": [
@@ -295,22 +295,22 @@
     {
      "titulo": "Seu primeiro teste automatizado",
      "url": "https://youtu.be/lyfD8rJ6F30",
-     "views": 14,
-     "retencao": 81,
-     "likes": 0
-    },
-    {
-     "titulo": "describe e it em português",
-     "url": "https://youtu.be/BLi8oll_W_8",
-     "views": 11,
-     "retencao": 39,
+     "views": 16,
+     "retencao": 84,
      "likes": 0
     },
     {
      "titulo": "Cypress ou Playwright: qual aprender primeiro?",
      "url": "https://youtu.be/Mi-ZkLYbZ_E",
-     "views": 11,
+     "views": 12,
      "retencao": 87,
+     "likes": 0
+    },
+    {
+     "titulo": "Como achar o nome de qualquer botão",
+     "url": "https://youtu.be/kzc27cwf_oo",
+     "views": 4,
+     "retencao": 25,
      "likes": 0
     }
    ],
@@ -321,7 +321,7 @@
    "seguidores": 124,
    "curtidas": 993,
    "videos": 52,
-   "views_total": 6946,
+   "views_total": 6951,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -344,7 +344,7 @@
     {
      "titulo": "📱 SEU CELULAR SABE EXATAMENTE ONDE VOCÊ TOCA! 🤯⚡ Mas como um simples pedaço de vidro conse",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7711695128271801606?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 94,
+     "views": 96,
      "likes": 4
     },
     {
