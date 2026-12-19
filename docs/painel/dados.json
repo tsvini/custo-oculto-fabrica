@@ -1,9 +1,9 @@
 {
- "atualizado": "18/12/2026 22:40",
+ "atualizado": "19/12/2026 12:36",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25201,
+   "views_total": 25207,
    "videos": 71,
    "views_28d": 9366,
    "views_7d": 70,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 1,
-   "views_total": 661,
-   "videos": 21,
+   "views_total": 688,
+   "videos": 22,
    "views_28d": 94,
    "views_7d": 7,
    "seguidores_28d": 0,
@@ -319,9 +319,9 @@
   "tiktok": {
    "usuario": "MICROVERSO 🔬",
    "seguidores": 124,
-   "curtidas": 993,
+   "curtidas": 994,
    "videos": 52,
-   "views_total": 6951,
+   "views_total": 6952,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -395,15 +395,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-19T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Seletor frágil: o motivo nº 1 de teste quebrando à toa",
-   "tipo": "short",
-   "id": "y6JTkjjRQOU",
-   "url": "https://studio.youtube.com/video/y6JTkjjRQOU/edit"
-  },
   {
    "quando": "2026-12-20T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
