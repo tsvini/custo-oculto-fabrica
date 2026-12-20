@@ -1,18 +1,14 @@
 {
- "atualizado": "19/12/2026 12:36",
+ "atualizado": "19/12/2026 22:25",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25207,
+   "views_total": 25215,
    "videos": 71,
-   "views_28d": 9366,
-   "views_7d": 70,
-   "seguidores_28d": 81,
+   "views_28d": 8022,
+   "views_7d": 66,
+   "seguidores_28d": 69,
    "dia": [
-    [
-     "2026-11-21",
-     1350
-    ],
     [
      "2026-11-22",
      2032
@@ -112,6 +108,10 @@
     [
      "2026-12-16",
      8
+    ],
+    [
+     "2026-12-17",
+     6
     ]
    ],
    "top": [
@@ -132,7 +132,7 @@
     {
      "titulo": "Como um bastão BRILHA sem bateria nem fogo? 🟢 #Shorts",
      "url": "https://youtu.be/BwyJ6oMJ7v4",
-     "views": 1096,
+     "views": 1099,
      "retencao": 43,
      "likes": 39
     },
@@ -168,14 +168,10 @@
    "seguidores": 1,
    "views_total": 688,
    "videos": 22,
-   "views_28d": 94,
-   "views_7d": 7,
+   "views_28d": 104,
+   "views_7d": 14,
    "seguidores_28d": 0,
    "dia": [
-    [
-     "2026-11-21",
-     1
-    ],
     [
      "2026-11-22",
      0
@@ -275,6 +271,10 @@
     [
      "2026-12-16",
      3
+    ],
+    [
+     "2026-12-17",
+     11
     ]
    ],
    "top": [
@@ -288,14 +288,14 @@
     {
      "titulo": "O básico de automação que todo QA júnior precisa",
      "url": "https://youtu.be/DjLMS9PT03w",
-     "views": 24,
+     "views": 25,
      "retencao": 75,
      "likes": 0
     },
     {
      "titulo": "Seu primeiro teste automatizado",
      "url": "https://youtu.be/lyfD8rJ6F30",
-     "views": 16,
+     "views": 17,
      "retencao": 84,
      "likes": 0
     },
@@ -307,10 +307,10 @@
      "likes": 0
     },
     {
-     "titulo": "Como achar o nome de qualquer botão",
-     "url": "https://youtu.be/kzc27cwf_oo",
-     "views": 4,
-     "retencao": 25,
+     "titulo": "Seu primeiro dia como QA",
+     "url": "https://youtu.be/IzEf_0kvMKE",
+     "views": 5,
+     "retencao": 93,
      "likes": 0
     }
    ],
@@ -321,7 +321,7 @@
    "seguidores": 124,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 6952,
+   "views_total": 6954,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
