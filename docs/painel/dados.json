@@ -1,9 +1,9 @@
 {
- "atualizado": "19/12/2026 22:25",
+ "atualizado": "20/12/2026 12:50",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25215,
+   "views_total": 25218,
    "videos": 71,
    "views_28d": 8022,
    "views_7d": 66,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 1,
-   "views_total": 688,
-   "videos": 22,
+   "views_total": 702,
+   "videos": 23,
    "views_28d": 104,
    "views_7d": 14,
    "seguidores_28d": 0,
@@ -318,10 +318,10 @@
   },
   "tiktok": {
    "usuario": "MICROVERSO 🔬",
-   "seguidores": 124,
+   "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 6954,
+   "views_total": 6957,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -395,15 +395,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-20T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Um curso de QA onde cada bug vira uma criatura",
-   "tipo": "short",
-   "id": "J6UXAw8YsR8",
-   "url": "https://studio.youtube.com/video/J6UXAw8YsR8/edit"
-  },
   {
    "quando": "2026-12-21T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
