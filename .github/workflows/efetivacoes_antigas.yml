@@ -25,7 +25,7 @@ jobs:
           mkdir -p /tmp/d1 && cd /tmp/d1
           printf 'name = "leitura"\ncompatibility_date = "2024-09-23"\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "flowdesk-progresso"\ndatabase_id = "e206b2cb-d07e-43ba-a67f-102743660141"\n' > wrangler.toml
           SQL="SELECT json_extract(dados, '\$.dados.efetivadoEm') AS j, json_extract(dados, '\$.dados.promovidoEm') AS p, EXISTS (SELECT 1 FROM json_each(progresso.dados, '\$.dados.conquistas') WHERE value = 'd1') AS d1, EXISTS (SELECT 1 FROM json_each(progresso.dados, '\$.dados.conquistas') WHERE value = 'd2') AS d2, criado FROM progresso"
-          npx -y wrangler@3 d1 execute flowdesk-progresso --remote --json --command "$SQL" > r.txt 2> err.txt || { tail -5 err.txt; exit 1; }
+          npx -y wrangler@3 d1 execute flowdesk-progresso --remote --json --command "$SQL" > r.txt 2> err.txt || { grep -iE "error|code|auth|permiss|not found" r.txt err.txt | head -8; exit 1; }
       - name: Contar (e importar)
         env:
           ADMIN: ${{ secrets.FLOWDESK_ADMIN }}
