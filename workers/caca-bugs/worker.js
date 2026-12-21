@@ -187,7 +187,8 @@ export default {
 
     // ---------- bugs de verdade ----------
     if (url.pathname === '/mural' && req.method === 'GET') {
-      const m = (await muralDe(env)).slice().sort((a, b) => b.quando.localeCompare(a.quando));
+      // mais novo primeiro; no mesmo dia, o que entrou por último no mural vem antes
+      const m = (await muralDe(env)).map((x, i) => [x, i]).sort((a, b) => b[0].quando.localeCompare(a[0].quando) || b[1] - a[1]).map(([x]) => x);
       return J({ ok: true, bugs: m }, 200, { ...cors, 'cache-control': 'public, max-age=60' });
     }
     if (url.pathname === '/real' && req.method === 'POST') {
