@@ -105,6 +105,17 @@ export class Contador {
       this.sql.exec('INSERT INTO efet (quando, nivel) VALUES (?, ?)', new Date().toISOString(), nivel);
       return new Response('ok');
     }
+    // efetivações de antes do contador existir (17/12): vêm com a data de verdade, tiradas do progresso salvo na nuvem; repetir não duplica
+    if (u.pathname === '/efet-importa') {
+      const { itens = [] } = await req.json(); let novos = 0, ja = 0; const ag = new Date().toISOString();
+      for (const x of itens) {
+        const n = x.nivel === 'junior' || x.nivel === 'pleno' ? x.nivel : null, q = /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x.quando || '') ? x.quando : null;
+        if (!n || !q || q > ag) continue;
+        if (this.sql.exec('SELECT 1 FROM efet WHERE quando = ? AND nivel = ?', q, n).toArray().length) { ja++; continue; }
+        this.sql.exec('INSERT INTO efet (quando, nivel) VALUES (?, ?)', q, n); novos++;
+      }
+      return Response.json({ ok: true, novos, ja });
+    }
     if (u.pathname === '/efet-lista') {
       const desde = new Date(Date.now() - 30 * 864e5).toISOString(), mes = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 7);
       const ultimas = this.sql.exec('SELECT quando, nivel FROM efet WHERE quando >= ? ORDER BY id DESC LIMIT 6', desde).toArray();
@@ -228,6 +239,11 @@ export default {
       const nova = (await (await contador(env).fetch('https://contador/efet', { method: 'POST', body: JSON.stringify({ nivel: n, h: hh, dia: d }) })).text()) === 'ok';
       if (nova) await soma(env, [`e|${d}|${n}`], registro(req, b, 'efetivação ' + n, '', '', false));
       return new Response('ok', { headers: h });
+    }
+    if (u.pathname === '/admin/efet-importa' && req.method === 'POST') {
+      if (!env.ADMIN || req.headers.get('x-k') !== env.ADMIN) return new Response('senha errada', { status: 403, headers: h });
+      const r = await (await contador(env).fetch('https://contador/efet-importa', { method: 'POST', body: await req.text() })).text();
+      return new Response(r, { headers: { ...h, 'Content-Type': 'application/json; charset=utf-8' } });
     }
     if (u.pathname === '/efetivacoes' && req.method === 'GET') {
       const r = await (await contador(env).fetch('https://contador/efet-lista')).text();

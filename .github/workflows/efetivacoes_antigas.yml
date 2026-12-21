@@ -1,0 +1,50 @@
+name: Efetivações antigas (FlowDesk)
+# Conta quem já virou júnior ou pleno pelo progresso salvo na nuvem (servidor do FlowDesk) e, se pedir,
+# leva essas datas pro contador do site (o bloco "Ao vivo" do painel e da página do curso).
+# O log é público: mostra só contagens e datas, nunca nada de aluno.
+on:
+  workflow_dispatch:
+    inputs:
+      importar:
+        description: 'sim = manda as datas pro contador (repetir não duplica)'
+        required: true
+        default: 'nao'
+        type: choice
+        options: [nao, sim]
+jobs:
+  efet:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 186070f2baf246ec5fa9128243a9ddf0
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Ler o progresso
+        run: |
+          mkdir -p /tmp/d1 && cd /tmp/d1
+          printf 'name = "leitura"\ncompatibility_date = "2024-09-23"\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "flowdesk-progresso"\ndatabase_id = "e206b2cb-d07e-43ba-a67f-102743660141"\n' > wrangler.toml
+          SQL="SELECT json_extract(dados, '\$.dados.efetivadoEm') AS j, json_extract(dados, '\$.dados.promovidoEm') AS p, EXISTS (SELECT 1 FROM json_each(progresso.dados, '\$.dados.conquistas') WHERE value = 'd1') AS d1, EXISTS (SELECT 1 FROM json_each(progresso.dados, '\$.dados.conquistas') WHERE value = 'd2') AS d2, criado FROM progresso"
+          npx -y wrangler@3 d1 execute flowdesk-progresso --remote --json --command "$SQL" > r.txt 2> err.txt || { tail -5 err.txt; exit 1; }
+      - name: Contar (e importar)
+        env:
+          ADMIN: ${{ secrets.FLOWDESK_ADMIN }}
+          IMPORTAR: ${{ github.event.inputs.importar }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          t = open('/tmp/d1/r.txt').read(); rows = json.loads(t[t.index('['):])[0]['results']
+          itens, sem_data = [], {'junior': 0, 'pleno': 0}
+          for r in rows:
+              if r['j']: itens.append({'quando': r['j'], 'nivel': 'junior'})
+              elif r['d1']: sem_data['junior'] += 1
+              if r['p']: itens.append({'quando': r['p'], 'nivel': 'pleno'})
+              elif r['d2']: sem_data['pleno'] += 1
+          print('contas na nuvem:', len(rows))
+          for n in ('junior', 'pleno'):
+              d = sorted(x['quando'][:10] for x in itens if x['nivel'] == n)
+              print(f'{n}: {len(d)} com data', d, '| sem data:', sem_data[n])
+          if os.environ['IMPORTAR'] == 'sim' and itens:
+              q = urllib.request.Request('https://flowdesk-visitas.tsvini111.workers.dev/admin/efet-importa', data=json.dumps({'itens': itens}).encode(), method='POST', headers={'content-type': 'application/json', 'x-k': os.environ['ADMIN'], 'user-agent': 'fabrica-efet'})
+              print('contador:', urllib.request.urlopen(q, timeout=30).read().decode())
+          EOF
