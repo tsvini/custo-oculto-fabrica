@@ -118,7 +118,7 @@ export class Contador {
     }
     if (u.pathname === '/efet-lista') {
       const desde = new Date(Date.now() - 30 * 864e5).toISOString(), mes = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 7);
-      const ultimas = this.sql.exec('SELECT quando, nivel FROM efet WHERE quando >= ? ORDER BY id DESC LIMIT 6', desde).toArray();
+      const ultimas = this.sql.exec('SELECT quando, nivel FROM efet WHERE quando >= ? ORDER BY quando DESC LIMIT 15', desde).toArray();
       const conta = (onde, ...v) => Object.fromEntries(['junior', 'pleno'].map((n) => [n, this.sql.exec(`SELECT COUNT(*) AS n FROM efet WHERE nivel = ?${onde}`, n, ...v).one().n]));
       // o mês conta no horário de Brasília
       return Response.json({ ultimas, mes, no_mes: conta(" AND substr(datetime(quando, '-3 hours'), 1, 7) = ?", mes), total: conta('') });
