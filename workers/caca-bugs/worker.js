@@ -82,10 +82,10 @@ async function vendasUdemy(env) {
   const pega = async (u, auth) => { try { const r = await fetch(u, { headers: { accept: 'application/json', 'user-agent': 'flowdesk-avisos', ...(auth ? { authorization: `bearer ${env.UDEMY}` } : {}) } }); return { st: r.status, j: r.ok ? await r.json().catch(() => null) : null }; } catch (x) { return { st: -1, j: null }; } };
   const cs = await pega('https://www.udemy.com/instructor-api/v1/taught-courses/courses/?fields[course]=title,is_published&page_size=50', true);
   const ids = cs.j && Array.isArray(cs.j.results) ? cs.j.results.filter((c) => c.is_published !== false).map((c) => c.id) : [];
-  const det = await Promise.all(ids.map((id) => pega(`https://www.udemy.com/api-2.0/courses/${id}/?fields[course]=title,num_subscribers`, false)));
+  const det = []; for (const id of ids) det.push(await pega(`https://www.udemy.com/api-2.0/courses/${id}/?fields[course]=title,num_subscribers`, false));
   const lista = det.map((d) => d.j).filter((c) => c && typeof c.num_subscribers === 'number');
   if (!ids.length || lista.length < ids.length) {
-    const err = { quando: new Date().toISOString(), status: cs.st, cursos: ids.length, lidos: lista.length, status_cursos: det.map((d) => d.st) };
+    const err = { quando: new Date().toISOString(), status: cs.st, cursos: ids.length, ids, lidos: lista.length, status_cursos: det.map((d) => d.st) };
     await env.CACA.put('vendas:erro', JSON.stringify(err), { expirationTtl: 7 * 86400 });
     return { ok: false, erro: 'udemy', ...err };
   }

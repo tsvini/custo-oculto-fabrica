@@ -20,5 +20,5 @@ jobs:
           ROTA: ${{ github.event.inputs.rota }}
         run: |
           R=$(curl -s -H "x-k: $ADMIN" https://flowdesk-caca-bugs.tsvini111.workers.dev/admin/$ROTA)
-          echo "$R" | python3 -c "import json,sys; r=json.load(sys.stdin); print({k: v for k, v in r.items() if k in ('ok','erro','status','lidos','status_cursos','primeira','mudou','aviso','cursos')})"
+          echo "$R" | python3 -c "import json,sys; r=json.load(sys.stdin); print({k: v for k, v in r.items() if k in ('ok','erro','status','lidos','ids','status_cursos','primeira','mudou','aviso','cursos')})"
           echo "$R" | grep -q '"ok":true'
