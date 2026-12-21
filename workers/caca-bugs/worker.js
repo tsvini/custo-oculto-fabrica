@@ -92,7 +92,7 @@ async function decideReal(env, b) {
     const m = await muralDe(env), h = r ? await hashReal(r.id) : 'm' + crypto.randomUUID().replace(/-/g, '').slice(0, 15);
     // nome só de quem escolheu aparecer: no relato pelo formulário, ou com autorização dada fora dele (adicionar)
     const nome = r ? (r.mostrar ? curto(r.nome) : null) : (limpa(b.nome, 60) ? curto(limpa(b.nome, 60)) : null);
-    const quando = r ? r.quando : (/^\d{4}-\d\d-\d\d/.test(b.quando || '') ? new Date(b.quando).toISOString() : new Date().toISOString());
+    const quando = r ? r.quando : (/^\d{4}-\d\d-\d\d$/.test(b.quando || '') ? new Date(b.quando + 'T12:00:00-03:00').toISOString() : new Date().toISOString());
     const i = m.findIndex((x) => x.h === h), item = { h, titulo, quando, nome, id: (r && r.idpub) || h.replace(/^m/, '').slice(0, 6).toUpperCase() };
     if (i >= 0) m[i] = item; else m.push(item);
     await env.CACA.put(MURAL, JSON.stringify(m));
