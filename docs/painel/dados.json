@@ -1,9 +1,9 @@
 {
- "atualizado": "20/12/2026 22:33",
+ "atualizado": "21/12/2026 16:57",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25227,
+   "views_total": 25231,
    "videos": 71,
    "views_28d": 6004,
    "views_7d": 75,
@@ -165,9 +165,9 @@
    "nome": "Hidden Cost (YouTube EN)"
   },
   "vini_qa": {
-   "seguidores": 1,
-   "views_total": 702,
-   "videos": 23,
+   "seguidores": 2,
+   "views_total": 709,
+   "videos": 24,
    "views_28d": 130,
    "views_7d": 40,
    "seguidores_28d": 0,
@@ -321,7 +321,7 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 6968,
+   "views_total": 6979,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -379,31 +379,36 @@
    "pagantes": 0,
    "receita": "US$ 0",
    "nota": 5.0,
-   "avaliacoes": 3,
+   "avaliacoes": 53,
    "avaliacoes_sem_resposta": 3,
    "perguntas_sem_resposta": 0,
    "atualizado_em": "19/10/2026 14:20",
-   "obs": "lido do painel do instrutor; conecte o token da API para atualizar sozinho",
    "cursos": [
     {
-     "titulo": "Cypress para Leigos: Testes Automatizados do Zero",
-     "url": "https://www.udemy.com/instructor/courses/",
-     "alunos": 4,
-     "nota": 5.0
+     "titulo": "Cypress para Leigos: Testes Automatizados do Zero ao CI/CD",
+     "url": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/",
+     "alunos": null,
+     "nota": 4.816831,
+     "avaliacoes": 29
+    },
+    {
+     "titulo": "Playwright para Leigos: Testes Automatizados do Zero",
+     "url": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/",
+     "alunos": null,
+     "nota": 4.910475,
+     "avaliacoes": 22
+    },
+    {
+     "titulo": "Vida de QA: Testes de Software do Zero ao Pleno, na Prática",
+     "url": "https://www.udemy.com/course/vida-de-qa/",
+     "alunos": null,
+     "nota": 5.0,
+     "avaliacoes": 2
     }
    ]
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-21T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "CI, CD e onde o QA entra nisso tudo",
-   "tipo": "short",
-   "id": "im3Aik4u2hg",
-   "url": "https://studio.youtube.com/video/im3Aik4u2hg/edit"
-  },
   {
    "quando": "2026-12-22T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
