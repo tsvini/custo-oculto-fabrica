@@ -80,9 +80,10 @@ async function vendasUdemy(env) {
   if (!env.UDEMY) return { ok: false, erro: 'sem-token' };
   // a lista de cursos vem da API do instrutor (o token); o número de alunos de cada um, da página pública do curso na Udemy
   const pega = async (u, auth) => { try { const r = await fetch(u, { headers: { accept: 'application/json', 'user-agent': 'flowdesk-avisos', ...(auth ? { authorization: `bearer ${env.UDEMY}` } : {}) } }); return { st: r.status, j: r.ok ? await r.json().catch(() => null) : null }; } catch (x) { return { st: -1, j: null }; } };
-  const cs = await pega('https://www.udemy.com/instructor-api/v1/taught-courses/courses/?fields[course]=title,is_published&page_size=50', true);
-  const ids = cs.j && Array.isArray(cs.j.results) ? cs.j.results.filter((c) => c.is_published !== false).map((c) => c.id) : [];
-  const det = []; for (const id of ids) det.push(await pega(`https://www.udemy.com/api-2.0/courses/${id}/?fields[course]=title,num_subscribers`, false));
+  // a API do instrutor devolve o id embaralhado, então cada curso é lido pelo endereço dele (published_title)
+  const cs = await pega('https://www.udemy.com/instructor-api/v1/taught-courses/courses/?fields[course]=title,published_title,is_published&page_size=50', true);
+  const ids = cs.j && Array.isArray(cs.j.results) ? cs.j.results.filter((c) => c.is_published !== false && c.published_title).map((c) => c.published_title) : [];
+  const det = []; for (const id of ids) det.push(await pega(`https://www.udemy.com/api-2.0/courses/${encodeURIComponent(id)}/?fields[course]=title,num_subscribers`, false));
   const lista = det.map((d) => d.j).filter((c) => c && typeof c.num_subscribers === 'number');
   if (!ids.length || lista.length < ids.length) {
     const err = { quando: new Date().toISOString(), status: cs.st, cursos: ids.length, ids, lidos: lista.length, status_cursos: det.map((d) => d.st) };
