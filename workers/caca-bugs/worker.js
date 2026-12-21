@@ -60,15 +60,16 @@ const MURAL = 'mural:real';
 const hashReal = async (id) => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fdreal|' + id)); return [...new Uint8Array(b)].slice(0, 8).map((x) => x.toString(16).padStart(2, '0')).join(''); };
 const muralDe = async (env) => (await env.CACA.get(MURAL, 'json')) || [];
 const dataBR = (iso) => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+const assunto = (t) => { t = t.replace(/\s+/g, ' ').trim(); return t.length > 70 ? t.slice(0, 70).replace(/\s+\S*$/, '') + '…' : t; };
 async function avisaProf(env, r, img) {
   if (!env.RESEND || !env.EMAIL_PROF) return 'sem-email';
   const txt = [`Relato de bug no FlowDesk (${dataBR(r.quando)})`, '', 'O que aconteceu:', r.texto, '', r.esperado ? `O que esperava:\n${r.esperado}\n` : '',
     `Página: ${r.pagina || '-'}`, `Sprint: ${r.sprint || '-'} · modo: ${r.modo || '-'}`, `Navegador: ${r.navegador || '-'}`,
-    `Mural: ${r.mostrar ? `pode aparecer como "${curto(r.nome)}"` : `prefere aparecer só pelo ID #${(await hashReal(r.id)).slice(0, 6).toUpperCase()}`}`, `Email do aluno: ${r.contato || 'não informou'}`, `Relato: ${r.id}`, img ? 'Print em anexo.' : 'Sem print.',
+    `Mural: ${r.mostrar ? `pode aparecer como "${curto(r.nome)}"` : `prefere aparecer só pelo ID #${r.idpub || (await hashReal(r.id)).slice(0, 6).toUpperCase()}`}`, `Email do aluno: ${r.contato || 'não informou'}`, `Relato: ${r.id}`, img ? 'Print em anexo.' : 'Sem print.',
     '', r.contato ? 'Pra responder, é só responder este email: a resposta vai direto pro aluno.' : ''].join('\n');
   try {
     const resp = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: `Bearer ${env.RESEND}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: 'FlowDesk <onboarding@resend.dev>', to: [env.EMAIL_PROF], ...(r.contato ? { reply_to: r.contato } : {}), subject: `[FlowDesk] Bug relatado: ${r.texto.replace(/\s+/g, ' ').slice(0, 70)}`, text: txt,
+      body: JSON.stringify({ from: 'FlowDesk <onboarding@resend.dev>', to: [env.EMAIL_PROF], ...(r.contato ? { reply_to: r.contato } : {}), subject: `[FlowDesk] Bug relatado: ${assunto(r.texto)}`, text: txt,
         ...(img ? { attachments: [{ filename: `print-${r.id.slice(-8)}.jpg`, content: img.split(',')[1] }] } : {}) }) });
     return resp.ok ? 'ok' : 'erro ' + resp.status;
   } catch (x) { return 'erro'; }
@@ -92,7 +93,7 @@ async function decideReal(env, b) {
     // nome só de quem escolheu aparecer: no relato pelo formulário, ou com autorização dada fora dele (adicionar)
     const nome = r ? (r.mostrar ? curto(r.nome) : null) : (limpa(b.nome, 60) ? curto(limpa(b.nome, 60)) : null);
     const quando = r ? r.quando : (/^\d{4}-\d\d-\d\d/.test(b.quando || '') ? new Date(b.quando).toISOString() : new Date().toISOString());
-    const i = m.findIndex((x) => x.h === h), item = { h, titulo, quando, nome };
+    const i = m.findIndex((x) => x.h === h), item = { h, titulo, quando, nome, id: (r && r.idpub) || h.replace(/^m/, '').slice(0, 6).toUpperCase() };
     if (i >= 0) m[i] = item; else m.push(item);
     await env.CACA.put(MURAL, JSON.stringify(m));
     if (r) { r.estado = 'confirmado'; r.titulo = titulo; await env.CACA.put(`real:${r.id}`, JSON.stringify(r)); }
@@ -159,6 +160,7 @@ export default {
       if (await env.CACA.get(`real:${id}`)) return J({ ok: true, id, repetido: true }, 200, cors);
       const r = { id, texto: limpa(b.texto, 3000), esperado: limpa(b.esperado, 1000), pagina: limpa(b.pagina, 200), sprint: limpa(b.sprint, 10), modo: limpa(b.modo, 20),
         navegador: limpa(b.navegador, 160), nome: limpa(b.nome, 60), mostrar: b.mostrar === true && !!limpa(b.nome, 60), quando: new Date().toISOString(), estado: 'pendente' };
+      r.idpub = /^[A-F0-9]{6}$/.test(String(b.idpub || '')) ? String(b.idpub) : '';
       const contato = limpa(b.contato, 120); r.contato = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(contato) ? contato : '';
       if (r.texto.length < 20) return J({ ok: false, erro: 'Conte o que aconteceu com um pouco mais de detalhe.' }, 400, cors);
       const img = typeof b.print === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.print) && b.print.length <= 900000 ? b.print : '';
@@ -188,10 +190,10 @@ export default {
       if (url.pathname === '/admin/real') {
         const l = await env.CACA.list({ prefix: 'real:' }), rs = (await Promise.all(l.keys.map((x) => env.CACA.get(x.name, 'json')))).filter(Boolean).sort((a, b) => b.quando.localeCompare(a.quando));
         const kk = encodeURIComponent(k), m = await muralDe(env);
-        const item = (r) => `<div class="e ${r.estado === 'confirmado' ? 'aprovado' : r.estado}"><div class="h">${dataBR(r.quando)} · <i>${r.estado}</i> · ${r.mostrar ? 'mural: ' + esc(curto(r.nome)) : 'mural: só o ID'} · relato ${esc(r.id.slice(-8))}${r.aviso && r.aviso !== 'ok' ? ` · aviso por email: ${esc(r.aviso)}` : ''}${r.contato ? ` · <a style="color:#c4b5fd" href="mailto:${esc(r.contato)}?subject=${encodeURIComponent('Seu relato de bug no FlowDesk')}">responder ${esc(r.contato)}</a>` : ''}</div>
+        const item = (r) => `<div class="e ${r.estado === 'confirmado' ? 'aprovado' : r.estado}"><div class="h">${dataBR(r.quando)} · <i>${r.estado}</i> · ${r.mostrar ? 'mural: ' + esc(curto(r.nome)) : 'mural: ID #' + esc(r.idpub || '')} · relato ${esc(r.id.slice(-8))}${r.aviso && r.aviso !== 'ok' ? ` · aviso por email: ${esc(r.aviso)}` : ''}${r.contato ? ` · <a style="color:#c4b5fd" href="mailto:${esc(r.contato)}?subject=${encodeURIComponent('Seu relato de bug no FlowDesk')}">responder ${esc(r.contato)}</a>` : ''}</div>
           <p><b>O que aconteceu</b><br>${esc(r.texto).replace(/\n/g, '<br>')}</p>${r.esperado ? `<p><b>Esperava:</b> ${esc(r.esperado)}</p>` : ''}<p class="h">Página ${esc(r.pagina || '-')} · Sprint ${esc(r.sprint || '-')} · ${esc(r.modo || '')} · ${esc(r.navegador || '')}</p>
           ${r.print ? `<a href="/admin/real/img?k=${kk}&id=${r.id}" target="_blank"><img src="/admin/real/img?k=${kk}&id=${r.id}" style="max-width:100%;border-radius:8px;border:1px solid #2a2c40"></a>` : ''}
-          ${r.estado === 'confirmado' ? `<p><b>No mural:</b> ${esc(r.titulo || '')}</p>` : `<form method="post" action="/admin/real/decidir?k=${kk}"><input type="hidden" name="id" value="${r.id}"><input name="titulo" placeholder="Título público do bug (vai pro mural)" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2a2c40;background:#0b0c12;color:#eee;margin:6px 0"><button name="acao" value="confirmar">Confirmar</button> <button name="acao" value="recusar" class="r">Não era bug</button></form>`}</div>`;
+          ${r.estado === 'confirmado' ? `<p><b>No mural:</b> ${esc(r.titulo || '')}</p>` : `<form method="post" action="/admin/real/decidir?k=${kk}"><input type="hidden" name="id" value="${r.id}"><input name="titulo" placeholder="Título público do bug (vai pro mural)" style="box-sizing:border-box;width:100%;padding:8px;border-radius:8px;border:1px solid #2a2c40;background:#0b0c12;color:#eee;margin:6px 0"><button name="acao" value="confirmar">Confirmar</button> <button name="acao" value="recusar" class="r">Não era bug</button></form>`}</div>`;
         return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bugs de verdade · FlowDesk</title>
 <style>body{font-family:system-ui;background:#0b0c12;color:#eee;max-width:820px;margin:24px auto;padding:0 16px}.e{background:#14151f;border:1px solid #2a2c40;border-radius:12px;padding:14px 16px;margin:12px 0}.e.aprovado{border-color:#22c55e}.e.recusado{opacity:.5}.h{color:#a5a9bf;margin-bottom:6px}button{background:#7c3aed;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}button.r{background:#3a1218}</style>
 <h1>Bugs de verdade</h1><p><a style="color:#c4b5fd" href="/admin?k=${kk}">← Caça aos bugs</a> · ${m.length} no mural</p>${rs.map(item).join('') || '<p>Nenhum relato ainda.</p>'}`, { headers: { 'content-type': 'text/html; charset=utf-8' } });
