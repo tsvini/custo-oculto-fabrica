@@ -5,11 +5,11 @@ on:
   workflow_dispatch:
     inputs:
       rota:
-        description: 'vendas (conferir) ou vendas/sonda (testar as fontes da Udemy)'
+        description: 'vendas (conferir agora)'
         required: true
         default: 'vendas'
         type: choice
-        options: [vendas, vendas/sonda]
+        options: [vendas]
 jobs:
   conferir:
     runs-on: ubuntu-latest
@@ -20,5 +20,5 @@ jobs:
           ROTA: ${{ github.event.inputs.rota }}
         run: |
           R=$(curl -s -H "x-k: $ADMIN" https://flowdesk-caca-bugs.tsvini111.workers.dev/admin/$ROTA)
-          echo "$R" | python3 -c "import json,sys; r=json.load(sys.stdin); print({k: v for k, v in r.items() if k in ('ok','erro','status','campos','primeira','mudou','aviso','cursos','v1_all','api2_publica','api2_token')})"
+          echo "$R" | python3 -c "import json,sys; r=json.load(sys.stdin); print({k: v for k, v in r.items() if k in ('ok','erro','status','lidos','status_cursos','primeira','mudou','aviso','cursos')})"
           echo "$R" | grep -q '"ok":true'
