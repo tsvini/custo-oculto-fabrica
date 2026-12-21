@@ -14,3 +14,7 @@ ORIGEM = "https://tsvini.github.io"
 EMAIL_PROF = "tsvini111@gmail.com"
 # a senha do painel fica em segredo: npx wrangler secret put ADMIN
 # a chave do Resend também: npx wrangler secret put RESEND (o workflow faz isso se existir o segredo RESEND_API_KEY)
+
+# confere os alunos dos cursos na Udemy a cada 10 minutos (o token fica em segredo: UDEMY, vindo do UDEMY_TOKEN do repositório)
+[triggers]
+crons = ["*/10 * * * *"]

@@ -74,6 +74,43 @@ async function avisaProf(env, r, img) {
     return resp.ok ? 'ok' : 'erro ' + resp.status;
   } catch (x) { return 'erro'; }
 }
+// ---------- aviso de aluno novo na Udemy: o cron confere a cada 10 minutos e manda email quando muda ----------
+const NOMES_UDEMY = { 7382571: 'Cypress para Leigos', 7408981: 'Playwright para Leigos', 7473799: 'Vida de QA' };
+async function vendasUdemy(env) {
+  if (!env.UDEMY) return { ok: false, erro: 'sem-token' };
+  let j = null, st = 0;
+  try {
+    const r = await fetch('https://www.udemy.com/instructor-api/v1/taught-courses/courses/?fields[course]=title,num_subscribers&page_size=50', { headers: { authorization: `bearer ${env.UDEMY}`, accept: 'application/json', 'user-agent': 'flowdesk-avisos' } });
+    st = r.status; j = r.ok ? await r.json().catch(() => null) : null;
+  } catch (x) { st = -1; }
+  const lista = j && Array.isArray(j.results) ? j.results.filter((c) => typeof c.num_subscribers === 'number') : null;
+  if (!lista || !lista.length) {
+    const err = { quando: new Date().toISOString(), status: st, campos: j && Array.isArray(j.results) && j.results[0] ? Object.keys(j.results[0]) : null };
+    await env.CACA.put('vendas:erro', JSON.stringify(err), { expirationTtl: 7 * 86400 });
+    return { ok: false, erro: 'udemy', ...err };
+  }
+  const antes = await env.CACA.get('vendas:cursos', 'json'), agora = {};
+  for (const c of lista) agora[c.id] = { t: NOMES_UDEMY[c.id] || c.title, n: c.num_subscribers };
+  const mud = antes ? lista.filter((c) => antes[c.id] && antes[c.id].n !== c.num_subscribers).map((c) => ({ nome: agora[c.id].t, de: antes[c.id].n, para: c.num_subscribers })) : [];
+  // curso novo (ex.: o Vida de QA 2 quando sair) entra sem aviso e passa a ser acompanhado
+  if (!antes || mud.length || lista.some((c) => !antes[c.id])) await env.CACA.put('vendas:cursos', JSON.stringify(agora));
+  const aviso = mud.length ? await avisaVenda(env, mud, agora) : null;
+  return { ok: true, primeira: !antes, mudou: mud, aviso, cursos: lista.map((c) => ({ nome: agora[c.id].t, alunos: c.num_subscribers })) };
+}
+async function avisaVenda(env, mud, agora) {
+  if (!env.RESEND || !env.EMAIL_PROF) return 'sem-email';
+  const mais = mud.filter((m) => m.para > m.de), menos = mud.filter((m) => m.para < m.de), novos = mais.reduce((s, m) => s + m.para - m.de, 0);
+  const linha = (m) => `${m.nome}: ${m.para > m.de ? '+' : ''}${m.para - m.de} (${m.de} → ${m.para} alunos)`;
+  const assuntoV = mais.length ? (novos === 1 ? `[Udemy] Aluno novo no ${mais[0].nome}` : `[Udemy] ${novos} alunos novos: ${mais.map((m) => m.nome).join(', ')}`) : `[Udemy] ${menos.map((m) => m.nome).join(', ')}: saiu um aluno`;
+  const total = Object.values(agora).reduce((s, c) => s + c.n, 0);
+  const txt = [...mais.map(linha), ...menos.map((m) => `${linha(m)}: reembolso ou saída`), '', `Total nos seus cursos: ${total} alunos.`, '',
+    'Entra aqui quem comprou, quem usou cupom e quem faz pelo plano da Udemy. O valor de cada venda está no relatório de receita:', 'https://www.udemy.com/instructor/performance/revenue/'].join('\n');
+  try {
+    const resp = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: `Bearer ${env.RESEND}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: 'Seus cursos <onboarding@resend.dev>', to: [env.EMAIL_PROF], subject: assuntoV, text: txt }) });
+    return resp.ok ? 'ok' : 'erro ' + resp.status;
+  } catch (x) { return 'erro'; }
+}
 async function decideReal(env, b) {
   const acao = b.acao, id = String(b.id || '').replace(/[^\w-]/g, '');
   if (acao === 'contar') {
@@ -109,6 +146,7 @@ async function decideReal(env, b) {
 }
 
 export default {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(vendasUdemy(env)); },
   async fetch(req, env) {
     const url = new URL(req.url), cors = { 'access-control-allow-origin': env.ORIGEM, 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
@@ -184,6 +222,7 @@ export default {
       if (!env.ADMIN || k !== env.ADMIN) return new Response('Não autorizado', { status: 401 });
 
       // relatos de bugs de verdade: a ação vem do workflow (cabeçalho com a senha) ou do formulário desta página
+      if (url.pathname === '/admin/vendas') return J(await vendasUdemy(env));
       if (url.pathname === '/admin/real/api' && req.method === 'POST') { let b = {}; try { b = await req.json(); } catch { /* vazio */ } return J(await decideReal(env, b)); }
       if (url.pathname === '/admin/real/img') { const img = await env.CACA.get(`realimg:${(url.searchParams.get('id') || '').replace(/[^\w-]/g, '')}`); if (!img) return new Response('sem print', { status: 404 }); const bin = Uint8Array.from(atob(img.split(',')[1]), (c) => c.charCodeAt(0)); return new Response(bin, { headers: { 'content-type': 'image/jpeg' } }); }
       if (url.pathname === '/admin/real/decidir' && req.method === 'POST') { const f = await req.formData(); await decideReal(env, { acao: f.get('acao'), id: f.get('id'), titulo: f.get('titulo') }); return Response.redirect(`${url.origin}/admin/real?k=${encodeURIComponent(k)}`, 303); }

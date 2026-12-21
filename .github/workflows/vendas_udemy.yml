@@ -1,0 +1,16 @@
+name: Alunos novos na Udemy (conferir)
+# Roda na hora a conferência que o worker faz sozinho a cada 10 minutos e mostra o resultado.
+# O log é público: só o número de alunos de cada curso (que já é público na Udemy) e o status da Udemy.
+on:
+  workflow_dispatch:
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir
+        env:
+          ADMIN: ${{ secrets.FLOWDESK_ADMIN }}
+        run: |
+          R=$(curl -s -H "x-k: $ADMIN" https://flowdesk-caca-bugs.tsvini111.workers.dev/admin/vendas)
+          echo "$R" | python3 -c "import json,sys; r=json.load(sys.stdin); print({k: v for k, v in r.items() if k in ('ok','erro','status','campos','primeira','mudou','aviso','cursos')})"
+          echo "$R" | grep -q '"ok":true'
