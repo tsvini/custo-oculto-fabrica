@@ -10,4 +10,7 @@ id = "COLAR_O_ID_AQUI"
 
 [vars]
 ORIGEM = "https://tsvini.github.io"
+# relatos de bug de verdade vão pra este email (pelo Resend, conta criada com este mesmo email)
+EMAIL_PROF = "tsvini111@gmail.com"
 # a senha do painel fica em segredo: npx wrangler secret put ADMIN
+# a chave do Resend também: npx wrangler secret put RESEND (o workflow faz isso se existir o segredo RESEND_API_KEY)

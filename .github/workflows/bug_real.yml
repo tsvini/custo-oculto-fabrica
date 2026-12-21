@@ -1,0 +1,39 @@
+name: Bug de verdade (mural)
+# Confirma ou recusa um relato de bug de verdade do FlowDesk e cuida do mural.
+# Usa a senha do painel que já está nos segredos (FLOWDESK_ADMIN). O log mostra só o resultado, nunca o conteúdo do relato.
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: 'confirmar, recusar, adicionar (bug relatado fora do formulário), anonimo, tirar ou contar'
+        required: true
+        default: contar
+        type: choice
+        options: [contar, confirmar, recusar, adicionar, anonimo, tirar]
+      id:
+        description: 'Número do relato (vem no email)'
+        required: false
+      titulo:
+        description: 'Título público do bug (o que aparece no mural)'
+        required: false
+      nome:
+        description: 'Só no adicionar, e só com autorização da pessoa: nome que aparece no mural'
+        required: false
+      quando:
+        description: 'Só no adicionar: data do relato (AAAA-MM-DD)'
+        required: false
+      h:
+        description: 'Só no anonimo/tirar: o código do bug no mural'
+        required: false
+jobs:
+  mural:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mandar pro worker
+        env:
+          ADMIN: ${{ secrets.FLOWDESK_ADMIN }}
+          CORPO: ${{ toJSON(github.event.inputs) }}
+        run: |
+          R=$(curl -s -X POST -H 'content-type: application/json' -H "x-k: $ADMIN" --data "$CORPO" https://flowdesk-caca-bugs.tsvini111.workers.dev/admin/real/api)
+          echo "$R" | python3 -c "import json,sys; r=json.load(sys.stdin); print({k: v for k, v in r.items() if k in ('ok','erro','estado','pendentes','confirmados','recusados','no_mural')})"
+          echo "$R" | grep -q '"ok":true'

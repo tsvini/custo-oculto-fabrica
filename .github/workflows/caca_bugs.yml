@@ -1,6 +1,7 @@
 name: Caça aos bugs (Worker)
 # Publica o Worker da caça aos bugs na Cloudflare.
 # Precisa dos segredos do repositório: CLOUDFLARE_API_TOKEN (permissão Workers + KV) e FLOWDESK_ADMIN (senha do painel).
+# Opcional: RESEND_API_KEY (manda os relatos de bug de verdade pro email do professor).
 on:
   workflow_dispatch:
   push:
@@ -33,5 +34,9 @@ jobs:
         if: ${{ env.ADMIN != '' }}
         env: { ADMIN: '${{ secrets.FLOWDESK_ADMIN }}' }
         run: echo "$ADMIN" | npx -y wrangler@3 secret put ADMIN
+      - name: Chave do Resend (aviso de bug por email)
+        if: ${{ env.RESEND != '' }}
+        env: { RESEND: '${{ secrets.RESEND_API_KEY }}' }
+        run: echo "$RESEND" | npx -y wrangler@3 secret put RESEND
       - name: Endereço
         run: grep -oE 'https://[a-z0-9.-]+workers\.dev' /tmp/deploy.txt | head -1 | tee -a $GITHUB_STEP_SUMMARY

@@ -52,6 +52,61 @@ async function marcaLinha(env, t, e) {
   await env.CACA.put(`linha:${t}`, JSON.stringify(l.slice(-200)));
 }
 
+
+// ---------- bugs de verdade (fora do bestiário) ----------
+// o aluno relata, o relato vai pro email do professor, e o que for confirmado entra no mural público
+// (só o título que o professor escreve, a data e o nome curto de quem escolheu aparecer)
+const MURAL = 'mural:real';
+const hashReal = async (id) => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fdreal|' + id)); return [...new Uint8Array(b)].slice(0, 8).map((x) => x.toString(16).padStart(2, '0')).join(''); };
+const muralDe = async (env) => (await env.CACA.get(MURAL, 'json')) || [];
+const dataBR = (iso) => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+async function avisaProf(env, r, img) {
+  if (!env.RESEND || !env.EMAIL_PROF) return 'sem-email';
+  const txt = [`Relato de bug no FlowDesk (${dataBR(r.quando)})`, '', 'O que aconteceu:', r.texto, '', r.esperado ? `O que esperava:\n${r.esperado}\n` : '',
+    `Página: ${r.pagina || '-'}`, `Sprint: ${r.sprint || '-'} · modo: ${r.modo || '-'}`, `Navegador: ${r.navegador || '-'}`,
+    `Mural: ${r.mostrar ? `pode aparecer como "${curto(r.nome)}"` : `prefere aparecer só pelo ID #${(await hashReal(r.id)).slice(0, 6).toUpperCase()}`}`, `Email do aluno: ${r.contato || 'não informou'}`, `Relato: ${r.id}`, img ? 'Print em anexo.' : 'Sem print.',
+    '', r.contato ? 'Pra responder, é só responder este email: a resposta vai direto pro aluno.' : ''].join('\n');
+  try {
+    const resp = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: `Bearer ${env.RESEND}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: 'FlowDesk <onboarding@resend.dev>', to: [env.EMAIL_PROF], ...(r.contato ? { reply_to: r.contato } : {}), subject: `[FlowDesk] Bug relatado: ${r.texto.replace(/\s+/g, ' ').slice(0, 70)}`, text: txt,
+        ...(img ? { attachments: [{ filename: `print-${r.id.slice(-8)}.jpg`, content: img.split(',')[1] }] } : {}) }) });
+    return resp.ok ? 'ok' : 'erro ' + resp.status;
+  } catch (x) { return 'erro'; }
+}
+async function decideReal(env, b) {
+  const acao = b.acao, id = String(b.id || '').replace(/[^\w-]/g, '');
+  if (acao === 'contar') {
+    const l = await env.CACA.list({ prefix: 'real:' }), rs = (await Promise.all(l.keys.map((x) => env.CACA.get(x.name, 'json')))).filter(Boolean);
+    const c = (e) => rs.filter((r) => r.estado === e).length;
+    return { ok: true, pendentes: c('pendente'), confirmados: c('confirmado'), recusados: c('recusado'), no_mural: (await muralDe(env)).length };
+  }
+  if (acao === 'recusar') {
+    const r = id && (await env.CACA.get(`real:${id}`, 'json')); if (!r) return { ok: false, erro: 'relato não encontrado' };
+    r.estado = 'recusado'; await env.CACA.put(`real:${id}`, JSON.stringify(r)); return { ok: true, estado: r.estado };
+  }
+  if (acao === 'confirmar' || acao === 'adicionar') {
+    const titulo = limpa(b.titulo, 120); if (titulo.length < 8) return { ok: false, erro: 'falta o título público do bug' };
+    const r = acao === 'confirmar' ? id && (await env.CACA.get(`real:${id}`, 'json')) : null;
+    if (acao === 'confirmar' && !r) return { ok: false, erro: 'relato não encontrado' };
+    const m = await muralDe(env), h = r ? await hashReal(r.id) : 'm' + crypto.randomUUID().replace(/-/g, '').slice(0, 15);
+    // nome só de quem escolheu aparecer: no relato pelo formulário, ou com autorização dada fora dele (adicionar)
+    const nome = r ? (r.mostrar ? curto(r.nome) : null) : (limpa(b.nome, 60) ? curto(limpa(b.nome, 60)) : null);
+    const quando = r ? r.quando : (/^\d{4}-\d\d-\d\d/.test(b.quando || '') ? new Date(b.quando).toISOString() : new Date().toISOString());
+    const i = m.findIndex((x) => x.h === h), item = { h, titulo, quando, nome };
+    if (i >= 0) m[i] = item; else m.push(item);
+    await env.CACA.put(MURAL, JSON.stringify(m));
+    if (r) { r.estado = 'confirmado'; r.titulo = titulo; await env.CACA.put(`real:${r.id}`, JSON.stringify(r)); }
+    return { ok: true, estado: 'confirmado', no_mural: m.length };
+  }
+  if (acao === 'tirar') {  // tira do mural (ex.: a pessoa pediu): usa o h que aparece no /mural
+    const m = (await muralDe(env)).filter((x) => x.h !== String(b.h || '')); await env.CACA.put(MURAL, JSON.stringify(m)); return { ok: true, no_mural: m.length };
+  }
+  if (acao === 'anonimo') {  // a pessoa pediu pra tirar o nome: o bug fica, o nome sai
+    const m = await muralDe(env); m.forEach((x) => { if (x.h === String(b.h || '')) x.nome = null; }); await env.CACA.put(MURAL, JSON.stringify(m)); return { ok: true };
+  }
+  return { ok: false, erro: 'ação inválida' };
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), cors = { 'access-control-allow-origin': env.ORIGEM, 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST' };
@@ -89,10 +144,58 @@ export default {
       return J({ ok: true, estado: e.estado, bug: e.bug, ganhou: !!e.codigo, codigo: e.codigo || null }, 200, cors);
     }
 
+
+    // ---------- bugs de verdade ----------
+    if (url.pathname === '/mural' && req.method === 'GET') {
+      const m = (await muralDe(env)).slice().sort((a, b) => b.quando.localeCompare(a.quando));
+      return J({ ok: true, bugs: m }, 200, { ...cors, 'cache-control': 'public, max-age=60' });
+    }
+    if (url.pathname === '/real' && req.method === 'POST') {
+      const ip = req.headers.get('cf-connecting-ip') || 'x';
+      if (await env.CACA.get(`realip:${ip}`)) return J({ ok: false, erro: 'Calma: espere um minuto antes de mandar outro relato.' }, 429, cors);
+      let b; try { b = await req.json(); } catch { return J({ ok: false, erro: 'Envio inválido.' }, 400, cors); }
+      const id = String(b.id || '');
+      if (!/^[a-z0-9-]{16,48}$/.test(id)) return J({ ok: false, erro: 'Envio inválido.' }, 400, cors);
+      if (await env.CACA.get(`real:${id}`)) return J({ ok: true, id, repetido: true }, 200, cors);
+      const r = { id, texto: limpa(b.texto, 3000), esperado: limpa(b.esperado, 1000), pagina: limpa(b.pagina, 200), sprint: limpa(b.sprint, 10), modo: limpa(b.modo, 20),
+        navegador: limpa(b.navegador, 160), nome: limpa(b.nome, 60), mostrar: b.mostrar === true && !!limpa(b.nome, 60), quando: new Date().toISOString(), estado: 'pendente' };
+      const contato = limpa(b.contato, 120); r.contato = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(contato) ? contato : '';
+      if (r.texto.length < 20) return J({ ok: false, erro: 'Conte o que aconteceu com um pouco mais de detalhe.' }, 400, cors);
+      const img = typeof b.print === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.print) && b.print.length <= 900000 ? b.print : '';
+      r.print = !!img;
+      await env.CACA.put(`real:${id}`, JSON.stringify(r));
+      if (img) await env.CACA.put(`realimg:${id}`, img);
+      await env.CACA.put(`realip:${ip}`, '1', { expirationTtl: 60 });
+      r.aviso = await avisaProf(env, r, img); await env.CACA.put(`real:${id}`, JSON.stringify(r));
+      return J({ ok: true, id, quando: r.quando }, 200, cors);
+    }
+    if (url.pathname === '/real/estado' && req.method === 'GET') {
+      const ids = (url.searchParams.get('ids') || '').split(',').map((x) => x.replace(/[^\w-]/g, '')).filter(Boolean).slice(0, 20);
+      const out = {};
+      for (const id of ids) { const r = await env.CACA.get(`real:${id}`, 'json'); if (r) out[id] = { estado: r.estado, titulo: r.estado === 'confirmado' ? r.titulo : undefined }; }
+      return J({ ok: true, relatos: out }, 200, cors);
+    }
+
     // ---------- painel do professor ----------
-    const k = url.searchParams.get('k') || '';
+    const k = url.searchParams.get('k') || req.headers.get('x-k') || '';
     if (url.pathname.startsWith('/admin')) {
       if (!env.ADMIN || k !== env.ADMIN) return new Response('Não autorizado', { status: 401 });
+
+      // relatos de bugs de verdade: a ação vem do workflow (cabeçalho com a senha) ou do formulário desta página
+      if (url.pathname === '/admin/real/api' && req.method === 'POST') { let b = {}; try { b = await req.json(); } catch { /* vazio */ } return J(await decideReal(env, b)); }
+      if (url.pathname === '/admin/real/img') { const img = await env.CACA.get(`realimg:${(url.searchParams.get('id') || '').replace(/[^\w-]/g, '')}`); if (!img) return new Response('sem print', { status: 404 }); const bin = Uint8Array.from(atob(img.split(',')[1]), (c) => c.charCodeAt(0)); return new Response(bin, { headers: { 'content-type': 'image/jpeg' } }); }
+      if (url.pathname === '/admin/real/decidir' && req.method === 'POST') { const f = await req.formData(); await decideReal(env, { acao: f.get('acao'), id: f.get('id'), titulo: f.get('titulo') }); return Response.redirect(`${url.origin}/admin/real?k=${encodeURIComponent(k)}`, 303); }
+      if (url.pathname === '/admin/real') {
+        const l = await env.CACA.list({ prefix: 'real:' }), rs = (await Promise.all(l.keys.map((x) => env.CACA.get(x.name, 'json')))).filter(Boolean).sort((a, b) => b.quando.localeCompare(a.quando));
+        const kk = encodeURIComponent(k), m = await muralDe(env);
+        const item = (r) => `<div class="e ${r.estado === 'confirmado' ? 'aprovado' : r.estado}"><div class="h">${dataBR(r.quando)} · <i>${r.estado}</i> · ${r.mostrar ? 'mural: ' + esc(curto(r.nome)) : 'mural: só o ID'} · relato ${esc(r.id.slice(-8))}${r.aviso && r.aviso !== 'ok' ? ` · aviso por email: ${esc(r.aviso)}` : ''}${r.contato ? ` · <a style="color:#c4b5fd" href="mailto:${esc(r.contato)}?subject=${encodeURIComponent('Seu relato de bug no FlowDesk')}">responder ${esc(r.contato)}</a>` : ''}</div>
+          <p><b>O que aconteceu</b><br>${esc(r.texto).replace(/\n/g, '<br>')}</p>${r.esperado ? `<p><b>Esperava:</b> ${esc(r.esperado)}</p>` : ''}<p class="h">Página ${esc(r.pagina || '-')} · Sprint ${esc(r.sprint || '-')} · ${esc(r.modo || '')} · ${esc(r.navegador || '')}</p>
+          ${r.print ? `<a href="/admin/real/img?k=${kk}&id=${r.id}" target="_blank"><img src="/admin/real/img?k=${kk}&id=${r.id}" style="max-width:100%;border-radius:8px;border:1px solid #2a2c40"></a>` : ''}
+          ${r.estado === 'confirmado' ? `<p><b>No mural:</b> ${esc(r.titulo || '')}</p>` : `<form method="post" action="/admin/real/decidir?k=${kk}"><input type="hidden" name="id" value="${r.id}"><input name="titulo" placeholder="Título público do bug (vai pro mural)" style="width:100%;padding:8px;border-radius:8px;border:1px solid #2a2c40;background:#0b0c12;color:#eee;margin:6px 0"><button name="acao" value="confirmar">Confirmar</button> <button name="acao" value="recusar" class="r">Não era bug</button></form>`}</div>`;
+        return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bugs de verdade · FlowDesk</title>
+<style>body{font-family:system-ui;background:#0b0c12;color:#eee;max-width:820px;margin:24px auto;padding:0 16px}.e{background:#14151f;border:1px solid #2a2c40;border-radius:12px;padding:14px 16px;margin:12px 0}.e.aprovado{border-color:#22c55e}.e.recusado{opacity:.5}.h{color:#a5a9bf;margin-bottom:6px}button{background:#7c3aed;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}button.r{background:#3a1218}</style>
+<h1>Bugs de verdade</h1><p><a style="color:#c4b5fd" href="/admin?k=${kk}">← Caça aos bugs</a> · ${m.length} no mural</p>${rs.map(item).join('') || '<p>Nenhum relato ainda.</p>'}`, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+      }
       const t = /^T[1-3]$/.test(url.searchParams.get('t') || '') ? url.searchParams.get('t') : nomeT(await atual(env));
       if (url.pathname === '/admin/decidir' && req.method === 'POST') {
         const f = await req.formData(), chave = `envio:${t}:${f.get('id')}`, e = await env.CACA.get(chave, 'json');
@@ -118,7 +221,7 @@ export default {
         ${e.auto ? ' · <b style="color:#86efac">aprovado sozinho (prova do FlowDesk)</b>' : ''}${e.estado === 'aprovado' ? `<form method="post" action="/admin/decidir?k=${encodeURIComponent(k)}&t=${t}"><input type="hidden" name="id" value="${e.id}"><button name="acao" value="revogar" class="r">Revogar</button></form>` : ''}${e.estado === 'pendente' ? `<form method="post" action="/admin/decidir?k=${encodeURIComponent(k)}&t=${t}"><input type="hidden" name="id" value="${e.id}"><button name="acao" value="aprovar">Aprovar</button> <button name="acao" value="recusar" class="r">Recusar</button></form>` : ''}</div>`;
       return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caça aos bugs · ${t}</title>
 <style>body{font-family:system-ui;background:#0b0c12;color:#eee;max-width:820px;margin:24px auto;padding:0 16px}.e{background:#14151f;border:1px solid #2a2c40;border-radius:12px;padding:14px 16px;margin:12px 0}.e.aprovado{border-color:#22c55e}.e.recusado{opacity:.5}.h{color:#a5a9bf;margin-bottom:6px}button{background:#7c3aed;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}button.r{background:#3a1218}</style>
-<h1>Caça aos bugs · temporada ${t.slice(1)}</h1><p>Valendo agora: temporada ${na}. Ver: ${[1, 2, 3].map((i) => `<a style="color:#c4b5fd" href="/admin?k=${encodeURIComponent(k)}&t=T${i}">T${i}</a>`).join(' · ')}</p><p>${p.bugs.map((b) => `Bug #${b.n}: ${b.ganhador ? '✅ ' + esc(b.ganhador) : '🔒 livre'}`).join(' · ')}</p>${envios.map(linha).join('') || '<p>Nenhum envio ainda.</p>'}`, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+<h1>Caça aos bugs · temporada ${t.slice(1)}</h1><p><a style="color:#c4b5fd" href="/admin/real?k=${encodeURIComponent(k)}">Bugs de verdade (relatos dos alunos) →</a></p><p>Valendo agora: temporada ${na}. Ver: ${[1, 2, 3].map((i) => `<a style="color:#c4b5fd" href="/admin?k=${encodeURIComponent(k)}&t=T${i}">T${i}</a>`).join(' · ')}</p><p>${p.bugs.map((b) => `Bug #${b.n}: ${b.ganhador ? '✅ ' + esc(b.ganhador) : '🔒 livre'}`).join(' · ')}</p>${envios.map(linha).join('') || '<p>Nenhum envio ainda.</p>'}`, { headers: { 'content-type': 'text/html; charset=utf-8' } });
     }
     return new Response('FlowDesk · caça aos bugs', { headers: cors });
   },
