@@ -223,6 +223,12 @@ export default {
 
       // relatos de bugs de verdade: a ação vem do workflow (cabeçalho com a senha) ou do formulário desta página
       if (url.pathname === '/admin/vendas') return J(await vendasUdemy(env));
+      if (url.pathname === '/admin/vendas/sonda') {
+        const tenta = async (u, auth) => { try { const r = await fetch(u, { headers: { accept: 'application/json', 'user-agent': 'flowdesk-avisos', ...(auth ? { authorization: `bearer ${env.UDEMY}` } : {}) } }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (x) { /* não é json */ } const o = j && (j.results ? j.results[0] : j); return { status: r.status, json: !!j, campos: o && typeof o === 'object' ? Object.keys(o).slice(0, 40) : null, alunos: o && o.num_subscribers }; } catch (x) { return { status: -1 }; } };
+        return J({ ok: true, v1_all: await tenta('https://www.udemy.com/instructor-api/v1/taught-courses/courses/?fields[course]=@all', true),
+          api2_publica: await tenta('https://www.udemy.com/api-2.0/courses/7473799/?fields[course]=title,num_subscribers', false),
+          api2_token: await tenta('https://www.udemy.com/api-2.0/courses/7473799/?fields[course]=title,num_subscribers', true) });
+      }
       if (url.pathname === '/admin/real/api' && req.method === 'POST') { let b = {}; try { b = await req.json(); } catch { /* vazio */ } return J(await decideReal(env, b)); }
       if (url.pathname === '/admin/real/img') { const img = await env.CACA.get(`realimg:${(url.searchParams.get('id') || '').replace(/[^\w-]/g, '')}`); if (!img) return new Response('sem print', { status: 404 }); const bin = Uint8Array.from(atob(img.split(',')[1]), (c) => c.charCodeAt(0)); return new Response(bin, { headers: { 'content-type': 'image/jpeg' } }); }
       if (url.pathname === '/admin/real/decidir' && req.method === 'POST') { const f = await req.formData(); await decideReal(env, { acao: f.get('acao'), id: f.get('id'), titulo: f.get('titulo') }); return Response.redirect(`${url.origin}/admin/real?k=${encodeURIComponent(k)}`, 303); }
