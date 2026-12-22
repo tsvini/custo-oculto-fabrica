@@ -1,0 +1,10 @@
+name: Sala de Prova, estado do servidor
+# mostra a regra que está valendo no servidor da Sala do CTFL (nenhum dado de aluno, não cria prova)
+on:
+  workflow_dispatch:
+jobs:
+  ver:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          curl -s -m 30 -X POST https://flowdesk-progresso.tsvini111.workers.dev/ctfl/eu -H 'origin: https://tsvini.github.io' -H 'content-type: application/json' -d '{"nav":"0000000000000000000000000000000a"}' | python3 -c "import json,sys; j=json.load(sys.stdin); print('SALA ritmo=%s giros=%s proxima=%s' % (j.get('ritmo'), (j.get('giros') or {}).get('limite'), j.get('proxima')))"
