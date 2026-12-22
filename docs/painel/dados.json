@@ -1,9 +1,9 @@
 {
- "atualizado": "22/12/2026 00:30",
+ "atualizado": "22/12/2026 14:40",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25231,
+   "views_total": 25234,
    "videos": 71,
    "views_28d": 4044,
    "views_7d": 68,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 2,
-   "views_total": 709,
-   "videos": 24,
+   "views_total": 725,
+   "videos": 25,
    "views_28d": 123,
    "views_7d": 56,
    "seguidores_28d": 0,
@@ -321,7 +321,7 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 6985,
+   "views_total": 6994,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-22T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Playwright Nível 2: o FlowDesk precisa de você",
-   "tipo": "short",
-   "id": "J6BUXKYJ7BA",
-   "url": "https://studio.youtube.com/video/J6BUXKYJ7BA/edit"
-  },
   {
    "quando": "2026-12-22T19:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
