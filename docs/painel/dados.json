@@ -1,18 +1,14 @@
 {
- "atualizado": "21/12/2026 16:57",
+ "atualizado": "22/12/2026 00:30",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
    "views_total": 25231,
    "videos": 71,
-   "views_28d": 6004,
-   "views_7d": 75,
-   "seguidores_28d": 51,
+   "views_28d": 4044,
+   "views_7d": 68,
+   "seguidores_28d": 30,
    "dia": [
-    [
-     "2026-11-23",
-     1972
-    ],
     [
      "2026-11-24",
      290
@@ -112,20 +108,17 @@
     [
      "2026-12-18",
      14
+    ],
+    [
+     "2026-12-19",
+     12
     ]
    ],
    "top": [
     {
-     "titulo": "🤯 Como a BORRACHA faz o lápis DESAPARECER? ✏️ #Shorts",
-     "url": "https://youtu.be/ISnXOgL8j5k",
-     "views": 2025,
-     "retencao": 77,
-     "likes": 105
-    },
-    {
      "titulo": "Como um bastão BRILHA sem bateria nem fogo? 🟢 #Shorts",
      "url": "https://youtu.be/BwyJ6oMJ7v4",
-     "views": 1099,
+     "views": 1101,
      "retencao": 43,
      "likes": 39
     },
@@ -149,6 +142,13 @@
      "views": 263,
      "retencao": 42,
      "likes": 8
+    },
+    {
+     "titulo": "🤯 Como a BORRACHA faz o lápis DESAPARECER? ✏️ #Shorts",
+     "url": "https://youtu.be/ISnXOgL8j5k",
+     "views": 190,
+     "retencao": 79,
+     "likes": 0
     }
    ],
    "nome": "Custo Oculto (YouTube)"
@@ -168,14 +168,10 @@
    "seguidores": 2,
    "views_total": 709,
    "videos": 24,
-   "views_28d": 130,
-   "views_7d": 40,
+   "views_28d": 123,
+   "views_7d": 56,
    "seguidores_28d": 0,
    "dia": [
-    [
-     "2026-11-23",
-     23
-    ],
     [
      "2026-11-24",
      3
@@ -275,16 +271,13 @@
     [
      "2026-12-18",
      26
+    ],
+    [
+     "2026-12-19",
+     16
     ]
    ],
    "top": [
-    {
-     "titulo": "Rode só o teste que você está mexendo",
-     "url": "https://youtu.be/4etHmE1ZR7s",
-     "views": 27,
-     "retencao": 87,
-     "likes": 0
-    },
     {
      "titulo": "O que é CI na prática (integração contínua)",
      "url": "https://youtu.be/gmAnIWOtXkk",
@@ -302,9 +295,16 @@
     {
      "titulo": "Seu primeiro teste automatizado",
      "url": "https://youtu.be/lyfD8rJ6F30",
-     "views": 17,
-     "retencao": 84,
+     "views": 16,
+     "retencao": 88,
      "likes": 0
+    },
+    {
+     "titulo": "Seletor frágil: o motivo nº 1 de teste quebrando à toa",
+     "url": "https://youtu.be/y6JTkjjRQOU",
+     "views": 16,
+     "retencao": 40,
+     "likes": 1
     },
     {
      "titulo": "Cypress ou Playwright: qual aprender primeiro?",
@@ -321,7 +321,7 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 6979,
+   "views_total": 6985,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -338,7 +338,7 @@
     {
      "titulo": "Você usa detergente todos os dias, mas sabe como ele realmente remove a gordura? Dentro de",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712041874717969685?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 340,
+     "views": 341,
      "likes": 34
     },
     {
