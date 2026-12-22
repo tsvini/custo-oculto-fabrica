@@ -228,6 +228,15 @@ export default {
       await soma(env, robo ? [`rc|${d}|${c}`] : [`c|${d}|${c}`, `x|${d}|${r}`], registro(req, b, 'clique ' + c, '', r, robo));
       return new Response('ok', { headers: h });
     }
+    // Ache o bug: alguém terminou, compartilhou, desafiou um amigo ou baixou o cartão (só a ação e o número do desafio)
+    if (u.pathname === '/j' && req.method === 'POST') {
+      const b = await corpo(req);
+      const a = ['fim', 'linkedin', 'amigo', 'baixou', 'lista'].includes(b.a) ? b.a : null, n = Math.max(0, Math.min(999, parseInt(b.n, 10) || 0));
+      if (!a) return new Response('?', { status: 400, headers: h });
+      const d = hoje(); const robo = eRobo(req, b);
+      await soma(env, robo ? [`rj|${d}|${a}`] : [`j|${d}|${a}`, `j|${d}|${a}-${n}`], registro(req, b, 'ache-o-bug ' + a + ' ' + n, '', '', robo));
+      return new Response('ok', { headers: h });
+    }
     if (u.pathname === '/e' && req.method === 'POST') {
       const b = await corpo(req);
       const n = b.n === 'junior' || b.n === 'pleno' ? b.n : null;
@@ -253,7 +262,7 @@ export default {
     if (u.pathname === '/semana' && req.method === 'GET') {
       if (!env.ADMIN || u.searchParams.get('k') !== env.ADMIN) return new Response('senha errada', { status: 403, headers: h });
       const de = (u.searchParams.get('de') || '').slice(0, 10), ate = (u.searchParams.get('ate') || '').slice(0, 10);
-      const s = { visitas: 0, robos: 0, origens: {}, paginas: {}, cliques: {}, cliques_origem: {}, efetivacoes: {}, por_dia: {} };
+      const s = { visitas: 0, robos: 0, origens: {}, paginas: {}, cliques: {}, cliques_origem: {}, efetivacoes: {}, por_dia: {}, jogo: {} };
       const mais = (o, k, n) => { o[k] = (o[k] || 0) + n; };
       for (const { chave, n } of await (await contador(env).fetch('https://contador/tudo')).json()) {
         const [tipo, dia, nome] = chave.split('|');
@@ -263,7 +272,8 @@ export default {
         else if (tipo === 'c') mais(s.cliques, nome, n);
         else if (tipo === 'x') mais(s.cliques_origem, nome, n);
         else if (tipo === 'e') mais(s.efetivacoes, nome, n);
-        else if (tipo === 'r' || tipo === 'rc' || tipo === 're') s.robos += n;
+        else if (tipo === 'j') mais(s.jogo, nome, n);
+        else if (tipo === 'r' || tipo === 'rc' || tipo === 're' || tipo === 'rj') s.robos += n;
       }
       return new Response(JSON.stringify(s), { headers: { ...h, 'Content-Type': 'application/json; charset=utf-8' } });
     }

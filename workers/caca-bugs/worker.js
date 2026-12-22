@@ -147,6 +147,8 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
   const cursos = (await env.CACA.get('vendas:cursos', 'json')) || {}, antes = await env.CACA.get('relatorio:udemy', 'json');
   const ud = Object.entries(cursos).map(([id, c]) => ({ id, t: c.t, n: c.n, d: antes && antes.cursos && antes.cursos[id] ? c.n - antes.cursos[id].n : null })).sort((a, b) => b.n - a.n);
   const novosUd = ud.reduce((s, c) => s + (c.d || 0), 0), totalUd = ud.reduce((s, c) => s + c.n, 0);
+  // o número de alunos compara com o último relatório mandado: se ele foi há menos de 6 dias, diz desde quando
+  const desde = antes && antes.quando && Date.now() - Date.parse(antes.quando) < 6 * 864e5 ? `desde ${ddmm(diaBR(Date.parse(antes.quando)))}` : 'na semana';
   // mural de bugs de verdade
   const m = await muralDe(env), bugsSem = m.filter((x) => { const d = diaBR(Date.parse(x.quando)); return d >= de && d <= ate; }).length;
   const ct = await decideReal(env, { acao: 'contar' });
@@ -158,24 +160,38 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
       if (r.ok) { const arts = await r.json(), tot = arts.reduce((s, a) => s + (a.page_views_count || 0), 0), ant = await env.CACA.get('relatorio:devto', 'json'); dv = { n: arts.length, tot, d: ant ? tot - ant.tot : null }; }
     } catch (x) { /* sem dev.to esta semana */ }
   }
-  const vis = sv ? sv.visitas : null, clq = sv ? sv.nclq : null;
-  const comp = (a, b) => (b == null ? '' : ` (semana anterior: ${b})`);
-  const dias = sv ? Object.entries(sv.por_dia).sort().map(([d, n]) => `${ddmm(d)} ${n}`).join(' · ') : '';
-  const L = [`Semana de ${ddmm(de)} a ${ddmm(ate)}`, '',
-    'SITE DO CURSO (gente de verdade, sem robôs)',
-    sv ? `Visitas: ${vis}${comp(vis, sa && (sa.visitas || sa.nclq) ? sa.visitas : null)}` : 'Visitas: não consegui ler o contador esta semana',
-    sv ? `Cliques pra Udemy: ${clq}${comp(clq, sa && (sa.visitas || sa.nclq) ? sa.nclq : null)}${clq && !((sv.cliques_origem || {})['teste-claude']) ? ` (${lista(renomeia(sv.cliques))})` : ''}` : '',
-    sv && dias ? `Por dia: ${dias}` : '', '',
-    'DE ONDE VIERAM', sv && vis ? `Visitas: ${lista(junta(sv.origens))}` : 'Nenhuma visita', sv && clq ? `Cliques: ${lista(junta(sv.cliques_origem))}` : '', '',
-    'UDEMY', ...ud.map((c) => `${c.t}: ${c.n} alunos${c.d != null ? ` (${sinal(c.d)} na semana)` : ''}`),
-    `Total: ${totalUd} alunos${antes ? ` (${sinal(novosUd)} na semana)` : ''}`,
-    antes ? '' : 'A partir do próximo relatório aparece quantos alunos entraram na semana.',
-    'Quanto entrou e quantos vieram pelo seu link ou cupom: https://www.udemy.com/instructor/performance/revenue/', '',
-    'FLOWDESK',
-    sv ? `Efetivações: ${Object.keys(sv.efetivacoes).length ? lista(renomeia(sv.efetivacoes)) : 'nenhuma esta semana'}` : '',
-    `Bugs de verdade confirmados no mural: ${bugsSem} na semana (${m.length} no total)${ct.pendentes ? ` · ${ct.pendentes} relato(s) esperando você` : ''}`,
-    ...(dv ? ['', 'DEV.TO', `${dv.n} tutorial(is) publicado(s) · ${dv.tot} leituras no total${dv.d != null ? ` (${sinal(dv.d)} na semana)` : ''}`] : []),
-  ].filter((x, i, a) => !(x === '' && a[i - 1] === ''));
+  // lista de e-mails (quem pediu o desafio da semana)
+  const ls = await env.CACA.list({ prefix: 'lista:' }), pessoas = (await Promise.all(ls.keys.map((x) => env.CACA.get(x.name, 'json')))).filter((x) => x && x.ativo);
+  const novosLista = pessoas.filter((x) => { const d = diaBR(Date.parse(x.quando)); return d >= de && d <= ate; }).length;
+  const vis = sv ? sv.visitas : null, clq = sv ? sv.nclq : null, jg = (sv && sv.jogo) || {};
+  const ant = (a, b) => (b == null ? '' : `semana anterior: ${b}`);
+  const temAnt = !!(sa && (sa.visitas || sa.nclq));
+  const blocos = [
+    { t: 'Site do curso', sub: 'gente de verdade, sem robôs', nums: sv ? [[vis, 'visitas', temAnt ? ant(vis, sa.visitas) : ''], [clq, 'cliques pra Udemy', temAnt ? ant(clq, sa.nclq) : '']] : [['?', 'não consegui ler o contador', '']],
+      linhas: sv ? [['Por dia', Object.entries(sv.por_dia).sort().map(([d, n]) => `${ddmm(d)}: ${n}`).join(' · ') || 'nenhuma'], ...(clq && !((sv.cliques_origem || {})['teste-claude']) ? [['Cliques por curso', lista(renomeia(sv.cliques))]] : [])] : [] },
+    { t: 'De onde vieram', linhas: sv && vis ? [['Visitas', lista(junta(sv.origens))], ...(clq ? [['Cliques', lista(junta(sv.cliques_origem))]] : [])] : [['Visitas', 'nenhuma']] },
+    { t: 'Udemy', nums: [[totalUd, 'alunos no total', antes ? `${sinal(novosUd)} ${desde}` : '']],
+      linhas: [...ud.map((c) => [c.t, `${c.n} alunos${c.d != null ? ` (${sinal(c.d)} ${desde})` : ''}`]), ...(antes ? [] : [['', 'A partir do próximo relatório aparece quantos alunos entraram na semana.']])],
+      link: ['Quanto entrou e quantos vieram pelo seu link ou cupom', 'https://www.udemy.com/instructor/performance/revenue/'] },
+    { t: 'Lista de e-mails', sub: 'quem pediu o desafio da semana', nums: [[pessoas.length, pessoas.length === 1 ? 'pessoa na lista' : 'pessoas na lista', `${sinal(novosLista)} na semana`]] },
+    ...(Object.keys(jg).length ? [{ t: 'Ache o bug', nums: [[jg.fim || 0, 'terminaram o desafio', ''], [(jg.linkedin || 0) + (jg.amigo || 0), 'compartilharam', '']] }] : []),
+    { t: 'FlowDesk', linhas: [['Efetivações', sv && Object.keys(sv.efetivacoes).length ? lista(renomeia(sv.efetivacoes)) : 'nenhuma esta semana'], ['Bugs de verdade no mural', `${bugsSem} na semana, ${m.length} no total`], ...(ct.pendentes ? [['Relatos esperando você', String(ct.pendentes)]] : [])] },
+    ...(dv ? [{ t: 'dev.to', linhas: [['Tutoriais publicados', String(dv.n)], ['Leituras', `${dv.tot} no total${dv.d != null ? ` (${sinal(dv.d)} na semana)` : ''}`]] }] : []),
+  ];
+  const esc = (x) => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const texto = [`Semana de ${ddmm(de)} a ${ddmm(ate)}`, ...blocos.flatMap((b) => ['', b.t.toUpperCase(), ...(b.nums || []).map(([n, r, c]) => `${n} ${r}${c ? ` (${c})` : ''}`), ...(b.linhas || []).map(([k, v]) => (k ? `${k}: ${v}` : v)), ...(b.link ? [`${b.link[0]}: ${b.link[1]}`] : [])])].join('\n');
+  const html = `<div style="background:#f3f1fa;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#1b1830">
+<div style="max-width:600px;margin:0 auto">
+<div style="background:#4c1d95;border-radius:14px 14px 0 0;padding:18px 22px;color:#fff"><div style="font-size:13px;opacity:.85">Relatório semanal dos seus cursos</div><div style="font-size:22px;font-weight:bold;margin-top:2px">Semana de ${ddmm(de)} a ${ddmm(ate)}</div></div>
+<div style="background:#fff;border-radius:0 0 14px 14px;padding:6px 22px 20px">
+${blocos.map((b) => `<div style="padding:16px 0;border-bottom:1px solid #ece9f5">
+<div style="font-size:15px;font-weight:bold;color:#4c1d95">${esc(b.t)}${b.sub ? ` <span style="font-weight:normal;color:#8a85a3;font-size:13px">· ${esc(b.sub)}</span>` : ''}</div>
+${b.nums ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:10px"><tr>${b.nums.map(([n, r, c]) => `<td style="padding:0 26px 0 0;vertical-align:top"><div style="font-size:30px;font-weight:bold;line-height:1.1">${esc(n)}</div><div style="font-size:13px;color:#5b5675">${esc(r)}</div>${c ? `<div style="font-size:12px;color:#8a85a3">${esc(c)}</div>` : ''}</td>`).join('')}</tr></table>` : ''}
+${(b.linhas || []).map(([k, v]) => `<div style="margin-top:8px;font-size:14px;line-height:1.5">${k ? `<span style="color:#5b5675">${esc(k)}:</span> ` : ''}${esc(v)}</div>`).join('')}
+${b.link ? `<div style="margin-top:10px;font-size:14px"><a href="${b.link[1]}" style="color:#6d28d9">${esc(b.link[0])}</a></div>` : ''}
+</div>`).join('')}
+<div style="padding-top:14px;font-size:12px;color:#8a85a3">Chega toda segunda às 08:17. Os números do site contam só gente de verdade: robôs e testes ficam de fora.</div>
+</div></div></div>`;
   const assunto = `[Cursos] Semana ${ddmm(de)} a ${ddmm(ate)}: ${vis ?? '?'} visitas, ${clq ?? '?'} cliques${antes ? `, ${sinal(novosUd)} alunos` : ''}`;
   let envio = 'nao-enviado';
   if (enviar) {
@@ -183,7 +199,7 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
     else {
       try {
         const resp = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: `Bearer ${env.RESEND}`, 'content-type': 'application/json' },
-          body: JSON.stringify({ from: 'Seus cursos <onboarding@resend.dev>', to: [env.EMAIL_PROF], subject: assunto, text: L.join('\n') }) });
+          body: JSON.stringify({ from: 'Seus cursos <onboarding@resend.dev>', to: [env.EMAIL_PROF], subject: assunto, text: texto, html }) });
         envio = resp.ok ? 'ok' : 'erro ' + resp.status;
       } catch (x) { envio = 'erro'; }
       if (envio === 'ok') {
@@ -193,7 +209,7 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
     }
   }
   // o log do workflow é público: só o resultado, nunca o conteúdo do relatório
-  return { ok: !!sv, envio, contador: !!sv, devto: !!dv, udemy: ud.length };
+  return { ok: !!sv, envio, contador: !!sv, devto: !!dv, udemy: ud.length, lista: pessoas.length };
 }
 async function decideReal(env, b) {
   const acao = b.acao, id = String(b.id || '').replace(/[^\w-]/g, '');
@@ -237,6 +253,27 @@ export default {
 
     if (url.pathname === '/placar' && req.method === 'GET') {
       return J(await placar(env), 200, { ...cors, 'cache-control': 'public, max-age=20' });
+    }
+
+    // lista do desafio da semana: só com o aceite marcado; o e-mail fica guardado só aqui (nunca vai pra log nem pra página)
+    if (url.pathname === '/lista' && req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch { /* vazio */ }
+      const email = limpa(b.email, 120).toLowerCase();
+      if (b.aceite !== true || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return J({ ok: false, erro: 'email' }, 400, cors);
+      const ip = req.headers.get('cf-connecting-ip') || 'x', lim = `lim:lista:${ip}:${new Date().toISOString().slice(0, 13)}`, nlim = +(await env.CACA.get(lim)) || 0;
+      if (nlim >= 6) return J({ ok: false, erro: 'muitos' }, 429, cors);
+      await env.CACA.put(lim, String(nlim + 1), { expirationTtl: 3700 });
+      const hh = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fdlista|' + email)))].slice(0, 10).map((x) => x.toString(16).padStart(2, '0')).join('');
+      const ja = await env.CACA.get('lista:' + hh, 'json');
+      await env.CACA.put('lista:' + hh, JSON.stringify({ email, quando: (ja && ja.ativo && ja.quando) || new Date().toISOString(), origem: limpa(b.origem, 40), ativo: true, tk: (ja && ja.tk) || crypto.randomUUID(), aceite: new Date().toISOString() }));
+      return J({ ok: true, ja: !!(ja && ja.ativo) }, 200, cors);
+    }
+    if (url.pathname === '/sair' && req.method === 'GET') {
+      const hh = (url.searchParams.get('h') || '').replace(/[^a-f0-9]/g, ''), tk = url.searchParams.get('tk') || '', r = hh && (await env.CACA.get('lista:' + hh, 'json'));
+      const pg = (t) => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lista do desafio</title><body style="margin:0;background:#0B0C12;color:#F1F2F6;font:17px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px;text-align:center"><div><p>${t}</p><p><a style="color:#C4B5FD" href="https://tsvini.github.io/flowdesk/vida-de-qa/ache-o-bug/">Voltar pro Ache o bug</a></p></div>`, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+      if (!r || r.tk !== tk) return pg('Não achei esse cadastro. Se ainda está recebendo os e-mails, responda qualquer um deles pedindo pra sair.');
+      r.ativo = false; r.saiu = new Date().toISOString(); await env.CACA.put('lista:' + hh, JSON.stringify(r));
+      return pg('Pronto, você saiu da lista. Não vai mais receber o desafio da semana.');
     }
 
     if (url.pathname === '/envio' && req.method === 'POST') {
