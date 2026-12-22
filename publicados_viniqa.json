@@ -670,5 +670,101 @@
   "publishAt": "2027-01-19T19:00:00-03:00",
   "desc": "Continuação do Cypress do zero: você abre o site de demonstração Sauce Demo, preenche usuário e senha, clica em Login e confere se o login deu certo, entendendo cada comando.\n\nCapítulos:\n0:00 cy.visit: abrindo um site\n0:58 cy.get e type: preenchendo campos\n2:30 click e should: conferindo o resultado\n4:38 Onde continua\n\n🎓 Cypress para Leigos: do zero ao CI/CD com GitHub Actions:\n🔥 Até 6/1, sai por R$ 24,90 com o cupom CYPRESS-DEZ26 (já vem aplicado no link).\nhttps://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/?couponCode=CYPRESS-DEZ26\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_longos-6\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#cypress #qa #testesautomatizados #automacao",
   "playlist": "cy"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short1.mp4",
+  "titulo": "Os 7 princípios do teste: você acerta as 3? (CTFL 4.0)",
+  "video_id": "gKB5Br21ILg",
+  "publishAt": "2026-12-23T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre os 7 princípios do teste. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-1\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-1\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short2.mp4",
+  "titulo": "Erro, defeito ou falha? 3 perguntas do CTFL 4.0",
+  "video_id": "64nht-X4Eww",
+  "publishAt": "2026-12-25T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre erro, defeito e falha. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-2\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-2\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short3.mp4",
+  "titulo": "Componente, integração ou aceite? Níveis de teste no CTFL 4.0",
+  "video_id": "GMiMsU1LTA8",
+  "publishAt": "2026-12-28T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre níveis de teste. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-3\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-3\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short4.mp4",
+  "titulo": "Teste de confirmação ou de regressão? Muita gente confunde",
+  "video_id": "reCIYGQG9_E",
+  "publishAt": "2026-12-30T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre teste de confirmação e de regressão. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-4\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-4\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short5.mp4",
+  "titulo": "Funcional ou não funcional? 3 perguntas do CTFL 4.0",
+  "video_id": "OyaFSopG9rw",
+  "publishAt": "2027-01-01T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre tipos de teste. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-5\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-5\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short6.mp4",
+  "titulo": "Dá pra testar sem rodar o sistema? Teste estático no CTFL 4.0",
+  "video_id": "gXUu66gFzmI",
+  "publishAt": "2027-01-04T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre teste estático e revisões. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-6\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-6\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short7.mp4",
+  "titulo": "Particionamento de equivalência: você acerta as 3? (CTFL 4.0)",
+  "video_id": "Fc8Kgz4Ow1c",
+  "publishAt": "2027-01-06T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre particionamento de equivalência. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-7\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-7\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short8.mp4",
+  "titulo": "Análise de valor limite: 2 ou 3 valores? (CTFL 4.0)",
+  "video_id": "qgrmw6eYzE4",
+  "publishAt": "2027-01-08T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre análise de valor limite. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-8\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-8\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short9.mp4",
+  "titulo": "Tabela de decisão ou transição de estado? 3 perguntas do CTFL 4.0",
+  "video_id": "Mffw1jTB7t8",
+  "publishAt": "2027-01-11T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre tabela de decisão e transição de estado. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-9\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-9\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short10.mp4",
+  "titulo": "100% de cobertura é zero defeito? 3 perguntas do CTFL 4.0",
+  "video_id": "K2eFZfniGrQ",
+  "publishAt": "2027-01-13T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre cobertura de código. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-10\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-10\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short11.mp4",
+  "titulo": "Suposição de erro é chute? 3 perguntas do CTFL 4.0",
+  "video_id": "M8VTHlJieDQ",
+  "publishAt": "2027-01-15T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre teste baseado em experiência. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-11\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-11\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
+ },
+ {
+  "arquivo": "viniqa_ctfl_short12.mp4",
+  "titulo": "Risco de projeto ou de produto? 3 perguntas do CTFL 4.0",
+  "video_id": "MBCdZCQC3mA",
+  "publishAt": "2027-01-18T18:00:00-03:00",
+  "desc": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre riscos no teste. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB.\n\n🎓 Simulado CTFL 4.0 grátis e em português:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-12\n\n🌐 Todos os meus cursos, com os cupons do mês:\nhttps://tsvini.github.io/flowdesk/vida-de-qa/?origem=yt-viniqa_ctfl-12\n\nSou o Vinícius Torales, QA, e ensino testes automatizados do zero.\n\n#ctfl #istqb #qa #testedesoftware #shorts",
+  "playlist": "ctfl"
  }
 ]
