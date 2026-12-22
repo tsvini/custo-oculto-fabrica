@@ -112,6 +112,31 @@ async function avisaVenda(env, mud, agora) {
     return resp.ok ? 'ok' : 'erro ' + resp.status;
   } catch (x) { return 'erro'; }
 }
+// ---------- curso de graça da Sala de Prova: quem acha a lendária escolhe um curso, e o professor recebe o pedido por email ----------
+async function pedidosCtfl(env) {
+  if (!env.PROGRESSO) return { ok: false, erro: 'sem-ligacao' };
+  let l = null;
+  try { const r = await env.PROGRESSO.fetch('https://progresso/ctfl/pedidos', { method: 'POST', headers: { origin: env.ORIGEM, 'content-type': 'application/json' }, body: '{}' }); if (r.ok) l = (await r.json()).pedidos; else return { ok: false, erro: 'servidor', status: r.status }; } catch (x) { return { ok: false, erro: 'servidor' }; }
+  if (!Array.isArray(l)) return { ok: false, erro: 'resposta' };
+  const ja = (await env.CACA.get('ctfl:avisados', 'json')) || [], novos = l.filter((p) => !ja.includes(p.id)); let mandados = 0;
+  for (const p of novos) if ((await avisaCurso(env, p)) === 'ok') { ja.push(p.id); mandados++; }
+  if (mandados) await env.CACA.put('ctfl:avisados', JSON.stringify(ja.slice(-300)));
+  return { ok: mandados === novos.length, abertos: l.length, mandados };
+}
+async function avisaCurso(env, p) {
+  if (!env.RESEND || !env.EMAIL_PROF) return 'sem-email';
+  const txt = [`Alguém achou uma arte lendária na Sala de Prova e escolheu o curso ${p.nome}.`, '', `Pedido ${p.id}, feito em ${dataBR(p.quando)}.`,
+    p.rede > 1 ? `Atenção: desta mesma internet já vieram pedidos de ${p.rede} inscrições diferentes. Pode ser gente da mesma casa ou alguém tentando ganhar mais de um curso.` : null, '',
+    'O que fazer:', `1. Na Udemy, abra o ${p.nome}, vá em Promoções e crie um cupom gratuito do tipo "Free: Targeted" (direcionado).`,
+    '2. No PowerShell, com o código do cupom e a data em que a Udemy diz que ele vence (ano-mês-dia):', '',
+    'cd C:\\Projetos\\flowdesk-servidor', `.\\dar-curso.ps1 ${p.id} CODIGO-DO-CUPOM 2027-01-31`, '',
+    'O cupom aparece na coleção dessa pessoa, na Sala.', '', 'A Udemy deixa criar 3 cupons por curso por mês. Se já tiver um gratuito deste curso valendo, dá pra usar o mesmo.'].filter((x) => x !== null).join('\n');
+  try {
+    const resp = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: `Bearer ${env.RESEND}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: 'Sala de Prova <onboarding@resend.dev>', to: [env.EMAIL_PROF], subject: `[Sala de Prova] Acharam a lendária: cupom de graça do ${p.nome} (pedido ${p.id})`, text: txt }) });
+    return resp.ok ? 'ok' : 'erro ' + resp.status;
+  } catch (x) { return 'erro'; }
+}
 // ---------- relatório semanal (email toda segunda) ----------
 const CRON_SEMANA = '17 11 * * 1';
 const diaBR = (ms) => new Date(ms - 3 * 3600e3).toISOString().slice(0, 10);
@@ -251,7 +276,7 @@ async function decideReal(env, b) {
 }
 
 export default {
-  async scheduled(ev, env, ctx) { ctx.waitUntil(ev.cron === CRON_SEMANA ? relatorioSemanal(env) : vendasUdemy(env)); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(ev.cron === CRON_SEMANA ? relatorioSemanal(env) : Promise.allSettled([vendasUdemy(env), pedidosCtfl(env)])); },
   async fetch(req, env) {
     const url = new URL(req.url), cors = { 'access-control-allow-origin': env.ORIGEM, 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
@@ -350,6 +375,7 @@ export default {
 
       // relatos de bugs de verdade: a ação vem do workflow (cabeçalho com a senha) ou do formulário desta página
       if (url.pathname === '/admin/vendas') return J(await vendasUdemy(env));
+      if (url.pathname === '/admin/ctfl') return J(await pedidosCtfl(env));
       if (url.pathname === '/admin/relatorio') return J(await relatorioSemanal(env, { enviar: url.searchParams.get('enviar') === '1' }));
       if (url.pathname === '/admin/real/api' && req.method === 'POST') { let b = {}; try { b = await req.json(); } catch { /* vazio */ } return J(await decideReal(env, b)); }
       if (url.pathname === '/admin/real/img') { const img = await env.CACA.get(`realimg:${(url.searchParams.get('id') || '').replace(/[^\w-]/g, '')}`); if (!img) return new Response('sem print', { status: 404 }); const bin = Uint8Array.from(atob(img.split(',')[1]), (c) => c.charCodeAt(0)); return new Response(bin, { headers: { 'content-type': 'image/jpeg' } }); }

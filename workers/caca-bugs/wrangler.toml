@@ -24,3 +24,8 @@ crons = ["*/10 * * * *", "17 11 * * 1"]
 [[services]]
 binding = "VISITAS"
 service = "flowdesk-visitas"
+
+# e avisa quando alguém acha a lendária na Sala de Prova e escolhe o curso de graça
+[[services]]
+binding = "PROGRESSO"
+service = "flowdesk-progresso"
