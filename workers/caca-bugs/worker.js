@@ -133,6 +133,9 @@ const junta = (obj) => { const r = {}; for (const [k, n] of Object.entries(obj |
 const NOME_CURSO = { 'vida-de-qa': 'Vida de QA', cypress: 'Cypress', playwright: 'Playwright', junior: 'júnior', pleno: 'pleno' };
 const renomeia = (obj) => Object.fromEntries(Object.entries(obj || {}).map(([k, n]) => [NOME_CURSO[k] || k, n]));
 const lista = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' · ');
+const ordena = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]);
+const diasDe = (de, ate) => { const r = []; for (let t = Date.parse(de + 'T12:00:00Z'); t <= Date.parse(ate + 'T12:00:00Z'); t += 864e5) r.push(new Date(t).toISOString().slice(0, 10)); return r; };
+const semana = (d) => `${['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date(d + 'T12:00:00Z').getUTCDay()]} ${ddmm(d)}`;
 const sinal = (n) => (n > 0 ? `+${n}` : `${n}`);
 async function relatorioSemanal(env, { enviar = true } = {}) {
   const agoraMs = Date.now(), de = diaBR(agoraMs - 7 * 864e5), ate = diaBR(agoraMs - 864e5), deA = diaBR(agoraMs - 14 * 864e5), ateA = diaBR(agoraMs - 8 * 864e5);
@@ -168,8 +171,9 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
   const temAnt = !!(sa && (sa.visitas || sa.nclq));
   const blocos = [
     { t: 'Site do curso', sub: 'gente de verdade, sem robôs', nums: sv ? [[vis, 'visitas', temAnt ? ant(vis, sa.visitas) : ''], [clq, 'cliques pra Udemy', temAnt ? ant(clq, sa.nclq) : '']] : [['?', 'não consegui ler o contador', '']],
-      linhas: sv ? [['Por dia', Object.entries(sv.por_dia).sort().map(([d, n]) => `${ddmm(d)}: ${n}`).join(' · ') || 'nenhuma'], ...(clq && !((sv.cliques_origem || {})['teste-claude']) ? [['Cliques por curso', lista(renomeia(sv.cliques))]] : [])] : [] },
-    { t: 'De onde vieram', linhas: sv && vis ? [['Visitas', lista(junta(sv.origens))], ...(clq ? [['Cliques', lista(junta(sv.cliques_origem))]] : [])] : [['Visitas', 'nenhuma']] },
+      barras: sv ? [{ tit: 'Visitas por dia', itens: diasDe(de, ate).map((d) => [semana(d), sv.por_dia[d] || 0]) }] : [],
+      linhas: sv && clq && !((sv.cliques_origem || {})['teste-claude']) ? [['Cliques por curso', lista(renomeia(sv.cliques))]] : [] },
+    { t: 'De onde vieram', barras: sv && vis ? [{ tit: 'Visitas', itens: ordena(junta(sv.origens)) }, ...(clq ? [{ tit: 'Cliques pra Udemy', itens: ordena(junta(sv.cliques_origem)) }] : [])] : [], linhas: sv && vis ? [] : [['Visitas', 'nenhuma']] },
     { t: 'Udemy', nums: [[totalUd, 'alunos no total', antes ? `${sinal(novosUd)} ${desde}` : '']],
       linhas: [...ud.map((c) => [c.t, `${c.n} alunos${c.d != null ? ` (${sinal(c.d)} ${desde})` : ''}`]), ...(antes ? [] : [['', 'A partir do próximo relatório aparece quantos alunos entraram na semana.']])],
       link: ['Quanto entrou e quantos vieram pelo seu link ou cupom', 'https://www.udemy.com/instructor/performance/revenue/'] },
@@ -179,7 +183,7 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
     ...(dv ? [{ t: 'dev.to', linhas: [['Tutoriais publicados', String(dv.n)], ['Leituras', `${dv.tot} no total${dv.d != null ? ` (${sinal(dv.d)} na semana)` : ''}`]] }] : []),
   ];
   const esc = (x) => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const texto = [`Semana de ${ddmm(de)} a ${ddmm(ate)}`, ...blocos.flatMap((b) => ['', b.t.toUpperCase(), ...(b.nums || []).map(([n, r, c]) => `${n} ${r}${c ? ` (${c})` : ''}`), ...(b.linhas || []).map(([k, v]) => (k ? `${k}: ${v}` : v)), ...(b.link ? [`${b.link[0]}: ${b.link[1]}`] : [])])].join('\n');
+  const texto = [`Semana de ${ddmm(de)} a ${ddmm(ate)}`, ...blocos.flatMap((b) => ['', b.t.toUpperCase(), ...(b.nums || []).map(([n, r, c]) => `${n} ${r}${c ? ` (${c})` : ''}`), ...(b.barras || []).map((g) => `${g.tit}: ${g.itens.map(([k, n]) => `${k} ${n}`).join(' · ')}`), ...(b.linhas || []).map(([k, v]) => (k ? `${k}: ${v}` : v)), ...(b.link ? [`${b.link[0]}: ${b.link[1]}`] : [])])].join('\n');
   const html = `<div style="background:#f3f1fa;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#1b1830">
 <div style="max-width:600px;margin:0 auto">
 <div style="background:#4c1d95;border-radius:14px 14px 0 0;padding:18px 22px;color:#fff"><div style="font-size:13px;opacity:.85">Relatório semanal dos seus cursos</div><div style="font-size:22px;font-weight:bold;margin-top:2px">Semana de ${ddmm(de)} a ${ddmm(ate)}</div></div>
@@ -187,6 +191,7 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
 ${blocos.map((b) => `<div style="padding:16px 0;border-bottom:1px solid #ece9f5">
 <div style="font-size:15px;font-weight:bold;color:#4c1d95">${esc(b.t)}${b.sub ? ` <span style="font-weight:normal;color:#8a85a3;font-size:13px">· ${esc(b.sub)}</span>` : ''}</div>
 ${b.nums ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:10px"><tr>${b.nums.map(([n, r, c]) => `<td style="padding:0 26px 0 0;vertical-align:top"><div style="font-size:30px;font-weight:bold;line-height:1.1">${esc(n)}</div><div style="font-size:13px;color:#5b5675">${esc(r)}</div>${c ? `<div style="font-size:12px;color:#8a85a3">${esc(c)}</div>` : ''}</td>`).join('')}</tr></table>` : ''}
+${(b.barras || []).map((g) => { const mx = Math.max(1, ...g.itens.map((x) => x[1])); return `<div style="margin-top:12px;font-size:13px;font-weight:bold;color:#5b5675">${esc(g.tit)}</div><table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin-top:4px">${g.itens.map(([k, n]) => `<tr><td style="width:150px;padding:4px 12px 4px 0;font-size:14px;white-space:nowrap">${esc(k)}</td><td style="padding:4px 0"><div style="background:#ece9f5;border-radius:5px;height:14px"><div style="background:#7c3aed;border-radius:5px;height:14px;width:${Math.round((n / mx) * 100)}%"></div></div></td><td style="width:40px;padding:4px 0 4px 12px;font-size:15px;font-weight:bold;text-align:right">${n}</td></tr>`).join('')}</table>`; }).join('')}
 ${(b.linhas || []).map(([k, v]) => `<div style="margin-top:8px;font-size:14px;line-height:1.5">${k ? `<span style="color:#5b5675">${esc(k)}:</span> ` : ''}${esc(v)}</div>`).join('')}
 ${b.link ? `<div style="margin-top:10px;font-size:14px"><a href="${b.link[1]}" style="color:#6d28d9">${esc(b.link[0])}</a></div>` : ''}
 </div>`).join('')}
