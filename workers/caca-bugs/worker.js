@@ -191,6 +191,9 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
   // lista de e-mails (quem pediu o desafio da semana)
   const ls = await env.CACA.list({ prefix: 'lista:' }), pessoas = (await Promise.all(ls.keys.map((x) => env.CACA.get(x.name, 'json')))).filter((x) => x && x.ativo);
   const novosLista = pessoas.filter((x) => { const d = diaBR(Date.parse(x.quando)); return d >= de && d <= ate; }).length;
+  // quem pediu pra ser avisado do curso de CTFL (Sala de Prova)
+  const lc = await env.CACA.list({ prefix: 'avctfl:' }), pc = (await Promise.all(lc.keys.map((x) => env.CACA.get(x.name, 'json')))).filter((x) => x && x.ativo);
+  const novosCtfl = pc.filter((x) => { const d = diaBR(Date.parse(x.quando)); return d >= de && d <= ate; }).length;
   const vis = sv ? sv.visitas : null, clq = sv ? sv.nclq : null, jg = (sv && sv.jogo) || {}, sl = (sv && sv.sala) || {};
   const ant = (a, b) => (b == null ? '' : `semana anterior: ${b}`);
   const temAnt = !!(sa && (sa.visitas || sa.nclq));
@@ -202,7 +205,7 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
     { t: 'Udemy', nums: [[totalUd, 'alunos no total', antes ? `${sinal(novosUd)} ${desde}` : '']],
       linhas: [...ud.map((c) => [c.t, `${c.n} alunos${c.d != null ? ` (${sinal(c.d)} ${desde})` : ''}`]), ...(antes ? [] : [['', 'A partir do próximo relatório aparece quantos alunos entraram na semana.']])],
       link: ['Quanto entrou e quantos vieram pelo seu link ou cupom', 'https://www.udemy.com/instructor/performance/revenue/'] },
-    { t: 'Lista de e-mails', sub: 'quem pediu o desafio da semana', nums: [[pessoas.length, pessoas.length === 1 ? 'pessoa na lista' : 'pessoas na lista', `${sinal(novosLista)} na semana`]] },
+    { t: 'Listas de e-mail', nums: [[pc.length, 'querem saber do curso de CTFL', `${sinal(novosCtfl)} na semana`], [pessoas.length, pessoas.length === 1 ? 'pediu o desafio da semana' : 'pediram o desafio da semana', `${sinal(novosLista)} na semana`]] },
     ...(Object.keys(sl).length ? [{ t: 'Sala de Prova do CTFL', nums: [[sl.comecou || 0, 'provas começadas', ''], [sl.entregou || 0, 'entregues', ''], [sl.passou || 0, 'aprovadas', ''], [sl.gabaritou || 0, 'gabaritos', '']] }] : []),
     ...(Object.keys(jg).length ? [{ t: 'Ache o bug', nums: [[jg.fim || 0, 'terminaram o desafio', ''], [(jg.linkedin || 0) + (jg.amigo || 0), 'compartilharam', '']] }] : []),
     { t: 'FlowDesk', linhas: [['Efetivações', sv && Object.keys(sv.efetivacoes).length ? lista(renomeia(sv.efetivacoes)) : 'nenhuma esta semana'], ['Bugs de verdade no mural', `${bugsSem} na semana, ${m.length} no total`], ...(ct.pendentes ? [['Relatos esperando você', String(ct.pendentes)]] : [])] },
@@ -240,7 +243,7 @@ ${b.link ? `<div style="margin-top:10px;font-size:14px"><a href="${b.link[1]}" s
     }
   }
   // o log do workflow é público: só o resultado, nunca o conteúdo do relatório
-  return { ok: !!sv, envio, contador: !!sv, devto: !!dv, udemy: ud.length, lista: pessoas.length };
+  return { ok: !!sv, envio, contador: !!sv, devto: !!dv, udemy: ud.length, lista: pessoas.length, aviso_ctfl: pc.length };
 }
 async function decideReal(env, b) {
   const acao = b.acao, id = String(b.id || '').replace(/[^\w-]/g, '');
@@ -286,6 +289,20 @@ export default {
       return J(await placar(env), 200, { ...cors, 'cache-control': 'public, max-age=20' });
     }
 
+    // aviso do lançamento do curso de CTFL (Sala de Prova): um e-mail só, no dia em que o curso sair. Fica guardado só aqui
+    if (url.pathname === '/aviso-ctfl' && req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch { /* vazio */ }
+      if (b.site) return J({ ok: true, ja: false }, 200, cors);  // campo escondido: só robô preenche
+      const email = String(b.email || '').trim().toLowerCase();
+      if (!/^[^\s@<>"']{1,64}@[a-z0-9.-]{1,120}\.[a-z]{2,24}$/.test(email)) return J({ ok: false, erro: 'email' }, 400, cors);
+      const ip = req.headers.get('cf-connecting-ip') || 'x', lim = `lim:avctfl:${ip}:${new Date().toISOString().slice(0, 13)}`, nlim = +(await env.CACA.get(lim)) || 0;
+      if (nlim >= 15) return J({ ok: false, erro: 'muitos' }, 429, cors);
+      await env.CACA.put(lim, String(nlim + 1), { expirationTtl: 3700 });
+      const hh = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fdlista|' + email)))].slice(0, 10).map((x) => x.toString(16).padStart(2, '0')).join('');
+      const ja = await env.CACA.get('avctfl:' + hh, 'json');
+      await env.CACA.put('avctfl:' + hh, JSON.stringify({ email, quando: (ja && ja.ativo && ja.quando) || new Date().toISOString(), origem: limpa(b.origem, 40), onde: b.onde === 'resultado' ? 'resultado' : 'cartao', ativo: true, tk: (ja && ja.tk) || crypto.randomUUID() }));
+      return J({ ok: true, ja: !!(ja && ja.ativo) }, 200, cors);
+    }
     // lista do desafio da semana: só com o aceite marcado; o e-mail fica guardado só aqui (nunca vai pra log nem pra página)
     if (url.pathname === '/lista' && req.method === 'POST') {
       let b = {}; try { b = await req.json(); } catch { /* vazio */ }
@@ -376,7 +393,7 @@ export default {
 
       // relatos de bugs de verdade: a ação vem do workflow (cabeçalho com a senha) ou do formulário desta página
       if (url.pathname === '/admin/vendas') return J(await vendasUdemy(env));
-      if (url.pathname === '/admin/ctfl') return J(await pedidosCtfl(env));
+      if (url.pathname === '/admin/ctfl') return J({ ...(await pedidosCtfl(env)), aviso: (await env.CACA.list({ prefix: 'avctfl:' })).keys.length });
       if (url.pathname === '/admin/relatorio') return J(await relatorioSemanal(env, { enviar: url.searchParams.get('enviar') === '1' }));
       if (url.pathname === '/admin/real/api' && req.method === 'POST') { let b = {}; try { b = await req.json(); } catch { /* vazio */ } return J(await decideReal(env, b)); }
       if (url.pathname === '/admin/real/img') { const img = await env.CACA.get(`realimg:${(url.searchParams.get('id') || '').replace(/[^\w-]/g, '')}`); if (!img) return new Response('sem print', { status: 404 }); const bin = Uint8Array.from(atob(img.split(',')[1]), (c) => c.charCodeAt(0)); return new Response(bin, { headers: { 'content-type': 'image/jpeg' } }); }
