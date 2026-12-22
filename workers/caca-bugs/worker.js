@@ -191,7 +191,7 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
   // lista de e-mails (quem pediu o desafio da semana)
   const ls = await env.CACA.list({ prefix: 'lista:' }), pessoas = (await Promise.all(ls.keys.map((x) => env.CACA.get(x.name, 'json')))).filter((x) => x && x.ativo);
   const novosLista = pessoas.filter((x) => { const d = diaBR(Date.parse(x.quando)); return d >= de && d <= ate; }).length;
-  const vis = sv ? sv.visitas : null, clq = sv ? sv.nclq : null, jg = (sv && sv.jogo) || {};
+  const vis = sv ? sv.visitas : null, clq = sv ? sv.nclq : null, jg = (sv && sv.jogo) || {}, sl = (sv && sv.sala) || {};
   const ant = (a, b) => (b == null ? '' : `semana anterior: ${b}`);
   const temAnt = !!(sa && (sa.visitas || sa.nclq));
   const blocos = [
@@ -203,6 +203,7 @@ async function relatorioSemanal(env, { enviar = true } = {}) {
       linhas: [...ud.map((c) => [c.t, `${c.n} alunos${c.d != null ? ` (${sinal(c.d)} ${desde})` : ''}`]), ...(antes ? [] : [['', 'A partir do próximo relatório aparece quantos alunos entraram na semana.']])],
       link: ['Quanto entrou e quantos vieram pelo seu link ou cupom', 'https://www.udemy.com/instructor/performance/revenue/'] },
     { t: 'Lista de e-mails', sub: 'quem pediu o desafio da semana', nums: [[pessoas.length, pessoas.length === 1 ? 'pessoa na lista' : 'pessoas na lista', `${sinal(novosLista)} na semana`]] },
+    ...(Object.keys(sl).length ? [{ t: 'Sala de Prova do CTFL', nums: [[sl.comecou || 0, 'provas começadas', ''], [sl.entregou || 0, 'entregues', ''], [sl.passou || 0, 'aprovadas', ''], [sl.gabaritou || 0, 'gabaritos', '']] }] : []),
     ...(Object.keys(jg).length ? [{ t: 'Ache o bug', nums: [[jg.fim || 0, 'terminaram o desafio', ''], [(jg.linkedin || 0) + (jg.amigo || 0), 'compartilharam', '']] }] : []),
     { t: 'FlowDesk', linhas: [['Efetivações', sv && Object.keys(sv.efetivacoes).length ? lista(renomeia(sv.efetivacoes)) : 'nenhuma esta semana'], ['Bugs de verdade no mural', `${bugsSem} na semana, ${m.length} no total`], ...(ct.pendentes ? [['Relatos esperando você', String(ct.pendentes)]] : [])] },
     ...(dv ? [{ t: 'dev.to', linhas: [['Tutoriais publicados', String(dv.n)], ['Leituras', `${dv.tot} no total${dv.d != null ? ` (${sinal(dv.d)} na semana)` : ''}`]] }] : []),

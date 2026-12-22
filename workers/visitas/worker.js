@@ -134,7 +134,7 @@ async function corpo(req) {
 }
 
 async function resumo(env) {
-  const dias = {}, origens = {}, paginas = {}, cursos = {}, origem_cliques = {}, robos = {}, efetivacoes = {};
+  const dias = {}, origens = {}, paginas = {}, cursos = {}, origem_cliques = {}, robos = {}, efetivacoes = {}, sala = {}, sala_origem = {};
   const detalhe = {};  // dia -> {origem: n, 'página X': n}
   const linhas = await (await contador(env).fetch('https://contador/tudo')).json();
   for (const { chave, n } of linhas) {
@@ -148,12 +148,14 @@ async function resumo(env) {
     if (tipo === 'x') origem_cliques[nome] = (origem_cliques[nome] || 0) + n;
     if (tipo === 'r') robos[nome] = (robos[nome] || 0) + n;
     if (tipo === 'e') efetivacoes[nome] = (efetivacoes[nome] || 0) + n;
+    if (tipo === 's') sala[nome] = (sala[nome] || 0) + n;
+    if (tipo === 'so') sala_origem[nome] = (sala_origem[nome] || 0) + n;
   }
   const ultimas = await (await contador(env).fetch('https://contador/ultimas')).json();
   const total = Object.values(dias).reduce((a, b) => a + b, 0);
   const cliques = Object.values(cursos).reduce((a, b) => a + b, 0);
   const robos_total = Object.values(robos).reduce((a, b) => a + b, 0);
-  return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas, robos_total, robos_por_origem: robos, efetivacoes, ultimas, detalhe_por_dia: detalhe };
+  return { total, cliques_udemy: cliques, por_dia: dias, de_onde_veio: origens, cliques_por_curso: cursos, cliques_por_origem: origem_cliques, paginas, robos_total, robos_por_origem: robos, efetivacoes, sala, sala_origem, ultimas, detalhe_por_dia: detalhe };
 }
 
 // nomes legíveis pras origens
@@ -237,6 +239,16 @@ export default {
       await soma(env, robo ? [`rj|${d}|${a}`] : [`j|${d}|${a}`, `j|${d}|${a}-${n}`], registro(req, b, 'ache-o-bug ' + a + ' ' + n, '', '', robo));
       return new Response('ok', { headers: h });
     }
+    // Sala de Prova: alguém começou, entregou, passou, gabaritou ou girou a roleta (só a ação e de onde veio)
+    if (u.pathname === '/s' && req.method === 'POST') {
+      const b = await corpo(req);
+      const a = ['comecou', 'entregou', 'passou', 'gabaritou', 'girou'].includes(b.a) ? b.a : null;
+      if (!a) return new Response('?', { status: 400, headers: h });
+      const r = limpa(b.r, 40) || 'direto';
+      const d = hoje(); const robo = eRobo(req, b);
+      await soma(env, robo ? [`rs|${d}|${a}`] : [`s|${d}|${a}`, `so|${d}|${a} ${r}`], registro(req, b, 'sala ' + a, '', r, robo));
+      return new Response('ok', { headers: h });
+    }
     if (u.pathname === '/e' && req.method === 'POST') {
       const b = await corpo(req);
       const n = b.n === 'junior' || b.n === 'pleno' ? b.n : null;
@@ -262,7 +274,7 @@ export default {
     if (u.pathname === '/semana' && req.method === 'GET') {
       if (!env.ADMIN || u.searchParams.get('k') !== env.ADMIN) return new Response('senha errada', { status: 403, headers: h });
       const de = (u.searchParams.get('de') || '').slice(0, 10), ate = (u.searchParams.get('ate') || '').slice(0, 10);
-      const s = { visitas: 0, robos: 0, origens: {}, paginas: {}, cliques: {}, cliques_origem: {}, efetivacoes: {}, por_dia: {}, jogo: {} };
+      const s = { visitas: 0, robos: 0, origens: {}, paginas: {}, cliques: {}, cliques_origem: {}, efetivacoes: {}, por_dia: {}, jogo: {}, sala: {} };
       const mais = (o, k, n) => { o[k] = (o[k] || 0) + n; };
       for (const { chave, n } of await (await contador(env).fetch('https://contador/tudo')).json()) {
         const [tipo, dia, nome] = chave.split('|');
@@ -273,7 +285,8 @@ export default {
         else if (tipo === 'x') mais(s.cliques_origem, nome, n);
         else if (tipo === 'e') mais(s.efetivacoes, nome, n);
         else if (tipo === 'j') mais(s.jogo, nome, n);
-        else if (tipo === 'r' || tipo === 'rc' || tipo === 're' || tipo === 'rj') s.robos += n;
+        else if (tipo === 's') mais(s.sala, nome, n);
+        else if (tipo === 'r' || tipo === 'rc' || tipo === 're' || tipo === 'rj' || tipo === 'rs') s.robos += n;
       }
       return new Response(JSON.stringify(s), { headers: { ...h, 'Content-Type': 'application/json; charset=utf-8' } });
     }
