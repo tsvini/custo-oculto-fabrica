@@ -42,5 +42,9 @@ jobs:
         if: ${{ env.UDEMY != '' }}
         env: { UDEMY: '${{ secrets.UDEMY_TOKEN }}' }
         run: echo "$UDEMY" | npx -y wrangler@3 secret put UDEMY
+      - name: Chave do dev.to (leituras no relatório semanal)
+        if: ${{ env.DEVTO != '' }}
+        env: { DEVTO: '${{ secrets.DEVTO_API_KEY }}' }
+        run: echo "$DEVTO" | npx -y wrangler@3 secret put DEVTO
       - name: Endereço
         run: grep -oE 'https://[a-z0-9.-]+workers\.dev' /tmp/deploy.txt | head -1 | tee -a $GITHUB_STEP_SUMMARY

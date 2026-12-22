@@ -1,0 +1,25 @@
+name: Relatório semanal (conferir ou mandar agora)
+# O worker da caça aos bugs manda sozinho toda segunda às 08:17 o relatório da semana pro email do professor.
+# Aqui dá pra conferir se está tudo ligado (ver) ou mandar na hora (mandar). O log é público: só mostra se deu certo.
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: 'ver (só confere) ou mandar (manda o email agora)'
+        required: true
+        default: ver
+        type: choice
+        options: [ver, mandar]
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Relatório
+        env:
+          ADMIN: ${{ secrets.FLOWDESK_ADMIN }}
+          ACAO: ${{ github.event.inputs.acao }}
+        run: |
+          E=0; [ "$ACAO" = "mandar" ] && E=1
+          R=$(curl -s -H "x-k: $ADMIN" "https://flowdesk-caca-bugs.tsvini111.workers.dev/admin/relatorio?enviar=$E")
+          echo "$R" | python3 -c "import json,sys; r=json.load(sys.stdin); print({k: v for k, v in r.items() if k in ('ok','envio','contador','devto','udemy')})"
+          echo "$R" | grep -q '"ok":true'

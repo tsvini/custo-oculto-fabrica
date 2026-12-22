@@ -249,6 +249,24 @@ export default {
       const r = await (await contador(env).fetch('https://contador/efet-lista')).text();
       return new Response(r, { headers: { ...h, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
     }
+    // números de um período (pro relatório semanal que o worker da caça aos bugs manda por email)
+    if (u.pathname === '/semana' && req.method === 'GET') {
+      if (!env.ADMIN || u.searchParams.get('k') !== env.ADMIN) return new Response('senha errada', { status: 403, headers: h });
+      const de = (u.searchParams.get('de') || '').slice(0, 10), ate = (u.searchParams.get('ate') || '').slice(0, 10);
+      const s = { visitas: 0, robos: 0, origens: {}, paginas: {}, cliques: {}, cliques_origem: {}, efetivacoes: {}, por_dia: {} };
+      const mais = (o, k, n) => { o[k] = (o[k] || 0) + n; };
+      for (const { chave, n } of await (await contador(env).fetch('https://contador/tudo')).json()) {
+        const [tipo, dia, nome] = chave.split('|');
+        if (!dia || dia < de || dia > ate) continue;
+        if (tipo === 'o') { s.visitas += n; mais(s.origens, nome, n); mais(s.por_dia, dia, n); }
+        else if (tipo === 'd') mais(s.paginas, nome, n);
+        else if (tipo === 'c') mais(s.cliques, nome, n);
+        else if (tipo === 'x') mais(s.cliques_origem, nome, n);
+        else if (tipo === 'e') mais(s.efetivacoes, nome, n);
+        else if (tipo === 'r' || tipo === 'rc' || tipo === 're') s.robos += n;
+      }
+      return new Response(JSON.stringify(s), { headers: { ...h, 'Content-Type': 'application/json; charset=utf-8' } });
+    }
     if ((u.pathname === '/resumo' || u.pathname === '/painel') && req.method === 'GET') {
       if (!env.ADMIN || u.searchParams.get('k') !== env.ADMIN) return new Response('senha errada', { status: 403, headers: h });
       const r = await resumo(env);

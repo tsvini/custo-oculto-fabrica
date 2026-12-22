@@ -17,4 +17,10 @@ EMAIL_PROF = "tsvini111@gmail.com"
 
 # confere os alunos dos cursos na Udemy a cada 10 minutos (o token fica em segredo: UDEMY, vindo do UDEMY_TOKEN do repositório)
 [triggers]
-crons = ["*/10 * * * *"]
+# e toda segunda às 08:17 (Brasília) manda o relatório da semana por email
+crons = ["*/10 * * * *", "17 11 * * 1"]
+
+# o relatório lê os números do contador de visitas direto (worker chamando worker precisa dessa ligação)
+[[services]]
+binding = "VISITAS"
+service = "flowdesk-visitas"

@@ -112,6 +112,89 @@ async function avisaVenda(env, mud, agora) {
     return resp.ok ? 'ok' : 'erro ' + resp.status;
   } catch (x) { return 'erro'; }
 }
+// ---------- relatório semanal (email toda segunda) ----------
+const CRON_SEMANA = '17 11 * * 1';
+const diaBR = (ms) => new Date(ms - 3 * 3600e3).toISOString().slice(0, 10);
+const ddmm = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
+function canal(o) {
+  if (/^yt-viniqa_lote/.test(o)) return 'Shorts do Vini QA';
+  if (/^yt-viniqa_longos/.test(o)) return 'Vídeos longos do Vini QA';
+  if (/linkedin|lnkd\.in/.test(o)) return 'LinkedIn';
+  if (/google\./.test(o)) return 'Google';
+  if (/^devto$|dev\.to/.test(o)) return 'dev.to';
+  if (/tabnews/.test(o)) return 'TabNews';
+  if (/youtube/.test(o) || o === 'yt-canal') return 'YouTube (canal)';
+  if (/udemy/.test(o)) return 'Udemy';
+  if (o === 'flowdesk') return 'FlowDesk';
+  if (o === 'direto') return 'Direto';
+  return o;
+}
+const junta = (obj) => { const r = {}; for (const [k, n] of Object.entries(obj || {})) { if (k === 'teste-claude') continue; const c = canal(k); r[c] = (r[c] || 0) + n; } return r; };
+const NOME_CURSO = { 'vida-de-qa': 'Vida de QA', cypress: 'Cypress', playwright: 'Playwright', junior: 'júnior', pleno: 'pleno' };
+const renomeia = (obj) => Object.fromEntries(Object.entries(obj || {}).map(([k, n]) => [NOME_CURSO[k] || k, n]));
+const lista = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' · ');
+const sinal = (n) => (n > 0 ? `+${n}` : `${n}`);
+async function relatorioSemanal(env, { enviar = true } = {}) {
+  const agoraMs = Date.now(), de = diaBR(agoraMs - 7 * 864e5), ate = diaBR(agoraMs - 864e5), deA = diaBR(agoraMs - 14 * 864e5), ateA = diaBR(agoraMs - 8 * 864e5);
+  const periodo = async (a, b) => {
+    if (!env.VISITAS || !env.ADMIN) return null;
+    try { const r = await env.VISITAS.fetch(`https://visitas/semana?k=${encodeURIComponent(env.ADMIN)}&de=${a}&ate=${b}`); return r.ok ? await r.json() : null; } catch (x) { return null; }
+  };
+  const [v, va] = await Promise.all([periodo(de, ate), periodo(deA, ateA)]);
+  const tira = (s) => { if (!s) return null; const t = (s.origens || {})['teste-claude'] || 0, tc = (s.cliques_origem || {})['teste-claude'] || 0; return { ...s, visitas: s.visitas - t, nclq: Object.values(s.cliques || {}).reduce((a, b) => a + b, 0) - tc }; };
+  const sv = tira(v), sa = tira(va);
+  // Udemy: número de alunos de agora (o worker confere a cada 10 min) contra o do último relatório
+  const cursos = (await env.CACA.get('vendas:cursos', 'json')) || {}, antes = await env.CACA.get('relatorio:udemy', 'json');
+  const ud = Object.entries(cursos).map(([id, c]) => ({ id, t: c.t, n: c.n, d: antes && antes.cursos && antes.cursos[id] ? c.n - antes.cursos[id].n : null })).sort((a, b) => b.n - a.n);
+  const novosUd = ud.reduce((s, c) => s + (c.d || 0), 0), totalUd = ud.reduce((s, c) => s + c.n, 0);
+  // mural de bugs de verdade
+  const m = await muralDe(env), bugsSem = m.filter((x) => { const d = diaBR(Date.parse(x.quando)); return d >= de && d <= ate; }).length;
+  const ct = await decideReal(env, { acao: 'contar' });
+  // dev.to: leituras dos tutoriais (se a chave estiver no worker)
+  let dv = null;
+  if (env.DEVTO) {
+    try {
+      const r = await fetch('https://dev.to/api/articles/me/published?per_page=100', { headers: { 'api-key': env.DEVTO, accept: 'application/vnd.forem.api-v1+json', 'user-agent': 'flowdesk-relatorio' } });
+      if (r.ok) { const arts = await r.json(), tot = arts.reduce((s, a) => s + (a.page_views_count || 0), 0), ant = await env.CACA.get('relatorio:devto', 'json'); dv = { n: arts.length, tot, d: ant ? tot - ant.tot : null }; }
+    } catch (x) { /* sem dev.to esta semana */ }
+  }
+  const vis = sv ? sv.visitas : null, clq = sv ? sv.nclq : null;
+  const comp = (a, b) => (b == null ? '' : ` (semana anterior: ${b})`);
+  const dias = sv ? Object.entries(sv.por_dia).sort().map(([d, n]) => `${ddmm(d)} ${n}`).join(' · ') : '';
+  const L = [`Semana de ${ddmm(de)} a ${ddmm(ate)}`, '',
+    'SITE DO CURSO (gente de verdade, sem robôs)',
+    sv ? `Visitas: ${vis}${comp(vis, sa && (sa.visitas || sa.nclq) ? sa.visitas : null)}` : 'Visitas: não consegui ler o contador esta semana',
+    sv ? `Cliques pra Udemy: ${clq}${comp(clq, sa && (sa.visitas || sa.nclq) ? sa.nclq : null)}${clq && !((sv.cliques_origem || {})['teste-claude']) ? ` (${lista(renomeia(sv.cliques))})` : ''}` : '',
+    sv && dias ? `Por dia: ${dias}` : '', '',
+    'DE ONDE VIERAM', sv && vis ? `Visitas: ${lista(junta(sv.origens))}` : 'Nenhuma visita', sv && clq ? `Cliques: ${lista(junta(sv.cliques_origem))}` : '', '',
+    'UDEMY', ...ud.map((c) => `${c.t}: ${c.n} alunos${c.d != null ? ` (${sinal(c.d)} na semana)` : ''}`),
+    `Total: ${totalUd} alunos${antes ? ` (${sinal(novosUd)} na semana)` : ''}`,
+    antes ? '' : 'A partir do próximo relatório aparece quantos alunos entraram na semana.',
+    'Quanto entrou e quantos vieram pelo seu link ou cupom: https://www.udemy.com/instructor/performance/revenue/', '',
+    'FLOWDESK',
+    sv ? `Efetivações: ${Object.keys(sv.efetivacoes).length ? lista(renomeia(sv.efetivacoes)) : 'nenhuma esta semana'}` : '',
+    `Bugs de verdade confirmados no mural: ${bugsSem} na semana (${m.length} no total)${ct.pendentes ? ` · ${ct.pendentes} relato(s) esperando você` : ''}`,
+    ...(dv ? ['', 'DEV.TO', `${dv.n} tutorial(is) publicado(s) · ${dv.tot} leituras no total${dv.d != null ? ` (${sinal(dv.d)} na semana)` : ''}`] : []),
+  ].filter((x, i, a) => !(x === '' && a[i - 1] === ''));
+  const assunto = `[Cursos] Semana ${ddmm(de)} a ${ddmm(ate)}: ${vis ?? '?'} visitas, ${clq ?? '?'} cliques${antes ? `, ${sinal(novosUd)} alunos` : ''}`;
+  let envio = 'nao-enviado';
+  if (enviar) {
+    if (!env.RESEND || !env.EMAIL_PROF) envio = 'sem-email';
+    else {
+      try {
+        const resp = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: `Bearer ${env.RESEND}`, 'content-type': 'application/json' },
+          body: JSON.stringify({ from: 'Seus cursos <onboarding@resend.dev>', to: [env.EMAIL_PROF], subject: assunto, text: L.join('\n') }) });
+        envio = resp.ok ? 'ok' : 'erro ' + resp.status;
+      } catch (x) { envio = 'erro'; }
+      if (envio === 'ok') {
+        await env.CACA.put('relatorio:udemy', JSON.stringify({ quando: new Date().toISOString(), cursos }));
+        if (dv) await env.CACA.put('relatorio:devto', JSON.stringify({ quando: new Date().toISOString(), tot: dv.tot }));
+      }
+    }
+  }
+  // o log do workflow é público: só o resultado, nunca o conteúdo do relatório
+  return { ok: !!sv, envio, contador: !!sv, devto: !!dv, udemy: ud.length };
+}
 async function decideReal(env, b) {
   const acao = b.acao, id = String(b.id || '').replace(/[^\w-]/g, '');
   if (acao === 'contar') {
@@ -147,7 +230,7 @@ async function decideReal(env, b) {
 }
 
 export default {
-  async scheduled(ev, env, ctx) { ctx.waitUntil(vendasUdemy(env)); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(ev.cron === CRON_SEMANA ? relatorioSemanal(env) : vendasUdemy(env)); },
   async fetch(req, env) {
     const url = new URL(req.url), cors = { 'access-control-allow-origin': env.ORIGEM, 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
@@ -225,6 +308,7 @@ export default {
 
       // relatos de bugs de verdade: a ação vem do workflow (cabeçalho com a senha) ou do formulário desta página
       if (url.pathname === '/admin/vendas') return J(await vendasUdemy(env));
+      if (url.pathname === '/admin/relatorio') return J(await relatorioSemanal(env, { enviar: url.searchParams.get('enviar') === '1' }));
       if (url.pathname === '/admin/real/api' && req.method === 'POST') { let b = {}; try { b = await req.json(); } catch { /* vazio */ } return J(await decideReal(env, b)); }
       if (url.pathname === '/admin/real/img') { const img = await env.CACA.get(`realimg:${(url.searchParams.get('id') || '').replace(/[^\w-]/g, '')}`); if (!img) return new Response('sem print', { status: 404 }); const bin = Uint8Array.from(atob(img.split(',')[1]), (c) => c.charCodeAt(0)); return new Response(bin, { headers: { 'content-type': 'image/jpeg' } }); }
       if (url.pathname === '/admin/real/decidir' && req.method === 'POST') { const f = await req.formData(); await decideReal(env, { acao: f.get('acao'), id: f.get('id'), titulo: f.get('titulo') }); return Response.redirect(`${url.origin}/admin/real?k=${encodeURIComponent(k)}`, 303); }
