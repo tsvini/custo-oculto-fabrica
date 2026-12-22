@@ -1,0 +1,105 @@
+{
+ "canal": "Vini QA",
+ "link_curso": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/",
+ "curso_txt": "Simulado CTFL 4.0 grátis e em português",
+ "site": "https://tsvini.github.io/flowdesk/vida-de-qa/",
+ "midia": "viniqa-ctfl",
+ "videos": [
+  {
+   "short": 1,
+   "data": "2026-12-23",
+   "hora": "18:00",
+   "titulo": "Os 7 princípios do teste: você acerta as 3? (CTFL 4.0)",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre os 7 princípios do teste. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-1"
+  },
+  {
+   "short": 2,
+   "data": "2026-12-25",
+   "hora": "18:00",
+   "titulo": "Erro, defeito ou falha? 3 perguntas do CTFL 4.0",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre erro, defeito e falha. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-2"
+  },
+  {
+   "short": 3,
+   "data": "2026-12-28",
+   "hora": "18:00",
+   "titulo": "Componente, integração ou aceite? Níveis de teste no CTFL 4.0",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre níveis de teste. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-3"
+  },
+  {
+   "short": 4,
+   "data": "2026-12-30",
+   "hora": "18:00",
+   "titulo": "Teste de confirmação ou de regressão? Muita gente confunde",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre teste de confirmação e de regressão. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-4"
+  },
+  {
+   "short": 5,
+   "data": "2027-01-01",
+   "hora": "18:00",
+   "titulo": "Funcional ou não funcional? 3 perguntas do CTFL 4.0",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre tipos de teste. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-5"
+  },
+  {
+   "short": 6,
+   "data": "2027-01-04",
+   "hora": "18:00",
+   "titulo": "Dá pra testar sem rodar o sistema? Teste estático no CTFL 4.0",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre teste estático e revisões. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-6"
+  },
+  {
+   "short": 7,
+   "data": "2027-01-06",
+   "hora": "18:00",
+   "titulo": "Particionamento de equivalência: você acerta as 3? (CTFL 4.0)",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre particionamento de equivalência. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-7"
+  },
+  {
+   "short": 8,
+   "data": "2027-01-08",
+   "hora": "18:00",
+   "titulo": "Análise de valor limite: 2 ou 3 valores? (CTFL 4.0)",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre análise de valor limite. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-8"
+  },
+  {
+   "short": 9,
+   "data": "2027-01-11",
+   "hora": "18:00",
+   "titulo": "Tabela de decisão ou transição de estado? 3 perguntas do CTFL 4.0",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre tabela de decisão e transição de estado. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-9"
+  },
+  {
+   "short": 10,
+   "data": "2027-01-13",
+   "hora": "18:00",
+   "titulo": "100% de cobertura é zero defeito? 3 perguntas do CTFL 4.0",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre cobertura de código. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-10"
+  },
+  {
+   "short": 11,
+   "data": "2027-01-15",
+   "hora": "18:00",
+   "titulo": "Suposição de erro é chute? 3 perguntas do CTFL 4.0",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre teste baseado em experiência. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-11"
+  },
+  {
+   "short": 12,
+   "data": "2027-01-18",
+   "hora": "18:00",
+   "titulo": "Risco de projeto ou de produto? 3 perguntas do CTFL 4.0",
+   "legenda": "Vini vs Você: 3 perguntas de CTFL 4.0 sobre riscos no teste. Comenta quantas você acertou!\n\nNa prova inteira são 40 questões em 60 minutos, com nota na hora e resultado por capítulo. É um simulado independente, não é a prova oficial do ISTQB. #ctfl #istqb #qa #testedesoftware #shorts",
+   "link": "https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-ctfl-12"
+  }
+ ]
+}

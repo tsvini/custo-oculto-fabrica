@@ -167,6 +167,8 @@ PLAYLISTS = {
            "Aulas e shorts do Cypress para Leigos, do primeiro teste ao CI/CD com GitHub Actions, pra quem nunca programou.\n\nTodos os meus cursos, com os cupons do mês: " + SITE_PL),
     "pw": ("Playwright para Leigos: testes automatizados do zero",
            "Aulas e shorts do Playwright para Leigos, explicadas linha por linha pra quem nunca programou.\n\nTodos os meus cursos, com os cupons do mês: " + SITE_PL),
+    "ctfl": ("Vini vs Você: perguntas do CTFL 4.0",
+             "Três perguntas de CTFL 4.0 por vídeo, com a resposta e o porquê. O simulado completo, de 40 questões, é grátis e em português: https://tsvini.github.io/flowdesk/vida-de-qa/ctfl/?origem=yt-playlist-ctfl\n\nSimulado independente, não é a prova oficial do ISTQB."),
     "lanc": ("Próximos cursos: Playwright Nível 2 e Vida de QA 2",
              "O que vem por aí. Deixa o seu e-mail no site pra ganhar um cupom no lançamento: " + SITE_PL),
 }
@@ -180,6 +182,8 @@ def curso_de(link):
         return "cy"
     if "playwright-para-leigos" in l:
         return "pw"
+    if "/vida-de-qa/ctfl/" in l:
+        return "ctfl"
     if "tsvini.github.io" in l:
         return "lanc"
     return None
