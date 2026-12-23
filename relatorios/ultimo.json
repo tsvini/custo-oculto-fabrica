@@ -1,5 +1,5 @@
 {
- "data": "2026-12-22",
+ "data": "2026-12-23",
  "por_formato_12m": [
   {
    "creatorContentType": "creatorContentTypeUnspecified",
@@ -9,7 +9,7 @@
   },
   {
    "creatorContentType": "shorts",
-   "views": 25088,
+   "views": 25092,
    "estimatedMinutesWatched": 10085,
    "subscribersGained": 132
   },
@@ -23,18 +23,12 @@
  "por_formato_7d": [
   {
    "creatorContentType": "shorts",
-   "views": 53,
-   "estimatedMinutesWatched": 18,
+   "views": 44,
+   "estimatedMinutesWatched": 12,
    "subscribersGained": 0
   }
  ],
  "dia_a_dia_28d": [
-  {
-   "day": "2026-11-24",
-   "views": 290,
-   "estimatedMinutesWatched": 137,
-   "subscribersGained": 1
-  },
   {
    "day": "2026-11-25",
    "views": 1228,
@@ -184,18 +178,24 @@
    "views": 12,
    "estimatedMinutesWatched": 2,
    "subscribersGained": 0
+  },
+  {
+   "day": "2026-12-20",
+   "views": 4,
+   "estimatedMinutesWatched": 0,
+   "subscribersGained": 0
   }
  ],
  "origem_28d": [
   {
    "insightTrafficSourceType": "SHORTS",
-   "views": 3541,
-   "estimatedMinutesWatched": 1313
+   "views": 3288,
+   "estimatedMinutesWatched": 1188
   },
   {
    "insightTrafficSourceType": "YT_SEARCH",
-   "views": 427,
-   "estimatedMinutesWatched": 109
+   "views": 398,
+   "estimatedMinutesWatched": 99
   },
   {
    "insightTrafficSourceType": "YT_CHANNEL",
@@ -204,13 +204,13 @@
   },
   {
    "insightTrafficSourceType": "SUBSCRIBER",
-   "views": 19,
+   "views": 16,
    "estimatedMinutesWatched": 1
   },
   {
    "insightTrafficSourceType": "YT_OTHER_PAGE",
-   "views": 12,
-   "estimatedMinutesWatched": 8
+   "views": 11,
+   "estimatedMinutesWatched": 6
   },
   {
    "insightTrafficSourceType": "RELATED_VIDEO",
@@ -275,20 +275,8 @@
    "views": 2
   },
   {
-   "insightTrafficSourceDetail": "como fazer uma flecha",
-   "views": 2
-  },
-  {
    "insightTrafficSourceDetail": "pangea primal age",
    "views": 2
-  },
-  {
-   "insightTrafficSourceDetail": "s22 ultra",
-   "views": 2
-  },
-  {
-   "insightTrafficSourceDetail": "a china comprou a motorola",
-   "views": 1
   },
   {
    "insightTrafficSourceDetail": "amauri juventus",
@@ -333,6 +321,18 @@
   {
    "insightTrafficSourceDetail": "pessoas comendo",
    "views": 1
+  },
+  {
+   "insightTrafficSourceDetail": "sharkboy",
+   "views": 1
+  },
+  {
+   "insightTrafficSourceDetail": "skype",
+   "views": 1
+  },
+  {
+   "insightTrafficSourceDetail": "vídeo engraçado",
+   "views": 1
   }
  ],
  "videos_28d": [
@@ -354,7 +354,7 @@
    "averageViewDuration": 26,
    "averageViewPercentage": 37.86,
    "subscribersGained": 10,
-   "likes": 57,
+   "likes": 56,
    "comments": 0,
    "shares": 1
   },
@@ -370,57 +370,46 @@
    "shares": 0
   },
   {
+   "video": "NiQ_aBHYmAo",
+   "views": 166,
+   "estimatedMinutesWatched": 33,
+   "averageViewDuration": 33,
+   "averageViewPercentage": 54.78000000000001,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 1
+  },
+  {
    "video": "hordL_nqCMc",
-   "views": 263,
-   "estimatedMinutesWatched": 80,
+   "views": 166,
+   "estimatedMinutesWatched": 50,
    "averageViewDuration": 28,
-   "averageViewPercentage": 41.84,
+   "averageViewPercentage": 41.43,
    "subscribersGained": 2,
-   "likes": 8,
+   "likes": 4,
    "comments": 0,
    "shares": 1
   },
   {
    "video": "ISnXOgL8j5k",
-   "views": 190,
-   "estimatedMinutesWatched": 115,
-   "averageViewDuration": 51,
-   "averageViewPercentage": 78.52,
-   "subscribersGained": 1,
-   "likes": 0,
+   "views": 26,
+   "estimatedMinutesWatched": 13,
+   "averageViewDuration": 45,
+   "averageViewPercentage": 68.34,
+   "subscribersGained": 0,
+   "likes": -2,
    "comments": 0,
    "shares": 0
-  },
-  {
-   "video": "NiQ_aBHYmAo",
-   "views": 178,
-   "estimatedMinutesWatched": 35,
-   "averageViewDuration": 32,
-   "averageViewPercentage": 53.48,
-   "subscribersGained": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 1
   },
   {
    "video": "2bKwMEzu16U",
-   "views": 25,
+   "views": 22,
    "estimatedMinutesWatched": 12,
-   "averageViewDuration": 55,
-   "averageViewPercentage": 36.13,
+   "averageViewDuration": 70,
+   "averageViewPercentage": 45.87,
    "subscribersGained": 0,
-   "likes": 1,
-   "comments": 0,
-   "shares": 0
-  },
-  {
-   "video": "YkIz5RnrYAU",
-   "views": 23,
-   "estimatedMinutesWatched": 1,
-   "averageViewDuration": 12,
-   "averageViewPercentage": 16.96,
-   "subscribersGained": 0,
-   "likes": 1,
+   "likes": 0,
    "comments": 0,
    "shares": 0
   },
@@ -434,6 +423,17 @@
    "likes": 1,
    "comments": 0,
    "shares": 2
+  },
+  {
+   "video": "YkIz5RnrYAU",
+   "views": 20,
+   "estimatedMinutesWatched": 1,
+   "averageViewDuration": 12,
+   "averageViewPercentage": 16.96,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0
   },
   {
    "video": "dz3i8jILjBA",
@@ -459,21 +459,21 @@
   },
   {
    "video": "tvcOdzJZ3ZI",
-   "views": 14,
-   "estimatedMinutesWatched": 9,
-   "averageViewDuration": 58,
-   "averageViewPercentage": 73.93,
+   "views": 13,
+   "estimatedMinutesWatched": 7,
+   "averageViewDuration": 48,
+   "averageViewPercentage": 61.91,
    "subscribersGained": 0,
    "likes": 2,
    "comments": 0,
    "shares": 0
   },
   {
-   "video": "SHDhtV9NY6Q",
+   "video": "BINMGZPYx1c",
    "views": 12,
-   "estimatedMinutesWatched": 2,
-   "averageViewDuration": 26,
-   "averageViewPercentage": 35.92,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 0,
+   "averageViewPercentage": 1.11,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -491,17 +491,6 @@
    "shares": 0
   },
   {
-   "video": "BINMGZPYx1c",
-   "views": 11,
-   "estimatedMinutesWatched": 0,
-   "averageViewDuration": 0,
-   "averageViewPercentage": 1.11,
-   "subscribersGained": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0
-  },
-  {
    "video": "4WuKNxpR188",
    "views": 10,
    "estimatedMinutesWatched": 8,
@@ -513,13 +502,13 @@
    "shares": 0
   },
   {
-   "video": "FuuRBCl6ozY",
-   "views": 9,
-   "estimatedMinutesWatched": 1,
-   "averageViewDuration": 24,
-   "averageViewPercentage": 60.17,
+   "video": "SHDhtV9NY6Q",
+   "views": 10,
+   "estimatedMinutesWatched": 2,
+   "averageViewDuration": 26,
+   "averageViewPercentage": 35.92,
    "subscribersGained": 0,
-   "likes": 2,
+   "likes": 0,
    "comments": 0,
    "shares": 0
   },
@@ -535,17 +524,6 @@
    "shares": 0
   },
   {
-   "video": "YhyXwYqZm8s",
-   "views": 8,
-   "estimatedMinutesWatched": 2,
-   "averageViewDuration": 37,
-   "averageViewPercentage": 57.37,
-   "subscribersGained": 0,
-   "likes": 1,
-   "comments": 0,
-   "shares": 0
-  },
-  {
    "video": "ClsF6r4QR2g",
    "views": 7,
    "estimatedMinutesWatched": 0,
@@ -557,13 +535,24 @@
    "shares": 0
   },
   {
-   "video": "j0suqUVjg3Y",
+   "video": "FuuRBCl6ozY",
    "views": 7,
-   "estimatedMinutesWatched": 1,
-   "averageViewDuration": 37,
-   "averageViewPercentage": 47.91,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 38.75,
    "subscribersGained": 0,
-   "likes": 0,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0
+  },
+  {
+   "video": "YhyXwYqZm8s",
+   "views": 7,
+   "estimatedMinutesWatched": 2,
+   "averageViewDuration": 42,
+   "averageViewPercentage": 65.08,
+   "subscribersGained": 0,
+   "likes": 1,
    "comments": 0,
    "shares": 0
   },
@@ -584,6 +573,17 @@
    "estimatedMinutesWatched": 1,
    "averageViewDuration": 85,
    "averageViewPercentage": 100.59,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  {
+   "video": "j0suqUVjg3Y",
+   "views": 6,
+   "estimatedMinutesWatched": 1,
+   "averageViewDuration": 73,
+   "averageViewPercentage": 93.29,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -645,17 +645,6 @@
    "shares": 0
   },
   {
-   "video": "lLjZTTWAyXI",
-   "views": 3,
-   "estimatedMinutesWatched": 0,
-   "averageViewDuration": 5,
-   "averageViewPercentage": 5.7,
-   "subscribersGained": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0
-  },
-  {
    "video": "lVQGKtY21Aw",
    "views": 3,
    "estimatedMinutesWatched": 0,
@@ -672,6 +661,17 @@
    "estimatedMinutesWatched": 0,
    "averageViewDuration": 0,
    "averageViewPercentage": 0,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  {
+   "video": "lLjZTTWAyXI",
+   "views": 2,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 8,
+   "averageViewPercentage": 8.79,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -2077,7 +2077,7 @@
   }
  },
  "canal": {
-  "viewCount": "25234",
+  "viewCount": "25239",
   "subscriberCount": "117",
   "hiddenSubscriberCount": false,
   "videoCount": "71"
@@ -2090,7 +2090,7 @@
    "duracao": "PT1M1S",
    "status": "public",
    "agendado": null,
-   "views": 2147,
+   "views": 2151,
    "likes": 48,
    "comentarios": 0
   },
@@ -2167,7 +2167,7 @@
    "duracao": "PT1M25S",
    "status": "public",
    "agendado": null,
-   "views": 1101,
+   "views": 1102,
    "likes": 39,
    "comentarios": 0
   },
