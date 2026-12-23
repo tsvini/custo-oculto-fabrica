@@ -1,9 +1,9 @@
 {
- "atualizado": "22/12/2026 23:55",
+ "atualizado": "23/12/2026 14:34",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25234,
+   "views_total": 25239,
    "videos": 71,
    "views_28d": 3758,
    "views_7d": 68,
@@ -167,7 +167,7 @@
   "vini_qa": {
    "seguidores": 2,
    "views_total": 729,
-   "videos": 26,
+   "videos": 27,
    "views_28d": 126,
    "views_7d": 62,
    "seguidores_28d": 0,
@@ -321,7 +321,7 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 6996,
+   "views_total": 6998,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-23T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "QA e dev não estão em guerra",
-   "tipo": "short",
-   "id": "ccGsAKtdips",
-   "url": "https://studio.youtube.com/video/ccGsAKtdips/edit"
-  },
   {
    "quando": "2026-12-23T18:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
