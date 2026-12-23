@@ -1,18 +1,14 @@
 {
- "atualizado": "22/12/2026 14:40",
+ "atualizado": "22/12/2026 23:55",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
    "views_total": 25234,
    "videos": 71,
-   "views_28d": 4044,
+   "views_28d": 3758,
    "views_7d": 68,
-   "seguidores_28d": 30,
+   "seguidores_28d": 29,
    "dia": [
-    [
-     "2026-11-24",
-     290
-    ],
     [
      "2026-11-25",
      1228
@@ -112,6 +108,10 @@
     [
      "2026-12-19",
      12
+    ],
+    [
+     "2026-12-20",
+     4
     ]
    ],
    "top": [
@@ -127,7 +127,7 @@
      "url": "https://youtu.be/XUB1NyKHRt0",
      "views": 1044,
      "retencao": 38,
-     "likes": 57
+     "likes": 56
     },
     {
      "titulo": "Como uma chave consegue abrir uma fechadura? #Shorts",
@@ -137,18 +137,18 @@
      "likes": 41
     },
     {
-     "titulo": "📱 Como a TELA do celular sabe ONDE você tocou? 🤯 #Shorts",
-     "url": "https://youtu.be/hordL_nqCMc",
-     "views": 263,
-     "retencao": 42,
-     "likes": 8
+     "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
+     "url": "https://youtu.be/NiQ_aBHYmAo",
+     "views": 166,
+     "retencao": 55,
+     "likes": 0
     },
     {
-     "titulo": "🤯 Como a BORRACHA faz o lápis DESAPARECER? ✏️ #Shorts",
-     "url": "https://youtu.be/ISnXOgL8j5k",
-     "views": 190,
-     "retencao": 79,
-     "likes": 0
+     "titulo": "📱 Como a TELA do celular sabe ONDE você tocou? 🤯 #Shorts",
+     "url": "https://youtu.be/hordL_nqCMc",
+     "views": 166,
+     "retencao": 41,
+     "likes": 4
     }
    ],
    "nome": "Custo Oculto (YouTube)"
@@ -166,16 +166,12 @@
   },
   "vini_qa": {
    "seguidores": 2,
-   "views_total": 725,
-   "videos": 25,
-   "views_28d": 123,
-   "views_7d": 56,
+   "views_total": 729,
+   "videos": 26,
+   "views_28d": 126,
+   "views_7d": 62,
    "seguidores_28d": 0,
    "dia": [
-    [
-     "2026-11-24",
-     3
-    ],
     [
      "2026-11-25",
      11
@@ -270,21 +266,18 @@
     ],
     [
      "2026-12-18",
-     26
+     25
     ],
     [
      "2026-12-19",
      16
+    ],
+    [
+     "2026-12-20",
+     7
     ]
    ],
    "top": [
-    {
-     "titulo": "O que é CI na prática (integração contínua)",
-     "url": "https://youtu.be/gmAnIWOtXkk",
-     "views": 26,
-     "retencao": 66,
-     "likes": 1
-    },
     {
      "titulo": "O básico de automação que todo QA júnior precisa",
      "url": "https://youtu.be/DjLMS9PT03w",
@@ -293,18 +286,25 @@
      "likes": 0
     },
     {
-     "titulo": "Seu primeiro teste automatizado",
-     "url": "https://youtu.be/lyfD8rJ6F30",
-     "views": 16,
-     "retencao": 88,
-     "likes": 0
+     "titulo": "O que é CI na prática (integração contínua)",
+     "url": "https://youtu.be/gmAnIWOtXkk",
+     "views": 25,
+     "retencao": 66,
+     "likes": 1
     },
     {
      "titulo": "Seletor frágil: o motivo nº 1 de teste quebrando à toa",
      "url": "https://youtu.be/y6JTkjjRQOU",
-     "views": 16,
-     "retencao": 40,
+     "views": 17,
+     "retencao": 37,
      "likes": 1
+    },
+    {
+     "titulo": "Seu primeiro teste automatizado",
+     "url": "https://youtu.be/lyfD8rJ6F30",
+     "views": 14,
+     "retencao": 90,
+     "likes": 0
     },
     {
      "titulo": "Cypress ou Playwright: qual aprender primeiro?",
@@ -321,7 +321,7 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 6994,
+   "views_total": 6996,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -379,7 +379,7 @@
    "pagantes": 0,
    "receita": "US$ 0",
    "nota": 5.0,
-   "avaliacoes": 53,
+   "avaliacoes": 55,
    "avaliacoes_sem_resposta": 3,
    "perguntas_sem_resposta": 0,
    "atualizado_em": "19/10/2026 14:20",
@@ -395,7 +395,7 @@
      "titulo": "Playwright para Leigos: Testes Automatizados do Zero",
      "url": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/",
      "alunos": null,
-     "nota": 4.910475,
+     "nota": 4.9103174,
      "avaliacoes": 22
     },
     {
@@ -403,21 +403,12 @@
      "url": "https://www.udemy.com/course/vida-de-qa/",
      "alunos": null,
      "nota": 5.0,
-     "avaliacoes": 2
+     "avaliacoes": 4
     }
    ]
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-22T19:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Playwright do zero: criando o projeto e rodando o primeiro teste (aulas completas)",
-   "tipo": "short",
-   "id": "x4BGSXI7gs4",
-   "url": "https://studio.youtube.com/video/x4BGSXI7gs4/edit"
-  },
   {
    "quando": "2026-12-23T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
@@ -426,6 +417,15 @@
    "tipo": "short",
    "id": "ccGsAKtdips",
    "url": "https://studio.youtube.com/video/ccGsAKtdips/edit"
+  },
+  {
+   "quando": "2026-12-23T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Os 7 princípios do teste: você acerta as 3? (CTFL 4.0)",
+   "tipo": "short",
+   "id": "gKB5Br21ILg",
+   "url": "https://studio.youtube.com/video/gKB5Br21ILg/edit"
   },
   {
    "quando": "2026-12-24T12:00:00-03:00",
@@ -444,6 +444,15 @@
    "tipo": "short",
    "id": "yUZFQ13MFKI",
    "url": "https://studio.youtube.com/video/yUZFQ13MFKI/edit"
+  },
+  {
+   "quando": "2026-12-25T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Erro, defeito ou falha? 3 perguntas do CTFL 4.0",
+   "tipo": "short",
+   "id": "64nht-X4Eww",
+   "url": "https://studio.youtube.com/video/64nht-X4Eww/edit"
   },
   {
    "quando": "2026-12-26T12:00:00-03:00",
@@ -473,6 +482,15 @@
    "url": "https://studio.youtube.com/video/dL6TZSmh2wY/edit"
   },
   {
+   "quando": "2026-12-28T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Componente, integração ou aceite? Níveis de teste no CTFL 4.0",
+   "tipo": "short",
+   "id": "GMiMsU1LTA8",
+   "url": "https://studio.youtube.com/video/GMiMsU1LTA8/edit"
+  },
+  {
    "quando": "2026-12-29T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
    "chave": "vini_qa",
@@ -500,6 +518,15 @@
    "url": "https://studio.youtube.com/video/83Eb4G1JMr8/edit"
   },
   {
+   "quando": "2026-12-30T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Teste de confirmação ou de regressão? Muita gente confunde",
+   "tipo": "short",
+   "id": "reCIYGQG9_E",
+   "url": "https://studio.youtube.com/video/reCIYGQG9_E/edit"
+  },
+  {
    "quando": "2026-12-31T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
    "chave": "vini_qa",
@@ -516,6 +543,15 @@
    "tipo": "short",
    "id": "z1DGjmtrk5Q",
    "url": "https://studio.youtube.com/video/z1DGjmtrk5Q/edit"
+  },
+  {
+   "quando": "2027-01-01T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Funcional ou não funcional? 3 perguntas do CTFL 4.0",
+   "tipo": "short",
+   "id": "OyaFSopG9rw",
+   "url": "https://studio.youtube.com/video/OyaFSopG9rw/edit"
   },
   {
    "quando": "2027-01-02T12:00:00-03:00",
@@ -545,6 +581,15 @@
    "url": "https://studio.youtube.com/video/VSfOoGMDmNI/edit"
   },
   {
+   "quando": "2027-01-04T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Dá pra testar sem rodar o sistema? Teste estático no CTFL 4.0",
+   "tipo": "short",
+   "id": "gXUu66gFzmI",
+   "url": "https://studio.youtube.com/video/gXUu66gFzmI/edit"
+  },
+  {
    "quando": "2027-01-05T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
    "chave": "vini_qa",
@@ -572,6 +617,15 @@
    "url": "https://studio.youtube.com/video/Ypso8PFsTTI/edit"
   },
   {
+   "quando": "2027-01-06T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Particionamento de equivalência: você acerta as 3? (CTFL 4.0)",
+   "tipo": "short",
+   "id": "Fc8Kgz4Ow1c",
+   "url": "https://studio.youtube.com/video/Fc8Kgz4Ow1c/edit"
+  },
+  {
    "quando": "2027-01-07T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
    "chave": "vini_qa",
@@ -588,6 +642,15 @@
    "tipo": "short",
    "id": "K9FwUErYaSI",
    "url": "https://studio.youtube.com/video/K9FwUErYaSI/edit"
+  },
+  {
+   "quando": "2027-01-08T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Análise de valor limite: 2 ou 3 valores? (CTFL 4.0)",
+   "tipo": "short",
+   "id": "qgrmw6eYzE4",
+   "url": "https://studio.youtube.com/video/qgrmw6eYzE4/edit"
   },
   {
    "quando": "2027-01-09T12:00:00-03:00",
@@ -617,6 +680,15 @@
    "url": "https://studio.youtube.com/video/bRqtoTJFEco/edit"
   },
   {
+   "quando": "2027-01-11T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Tabela de decisão ou transição de estado? 3 perguntas do CTFL 4.0",
+   "tipo": "short",
+   "id": "Mffw1jTB7t8",
+   "url": "https://studio.youtube.com/video/Mffw1jTB7t8/edit"
+  },
+  {
    "quando": "2027-01-12T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
    "chave": "vini_qa",
@@ -644,6 +716,15 @@
    "url": "https://studio.youtube.com/video/4-HsKl_4y2A/edit"
   },
   {
+   "quando": "2027-01-13T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "100% de cobertura é zero defeito? 3 perguntas do CTFL 4.0",
+   "tipo": "short",
+   "id": "K2eFZfniGrQ",
+   "url": "https://studio.youtube.com/video/K2eFZfniGrQ/edit"
+  },
+  {
    "quando": "2027-01-14T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
    "chave": "vini_qa",
@@ -660,6 +741,15 @@
    "tipo": "short",
    "id": "7rUvdjPh2Zg",
    "url": "https://studio.youtube.com/video/7rUvdjPh2Zg/edit"
+  },
+  {
+   "quando": "2027-01-15T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Suposição de erro é chute? 3 perguntas do CTFL 4.0",
+   "tipo": "short",
+   "id": "M8VTHlJieDQ",
+   "url": "https://studio.youtube.com/video/M8VTHlJieDQ/edit"
   },
   {
    "quando": "2027-01-16T12:00:00-03:00",
@@ -687,6 +777,15 @@
    "tipo": "short",
    "id": "Ng4ybM-rUuM",
    "url": "https://studio.youtube.com/video/Ng4ybM-rUuM/edit"
+  },
+  {
+   "quando": "2027-01-18T18:00:00-03:00",
+   "plataforma": "Vini QA (YouTube)",
+   "chave": "vini_qa",
+   "titulo": "Risco de projeto ou de produto? 3 perguntas do CTFL 4.0",
+   "tipo": "short",
+   "id": "MBCdZCQC3mA",
+   "url": "https://studio.youtube.com/video/MBCdZCQC3mA/edit"
   },
   {
    "quando": "2027-01-19T12:00:00-03:00",
