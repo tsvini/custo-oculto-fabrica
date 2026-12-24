@@ -1,9 +1,9 @@
 {
- "atualizado": "23/12/2026 23:55",
+ "atualizado": "24/12/2026 14:26",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25239,
+   "views_total": 25247,
    "videos": 71,
    "views_28d": 2534,
    "views_7d": 61,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 2,
-   "views_total": 729,
-   "videos": 28,
+   "views_total": 749,
+   "videos": 29,
    "views_28d": 131,
    "views_7d": 78,
    "seguidores_28d": 1,
@@ -321,30 +321,30 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 7001,
+   "views_total": 7019,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712867061273251078?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 402,
+     "views": 403,
      "likes": 35
     },
     {
      "titulo": "Você usa chaves todos os dias, mas já imaginou o que realmente acontece dentro de uma fech",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712457898051259669?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 171,
+     "views": 172,
      "likes": 12
     },
     {
      "titulo": "Você usa detergente todos os dias, mas sabe como ele realmente remove a gordura? Dentro de",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712041874717969685?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 341,
+     "views": 342,
      "likes": 34
     },
     {
      "titulo": "📱 SEU CELULAR SABE EXATAMENTE ONDE VOCÊ TOCA! 🤯⚡ Mas como um simples pedaço de vidro conse",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7711695128271801606?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 96,
+     "views": 97,
      "likes": 4
     },
     {
@@ -356,7 +356,7 @@
     {
      "titulo": "🧅 A CEBOLA TEM UMA ARMA QUÍMICA INVISÍVEL! 😱 Você corta uma cebola e, segundos depois, com",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7710993995479960839?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 129,
+     "views": 130,
      "likes": 4
     }
    ],
@@ -395,7 +395,7 @@
      "titulo": "Playwright para Leigos: Testes Automatizados do Zero",
      "url": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/",
      "alunos": null,
-     "nota": 4.9102454,
+     "nota": 4.910382,
      "avaliacoes": 22
     },
     {
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-24T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Codegen: o Playwright escreve o teste pra você",
-   "tipo": "short",
-   "id": "v6_3aohyng8",
-   "url": "https://studio.youtube.com/video/v6_3aohyng8/edit"
-  },
   {
    "quando": "2026-12-25T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
