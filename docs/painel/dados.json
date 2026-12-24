@@ -1,18 +1,14 @@
 {
- "atualizado": "23/12/2026 14:34",
+ "atualizado": "23/12/2026 23:55",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
    "views_total": 25239,
    "videos": 71,
-   "views_28d": 3758,
-   "views_7d": 68,
-   "seguidores_28d": 29,
+   "views_28d": 2534,
+   "views_7d": 61,
+   "seguidores_28d": 18,
    "dia": [
-    [
-     "2026-11-25",
-     1228
-    ],
     [
      "2026-11-26",
      1092
@@ -112,6 +108,10 @@
     [
      "2026-12-20",
      4
+    ],
+    [
+     "2026-12-21",
+     4
     ]
    ],
    "top": [
@@ -123,32 +123,32 @@
      "likes": 39
     },
     {
-     "titulo": "Como o detergente consegue remover a gordura? #Shorts",
-     "url": "https://youtu.be/XUB1NyKHRt0",
-     "views": 1044,
-     "retencao": 38,
-     "likes": 56
-    },
-    {
      "titulo": "Como uma chave consegue abrir uma fechadura? #Shorts",
      "url": "https://youtu.be/Kvl9tw1syYs",
-     "views": 1013,
-     "retencao": 50,
+     "views": 1014,
+     "retencao": 49,
      "likes": 41
     },
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 166,
-     "retencao": 55,
+     "views": 145,
+     "retencao": 58,
      "likes": 0
     },
     {
-     "titulo": "📱 Como a TELA do celular sabe ONDE você tocou? 🤯 #Shorts",
-     "url": "https://youtu.be/hordL_nqCMc",
-     "views": 166,
-     "retencao": 41,
-     "likes": 4
+     "titulo": "A Bauducco começou com um italiano que veio cobrar uma dívida | A Jogada que Mudou Tudo EP. 09",
+     "url": "https://youtu.be/SAxmPtxl-mE",
+     "views": 21,
+     "retencao": 38,
+     "likes": 1
+    },
+    {
+     "titulo": "A Cacau Show começou com uma encomenda impossível | A Jogada que Mudou Tudo EP. 08",
+     "url": "https://youtu.be/YkIz5RnrYAU",
+     "views": 20,
+     "retencao": 17,
+     "likes": 1
     }
    ],
    "nome": "Custo Oculto (YouTube)"
@@ -167,15 +167,11 @@
   "vini_qa": {
    "seguidores": 2,
    "views_total": 729,
-   "videos": 27,
-   "views_28d": 126,
-   "views_7d": 62,
-   "seguidores_28d": 0,
+   "videos": 28,
+   "views_28d": 131,
+   "views_7d": 78,
+   "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-11-25",
-     11
-    ],
     [
      "2026-11-26",
      6
@@ -275,22 +271,26 @@
     [
      "2026-12-20",
      7
+    ],
+    [
+     "2026-12-21",
+     16
     ]
    ],
    "top": [
     {
-     "titulo": "O básico de automação que todo QA júnior precisa",
-     "url": "https://youtu.be/DjLMS9PT03w",
-     "views": 25,
-     "retencao": 75,
-     "likes": 0
-    },
-    {
      "titulo": "O que é CI na prática (integração contínua)",
      "url": "https://youtu.be/gmAnIWOtXkk",
-     "views": 25,
+     "views": 29,
      "retencao": 66,
      "likes": 1
+    },
+    {
+     "titulo": "O básico de automação que todo QA júnior precisa",
+     "url": "https://youtu.be/DjLMS9PT03w",
+     "views": 21,
+     "retencao": 81,
+     "likes": 0
     },
     {
      "titulo": "Seletor frágil: o motivo nº 1 de teste quebrando à toa",
@@ -302,8 +302,8 @@
     {
      "titulo": "Seu primeiro teste automatizado",
      "url": "https://youtu.be/lyfD8rJ6F30",
-     "views": 14,
-     "retencao": 90,
+     "views": 16,
+     "retencao": 91,
      "likes": 0
     },
     {
@@ -321,12 +321,12 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 6998,
+   "views_total": 7001,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712867061273251078?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 401,
+     "views": 402,
      "likes": 35
     },
     {
@@ -379,7 +379,7 @@
    "pagantes": 0,
    "receita": "US$ 0",
    "nota": 5.0,
-   "avaliacoes": 55,
+   "avaliacoes": 56,
    "avaliacoes_sem_resposta": 3,
    "perguntas_sem_resposta": 0,
    "atualizado_em": "19/10/2026 14:20",
@@ -395,7 +395,7 @@
      "titulo": "Playwright para Leigos: Testes Automatizados do Zero",
      "url": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/",
      "alunos": null,
-     "nota": 4.9103174,
+     "nota": 4.9102454,
      "avaliacoes": 22
     },
     {
@@ -403,21 +403,12 @@
      "url": "https://www.udemy.com/course/vida-de-qa/",
      "alunos": null,
      "nota": 5.0,
-     "avaliacoes": 4
+     "avaliacoes": 5
     }
    ]
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-23T18:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Os 7 princípios do teste: você acerta as 3? (CTFL 4.0)",
-   "tipo": "short",
-   "id": "gKB5Br21ILg",
-   "url": "https://studio.youtube.com/video/gKB5Br21ILg/edit"
-  },
   {
    "quando": "2026-12-24T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
