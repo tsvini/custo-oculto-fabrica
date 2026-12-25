@@ -1,9 +1,9 @@
 {
- "atualizado": "24/12/2026 23:45",
+ "atualizado": "25/12/2026 14:23",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25247,
+   "views_total": 25260,
    "videos": 71,
    "views_28d": 1446,
    "views_7d": 52,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 2,
-   "views_total": 749,
-   "videos": 29,
+   "views_total": 769,
+   "videos": 30,
    "views_28d": 129,
    "views_7d": 82,
    "seguidores_28d": 1,
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-25T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "GitHub Actions explicado: evento, job e runner",
-   "tipo": "short",
-   "id": "yUZFQ13MFKI",
-   "url": "https://studio.youtube.com/video/yUZFQ13MFKI/edit"
-  },
   {
    "quando": "2026-12-25T18:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
