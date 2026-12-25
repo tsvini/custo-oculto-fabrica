@@ -1,18 +1,14 @@
 {
- "atualizado": "24/12/2026 14:26",
+ "atualizado": "24/12/2026 23:45",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
    "views_total": 25247,
    "videos": 71,
-   "views_28d": 2534,
-   "views_7d": 61,
-   "seguidores_28d": 18,
+   "views_28d": 1446,
+   "views_7d": 52,
+   "seguidores_28d": 10,
    "dia": [
-    [
-     "2026-11-26",
-     1092
-    ],
     [
      "2026-11-27",
      1044
@@ -107,48 +103,52 @@
     ],
     [
      "2026-12-20",
-     4
+     3
     ],
     [
      "2026-12-21",
      4
+    ],
+    [
+     "2026-12-22",
+     5
     ]
    ],
    "top": [
     {
      "titulo": "Como um bastão BRILHA sem bateria nem fogo? 🟢 #Shorts",
      "url": "https://youtu.be/BwyJ6oMJ7v4",
-     "views": 1101,
+     "views": 1102,
      "retencao": 43,
      "likes": 39
     },
     {
-     "titulo": "Como uma chave consegue abrir uma fechadura? #Shorts",
-     "url": "https://youtu.be/Kvl9tw1syYs",
-     "views": 1014,
-     "retencao": 49,
-     "likes": 41
-    },
-    {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 145,
-     "retencao": 58,
-     "likes": 0
+     "views": 99,
+     "retencao": 76,
+     "likes": -1
+    },
+    {
+     "titulo": "Como uma chave consegue abrir uma fechadura? #Shorts",
+     "url": "https://youtu.be/Kvl9tw1syYs",
+     "views": 29,
+     "retencao": 67,
+     "likes": 2
     },
     {
      "titulo": "A Bauducco começou com um italiano que veio cobrar uma dívida | A Jogada que Mudou Tudo EP. 09",
      "url": "https://youtu.be/SAxmPtxl-mE",
-     "views": 21,
+     "views": 19,
      "retencao": 38,
      "likes": 1
     },
     {
-     "titulo": "A Cacau Show começou com uma encomenda impossível | A Jogada que Mudou Tudo EP. 08",
-     "url": "https://youtu.be/YkIz5RnrYAU",
-     "views": 20,
-     "retencao": 17,
-     "likes": 1
+     "titulo": "A Colgate pagou US$ 1 bilhão pra sumir com essa marca #shorts",
+     "url": "https://youtu.be/dz3i8jILjBA",
+     "views": 19,
+     "retencao": 47,
+     "likes": 0
     }
    ],
    "nome": "Custo Oculto (YouTube)"
@@ -168,14 +168,10 @@
    "seguidores": 2,
    "views_total": 749,
    "videos": 29,
-   "views_28d": 131,
-   "views_7d": 78,
+   "views_28d": 129,
+   "views_7d": 82,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-11-26",
-     6
-    ],
     [
      "2026-11-27",
      8
@@ -275,6 +271,10 @@
     [
      "2026-12-21",
      16
+    ],
+    [
+     "2026-12-22",
+     4
     ]
    ],
    "top": [
@@ -286,18 +286,18 @@
      "likes": 1
     },
     {
-     "titulo": "O básico de automação que todo QA júnior precisa",
-     "url": "https://youtu.be/DjLMS9PT03w",
-     "views": 21,
-     "retencao": 81,
-     "likes": 0
-    },
-    {
      "titulo": "Seletor frágil: o motivo nº 1 de teste quebrando à toa",
      "url": "https://youtu.be/y6JTkjjRQOU",
      "views": 17,
      "retencao": 37,
      "likes": 1
+    },
+    {
+     "titulo": "O básico de automação que todo QA júnior precisa",
+     "url": "https://youtu.be/DjLMS9PT03w",
+     "views": 16,
+     "retencao": 72,
+     "likes": 0
     },
     {
      "titulo": "Seu primeiro teste automatizado",
