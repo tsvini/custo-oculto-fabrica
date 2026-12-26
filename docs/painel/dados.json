@@ -1,9 +1,9 @@
 {
- "atualizado": "25/12/2026 23:38",
+ "atualizado": "26/12/2026 13:39",
  "fontes": {
   "custo_oculto": {
    "seguidores": 117,
-   "views_total": 25260,
+   "views_total": 25265,
    "videos": 71,
    "views_28d": 410,
    "views_7d": 52,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 2,
-   "views_total": 769,
-   "videos": 31,
+   "views_total": 792,
+   "videos": 32,
    "views_28d": 140,
    "views_7d": 98,
    "seguidores_28d": 1,
@@ -321,7 +321,7 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 7025,
+   "views_total": 7026,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -338,7 +338,7 @@
     {
      "titulo": "Você usa detergente todos os dias, mas sabe como ele realmente remove a gordura? Dentro de",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7712041874717969685?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 343,
+     "views": 344,
      "likes": 34
     },
     {
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-26T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "PM, PO, dev e tech lead: quem faz o quê",
-   "tipo": "short",
-   "id": "PZO1Mtw14cA",
-   "url": "https://studio.youtube.com/video/PZO1Mtw14cA/edit"
-  },
   {
    "quando": "2026-12-27T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
