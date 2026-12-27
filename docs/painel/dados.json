@@ -1,9 +1,9 @@
 {
- "atualizado": "26/12/2026 22:54",
+ "atualizado": "27/12/2026 14:05",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25265,
+   "views_total": 25273,
    "videos": 71,
    "views_28d": 339,
    "views_7d": 59,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 2,
-   "views_total": 792,
-   "videos": 32,
+   "views_total": 828,
+   "videos": 33,
    "views_28d": 158,
    "views_7d": 108,
    "seguidores_28d": 1,
@@ -321,7 +321,7 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 7029,
+   "views_total": 7031,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-27T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Refinamento: chegue com perguntas",
-   "tipo": "short",
-   "id": "mJkzeUZEzXk",
-   "url": "https://studio.youtube.com/video/mJkzeUZEzXk/edit"
-  },
   {
    "quando": "2026-12-28T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
