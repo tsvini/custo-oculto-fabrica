@@ -1,18 +1,14 @@
 {
- "atualizado": "27/12/2026 14:05",
+ "atualizado": "27/12/2026 23:22",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
    "views_total": 25273,
    "videos": 71,
-   "views_28d": 339,
-   "views_7d": 59,
+   "views_28d": 305,
+   "views_7d": 50,
    "seguidores_28d": 0,
    "dia": [
-    [
-     "2026-11-29",
-     39
-    ],
     [
      "2026-11-30",
      49
@@ -112,22 +108,26 @@
     [
      "2026-12-24",
      13
+    ],
+    [
+     "2026-12-25",
+     5
     ]
    ],
    "top": [
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 95,
-     "retencao": 91,
+     "views": 99,
+     "retencao": 92,
      "likes": -1
     },
     {
      "titulo": "Como um bastão BRILHA sem bateria nem fogo? 🟢 #Shorts",
      "url": "https://youtu.be/BwyJ6oMJ7v4",
-     "views": 62,
-     "retencao": 37,
-     "likes": 2
+     "views": 38,
+     "retencao": 33,
+     "likes": 1
     },
     {
      "titulo": "A Colgate pagou US$ 1 bilhão pra sumir com essa marca #shorts",
@@ -139,7 +139,7 @@
     {
      "titulo": "A Bauducco começou com um italiano que veio cobrar uma dívida | A Jogada que Mudou Tudo EP. 09",
      "url": "https://youtu.be/SAxmPtxl-mE",
-     "views": 15,
+     "views": 14,
      "retencao": 33,
      "likes": 1
     },
@@ -168,14 +168,10 @@
    "seguidores": 2,
    "views_total": 828,
    "videos": 33,
-   "views_28d": 158,
-   "views_7d": 108,
+   "views_28d": 204,
+   "views_7d": 132,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-11-29",
-     3
-    ],
     [
      "2026-11-30",
      4
@@ -275,15 +271,40 @@
     [
      "2026-12-24",
      21
+    ],
+    [
+     "2026-12-25",
+     49
     ]
    ],
    "top": [
     {
      "titulo": "O que é CI na prática (integração contínua)",
      "url": "https://youtu.be/gmAnIWOtXkk",
-     "views": 32,
+     "views": 33,
      "retencao": 70,
      "likes": 1
+    },
+    {
+     "titulo": "Erro, defeito ou falha? 3 perguntas do CTFL 4.0",
+     "url": "https://youtu.be/64nht-X4Eww",
+     "views": 25,
+     "retencao": 19,
+     "likes": 0
+    },
+    {
+     "titulo": "Codegen: o Playwright escreve o teste pra você",
+     "url": "https://youtu.be/v6_3aohyng8",
+     "views": 19,
+     "retencao": 121,
+     "likes": 0
+    },
+    {
+     "titulo": "Os 7 princípios do teste: você acerta as 3? (CTFL 4.0)",
+     "url": "https://youtu.be/gKB5Br21ILg",
+     "views": 17,
+     "retencao": 54,
+     "likes": 0
     },
     {
      "titulo": "Seletor frágil: o motivo nº 1 de teste quebrando à toa",
@@ -291,27 +312,6 @@
      "views": 17,
      "retencao": 37,
      "likes": 1
-    },
-    {
-     "titulo": "Seu primeiro teste automatizado",
-     "url": "https://youtu.be/lyfD8rJ6F30",
-     "views": 16,
-     "retencao": 95,
-     "likes": 0
-    },
-    {
-     "titulo": "Codegen: o Playwright escreve o teste pra você",
-     "url": "https://youtu.be/v6_3aohyng8",
-     "views": 14,
-     "retencao": 156,
-     "likes": 0
-    },
-    {
-     "titulo": "Os 7 princípios do teste: você acerta as 3? (CTFL 4.0)",
-     "url": "https://youtu.be/gKB5Br21ILg",
-     "views": 13,
-     "retencao": 54,
-     "likes": 0
     }
    ],
    "nome": "Vini QA (YouTube)"
@@ -321,7 +321,7 @@
    "seguidores": 125,
    "curtidas": 994,
    "videos": 52,
-   "views_total": 7031,
+   "views_total": 7034,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -350,7 +350,7 @@
     {
      "titulo": "✏️ A BORRACHA NÃO FAZ O GRAFITE DESAPARECER! 🤯 Você usa uma borracha desde criança, mas pr",
      "url": "https://www.tiktok.com/@microverso.oficial/video/7711347176558955796?utm_campaign=tt4d_open_api&utm_source=sbawp5t69pv26symdj",
-     "views": 407,
+     "views": 408,
      "likes": 22
     },
     {
