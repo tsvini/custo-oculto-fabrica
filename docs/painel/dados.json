@@ -1,18 +1,14 @@
 {
- "atualizado": "29/12/2026 15:17",
+ "atualizado": "29/12/2026 23:59",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25289,
+   "views_total": 25295,
    "videos": 71,
-   "views_28d": 264,
-   "views_7d": 46,
+   "views_28d": 236,
+   "views_7d": 55,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-12-01",
-     40
-    ],
     [
      "2026-12-02",
      9
@@ -112,14 +108,18 @@
     [
      "2026-12-26",
      8
+    ],
+    [
+     "2026-12-27",
+     12
     ]
    ],
    "top": [
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 92,
-     "retencao": 94,
+     "views": 81,
+     "retencao": 96,
      "likes": -1
     },
     {
@@ -132,22 +132,22 @@
     {
      "titulo": "Como um bastão BRILHA sem bateria nem fogo? 🟢 #Shorts",
      "url": "https://youtu.be/BwyJ6oMJ7v4",
-     "views": 15,
-     "retencao": 40,
+     "views": 19,
+     "retencao": 54,
      "likes": 0
-    },
-    {
-     "titulo": "A Bauducco começou com um italiano que veio cobrar uma dívida | A Jogada que Mudou Tudo EP. 09",
-     "url": "https://youtu.be/SAxmPtxl-mE",
-     "views": 13,
-     "retencao": 33,
-     "likes": 1
     },
     {
      "titulo": "A Xerox inventou o futuro e deixou a Apple levar | O Custo de Ser Gigante EP. 11",
      "url": "https://youtu.be/BINMGZPYx1c",
      "views": 12,
      "retencao": 3,
+     "likes": 0
+    },
+    {
+     "titulo": "A loja virtual que o Magazine Luiza criou em 1992 — antes da internet dominar | EP. 03",
+     "url": "https://youtu.be/ClsF6r4QR2g",
+     "views": 9,
+     "retencao": 34,
      "likes": 0
     }
    ],
@@ -167,15 +167,11 @@
   "vini_qa": {
    "seguidores": 2,
    "views_total": 848,
-   "videos": 36,
-   "views_28d": 210,
-   "views_7d": 126,
+   "videos": 37,
+   "views_28d": 215,
+   "views_7d": 129,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-12-01",
-     5
-    ],
     [
      "2026-12-02",
      5
@@ -275,6 +271,10 @@
     [
      "2026-12-26",
      14
+    ],
+    [
+     "2026-12-27",
+     10
     ]
    ],
    "top": [
@@ -288,7 +288,7 @@
     {
      "titulo": "Erro, defeito ou falha? 3 perguntas do CTFL 4.0",
      "url": "https://youtu.be/64nht-X4Eww",
-     "views": 27,
+     "views": 24,
      "retencao": 19,
      "likes": 0
     },
@@ -319,7 +319,7 @@
   "tiktok": {
    "usuario": "MICROVERSO 🔬",
    "seguidores": 125,
-   "curtidas": 994,
+   "curtidas": 995,
    "videos": 52,
    "views_total": 7037,
    "top": [
@@ -395,7 +395,7 @@
      "titulo": "Playwright para Leigos: Testes Automatizados do Zero",
      "url": "https://www.udemy.com/course/playwright-para-leigos-testes-automatizados-do-zero/",
      "alunos": null,
-     "nota": 4.910382,
+     "nota": 4.910518,
      "avaliacoes": 22
     },
     {
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-29T19:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Cypress do zero: o que é teste automatizado e o seu primeiro arquivo de teste (aulas completas)",
-   "tipo": "short",
-   "id": "WfSf-7TCG-0",
-   "url": "https://studio.youtube.com/video/WfSf-7TCG-0/edit"
-  },
   {
    "quando": "2026-12-30T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
