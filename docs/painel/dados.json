@@ -1,9 +1,9 @@
 {
- "atualizado": "29/12/2026 23:59",
+ "atualizado": "30/12/2026 15:01",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25295,
+   "views_total": 25297,
    "videos": 71,
    "views_28d": 236,
    "views_7d": 55,
@@ -165,9 +165,9 @@
    "nome": "Hidden Cost (YouTube EN)"
   },
   "vini_qa": {
-   "seguidores": 2,
-   "views_total": 848,
-   "videos": 37,
+   "seguidores": 3,
+   "views_total": 863,
+   "videos": 38,
    "views_28d": 215,
    "views_7d": 129,
    "seguidores_28d": 1,
@@ -321,7 +321,7 @@
    "seguidores": 125,
    "curtidas": 995,
    "videos": 52,
-   "views_total": 7037,
+   "views_total": 7038,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -388,7 +388,7 @@
      "titulo": "Cypress para Leigos: Testes Automatizados do Zero ao CI/CD",
      "url": "https://www.udemy.com/course/cypress-para-leigos-testes-automatizados-do-zero/",
      "alunos": null,
-     "nota": 4.816831,
+     "nota": 4.817155,
      "avaliacoes": 29
     },
     {
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-30T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Onde os bugs se escondem",
-   "tipo": "short",
-   "id": "83Eb4G1JMr8",
-   "url": "https://studio.youtube.com/video/83Eb4G1JMr8/edit"
-  },
   {
    "quando": "2026-12-30T18:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
