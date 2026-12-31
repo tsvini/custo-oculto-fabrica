@@ -1,9 +1,9 @@
 {
- "atualizado": "31/12/2026 00:03",
+ "atualizado": "31/12/2026 15:10",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25297,
+   "views_total": 25299,
    "videos": 71,
    "views_28d": 231,
    "views_7d": 55,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 3,
-   "views_total": 870,
-   "videos": 39,
+   "views_total": 887,
+   "videos": 40,
    "views_28d": 220,
    "views_7d": 123,
    "seguidores_28d": 1,
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-31T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Action ou run? Os dois tipos de step",
-   "tipo": "short",
-   "id": "dQZZC-7HCoc",
-   "url": "https://studio.youtube.com/video/dQZZC-7HCoc/edit"
-  },
   {
    "quando": "2027-01-01T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
