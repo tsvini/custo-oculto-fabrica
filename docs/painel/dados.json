@@ -1,18 +1,14 @@
 {
- "atualizado": "30/12/2026 15:01",
+ "atualizado": "31/12/2026 00:03",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
    "views_total": 25297,
    "videos": 71,
-   "views_28d": 236,
+   "views_28d": 231,
    "views_7d": 55,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-12-02",
-     9
-    ],
     [
      "2026-12-03",
      13
@@ -112,14 +108,18 @@
     [
      "2026-12-27",
      12
+    ],
+    [
+     "2026-12-28",
+     4
     ]
    ],
    "top": [
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 81,
-     "retencao": 96,
+     "views": 78,
+     "retencao": 99,
      "likes": -1
     },
     {
@@ -132,7 +132,7 @@
     {
      "titulo": "Como um bastão BRILHA sem bateria nem fogo? 🟢 #Shorts",
      "url": "https://youtu.be/BwyJ6oMJ7v4",
-     "views": 19,
+     "views": 18,
      "retencao": 54,
      "likes": 0
     },
@@ -166,16 +166,12 @@
   },
   "vini_qa": {
    "seguidores": 3,
-   "views_total": 863,
-   "videos": 38,
-   "views_28d": 215,
-   "views_7d": 129,
+   "views_total": 870,
+   "videos": 39,
+   "views_28d": 220,
+   "views_7d": 123,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-12-02",
-     5
-    ],
     [
      "2026-12-03",
      3
@@ -275,6 +271,10 @@
     [
      "2026-12-27",
      10
+    ],
+    [
+     "2026-12-28",
+     10
     ]
    ],
    "top": [
@@ -318,10 +318,10 @@
   },
   "tiktok": {
    "usuario": "MICROVERSO 🔬",
-   "seguidores": 125,
+   "seguidores": 124,
    "curtidas": 995,
    "videos": 52,
-   "views_total": 7038,
+   "views_total": 7041,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2026-12-30T18:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Teste de confirmação ou de regressão? Muita gente confunde",
-   "tipo": "short",
-   "id": "reCIYGQG9_E",
-   "url": "https://studio.youtube.com/video/reCIYGQG9_E/edit"
-  },
   {
    "quando": "2026-12-31T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
