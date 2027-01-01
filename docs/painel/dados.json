@@ -1,9 +1,9 @@
 {
- "atualizado": "01/01/2027 00:14",
+ "atualizado": "01/01/2027 15:31",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25299,
+   "views_total": 25315,
    "videos": 71,
    "views_28d": 226,
    "views_7d": 58,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 3,
-   "views_total": 887,
-   "videos": 40,
+   "views_total": 901,
+   "videos": 41,
    "views_28d": 239,
    "views_7d": 141,
    "seguidores_28d": 1,
@@ -321,7 +321,7 @@
    "seguidores": 124,
    "curtidas": 995,
    "videos": 52,
-   "views_total": 7042,
+   "views_total": 7043,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2027-01-01T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Vida de QA 2: a IA que inventou uma política",
-   "tipo": "short",
-   "id": "z1DGjmtrk5Q",
-   "url": "https://studio.youtube.com/video/z1DGjmtrk5Q/edit"
-  },
   {
    "quando": "2027-01-01T18:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
