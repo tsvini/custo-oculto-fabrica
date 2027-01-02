@@ -1,9 +1,9 @@
 {
- "atualizado": "01/01/2027 23:55",
+ "atualizado": "02/01/2027 14:05",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
-   "views_total": 25315,
+   "views_total": 25318,
    "videos": 71,
    "views_28d": 216,
    "views_7d": 52,
@@ -166,8 +166,8 @@
   },
   "vini_qa": {
    "seguidores": 3,
-   "views_total": 901,
-   "videos": 42,
+   "views_total": 905,
+   "videos": 43,
    "views_28d": 254,
    "views_7d": 139,
    "seguidores_28d": 2,
@@ -321,7 +321,7 @@
    "seguidores": 124,
    "curtidas": 995,
    "videos": 52,
-   "views_total": 7044,
+   "views_total": 7045,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2027-01-02T12:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "A câmera que caça bugs",
-   "tipo": "short",
-   "id": "gWwTk1el6JU",
-   "url": "https://studio.youtube.com/video/gWwTk1el6JU/edit"
-  },
   {
    "quando": "2027-01-03T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
