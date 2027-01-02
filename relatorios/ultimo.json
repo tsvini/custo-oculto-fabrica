@@ -1,5 +1,5 @@
 {
- "data": "2027-01-01",
+ "data": "2027-01-02",
  "por_formato_12m": [
   {
    "creatorContentType": "creatorContentTypeUnspecified",
@@ -9,13 +9,13 @@
   },
   {
    "creatorContentType": "shorts",
-   "views": 25157,
+   "views": 25158,
    "estimatedMinutesWatched": 10107,
    "subscribersGained": 132
   },
   {
    "creatorContentType": "videoOnDemand",
-   "views": 157,
+   "views": 158,
    "estimatedMinutesWatched": 378,
    "subscribersGained": 1
   }
@@ -29,24 +29,18 @@
   },
   {
    "creatorContentType": "shorts",
-   "views": 36,
-   "estimatedMinutesWatched": 9,
+   "views": 32,
+   "estimatedMinutesWatched": 7,
    "subscribersGained": 0
   },
   {
    "creatorContentType": "videoOnDemand",
-   "views": 1,
+   "views": 2,
    "estimatedMinutesWatched": 0,
    "subscribersGained": 0
   }
  ],
  "dia_a_dia_28d": [
-  {
-   "day": "2026-12-04",
-   "views": 12,
-   "estimatedMinutesWatched": 1,
-   "subscribersGained": 0
-  },
   {
    "day": "2026-12-05",
    "views": 4,
@@ -196,13 +190,19 @@
    "views": 8,
    "estimatedMinutesWatched": 1,
    "subscribersGained": 0
+  },
+  {
+   "day": "2026-12-30",
+   "views": 2,
+   "estimatedMinutesWatched": 0,
+   "subscribersGained": 0
   }
  ],
  "origem_28d": [
   {
    "insightTrafficSourceType": "YT_SEARCH",
-   "views": 213,
-   "estimatedMinutesWatched": 54
+   "views": 203,
+   "estimatedMinutesWatched": 53
   },
   {
    "insightTrafficSourceType": "SHORTS",
@@ -263,12 +263,12 @@
  "videos_28d": [
   {
    "video": "NiQ_aBHYmAo",
-   "views": 78,
-   "estimatedMinutesWatched": 27,
+   "views": 75,
+   "estimatedMinutesWatched": 26,
    "averageViewDuration": 56,
-   "averageViewPercentage": 92.29,
+   "averageViewPercentage": 92.13,
    "subscribersGained": 0,
-   "likes": -1,
+   "likes": 0,
    "comments": 0,
    "shares": 1
   },
@@ -285,10 +285,10 @@
   },
   {
    "video": "dz3i8jILjBA",
-   "views": 16,
+   "views": 14,
    "estimatedMinutesWatched": 2,
-   "averageViewDuration": 29,
-   "averageViewPercentage": 63.94,
+   "averageViewDuration": 34,
+   "averageViewPercentage": 75.58,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -307,7 +307,7 @@
   },
   {
    "video": "ClsF6r4QR2g",
-   "views": 9,
+   "views": 8,
    "estimatedMinutesWatched": 1,
    "averageViewDuration": 36,
    "averageViewPercentage": 33.86,
@@ -339,8 +339,19 @@
    "shares": 0
   },
   {
-   "video": "KwwgU40ljtE",
+   "video": "tvcOdzJZ3ZI",
    "views": 7,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 19.66,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  {
+   "video": "KwwgU40ljtE",
+   "views": 6,
    "estimatedMinutesWatched": 2,
    "averageViewDuration": 76,
    "averageViewPercentage": 186.53,
@@ -351,34 +362,12 @@
   },
   {
    "video": "ISnXOgL8j5k",
-   "views": 6,
-   "estimatedMinutesWatched": 0,
-   "averageViewDuration": 6,
-   "averageViewPercentage": 10.56,
-   "subscribersGained": 0,
-   "likes": -3,
-   "comments": 0,
-   "shares": 0
-  },
-  {
-   "video": "tvcOdzJZ3ZI",
-   "views": 6,
-   "estimatedMinutesWatched": 0,
-   "averageViewDuration": 15,
-   "averageViewPercentage": 19.66,
-   "subscribersGained": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0
-  },
-  {
-   "video": "SAxmPtxl-mE",
    "views": 5,
-   "estimatedMinutesWatched": 2,
-   "averageViewDuration": 30,
-   "averageViewPercentage": 39.38,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 4,
+   "averageViewPercentage": 7.42,
    "subscribersGained": 0,
-   "likes": 1,
+   "likes": -2,
    "comments": 0,
    "shares": 0
   },
@@ -390,6 +379,17 @@
    "averageViewPercentage": 50.080000000000005,
    "subscribersGained": 0,
    "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  {
+   "video": "SAxmPtxl-mE",
+   "views": 4,
+   "estimatedMinutesWatched": 2,
+   "averageViewDuration": 30,
+   "averageViewPercentage": 39.38,
+   "subscribersGained": 0,
+   "likes": 1,
    "comments": 0,
    "shares": 0
   },
@@ -434,17 +434,6 @@
    "averageViewPercentage": 58.82000000000001,
    "subscribersGained": 0,
    "likes": 0,
-   "comments": 0,
-   "shares": 0
-  },
-  {
-   "video": "FuuRBCl6ozY",
-   "views": 3,
-   "estimatedMinutesWatched": 0,
-   "averageViewDuration": 4,
-   "averageViewPercentage": 10.25,
-   "subscribersGained": 0,
-   "likes": 1,
    "comments": 0,
    "shares": 0
   },
@@ -581,13 +570,24 @@
    "shares": 0
   },
   {
-   "video": "9awKfkEdKH4",
+   "video": "4WuKNxpR188",
    "views": 1,
    "estimatedMinutesWatched": 0,
    "averageViewDuration": 0,
    "averageViewPercentage": 0,
    "subscribersGained": 0,
    "likes": 0,
+   "comments": 0,
+   "shares": 0
+  },
+  {
+   "video": "FuuRBCl6ozY",
+   "views": 1,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 4,
+   "averageViewPercentage": 10.25,
+   "subscribersGained": 0,
+   "likes": 1,
    "comments": 0,
    "shares": 0
   },
@@ -1947,7 +1947,7 @@
   }
  },
  "canal": {
-  "viewCount": "25315",
+  "viewCount": "25316",
   "subscriberCount": "118",
   "hiddenSubscriberCount": false,
   "videoCount": "71"
@@ -1982,7 +1982,7 @@
    "duracao": "PT2M33S",
    "status": "public",
    "agendado": null,
-   "views": 1444,
+   "views": 1445,
    "likes": 68,
    "comentarios": 2
   },
@@ -2037,7 +2037,7 @@
    "duracao": "PT1M25S",
    "status": "public",
    "agendado": null,
-   "views": 1114,
+   "views": 1115,
    "likes": 39,
    "comentarios": 0
   },
@@ -2400,7 +2400,7 @@
    "duracao": "PT1M18S",
    "status": "public",
    "agendado": null,
-   "views": 77,
+   "views": 78,
    "likes": 4,
    "comentarios": 0
   },
