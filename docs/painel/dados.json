@@ -1,18 +1,14 @@
 {
- "atualizado": "01/01/2027 15:31",
+ "atualizado": "01/01/2027 23:55",
  "fontes": {
   "custo_oculto": {
    "seguidores": 118,
    "views_total": 25315,
    "videos": 71,
-   "views_28d": 226,
-   "views_7d": 58,
+   "views_28d": 216,
+   "views_7d": 52,
    "seguidores_28d": 1,
    "dia": [
-    [
-     "2026-12-04",
-     12
-    ],
     [
      "2026-12-05",
      4
@@ -112,15 +108,19 @@
     [
      "2026-12-29",
      8
+    ],
+    [
+     "2026-12-30",
+     2
     ]
    ],
    "top": [
     {
      "titulo": "O segredo de 1 mm que faz uma BIC escrever 3 KM 😱 #Shorts",
      "url": "https://youtu.be/NiQ_aBHYmAo",
-     "views": 78,
+     "views": 75,
      "retencao": 92,
-     "likes": -1
+     "likes": 0
     },
     {
      "titulo": "Como um bastão BRILHA sem bateria nem fogo? 🟢 #Shorts",
@@ -132,8 +132,8 @@
     {
      "titulo": "A Colgate pagou US$ 1 bilhão pra sumir com essa marca #shorts",
      "url": "https://youtu.be/dz3i8jILjBA",
-     "views": 16,
-     "retencao": 64,
+     "views": 14,
+     "retencao": 76,
      "likes": 0
     },
     {
@@ -146,7 +146,7 @@
     {
      "titulo": "A loja virtual que o Magazine Luiza criou em 1992 — antes da internet dominar | EP. 03",
      "url": "https://youtu.be/ClsF6r4QR2g",
-     "views": 9,
+     "views": 8,
      "retencao": 34,
      "likes": 0
     }
@@ -167,15 +167,11 @@
   "vini_qa": {
    "seguidores": 3,
    "views_total": 901,
-   "videos": 41,
-   "views_28d": 239,
-   "views_7d": 141,
-   "seguidores_28d": 1,
+   "videos": 42,
+   "views_28d": 254,
+   "views_7d": 139,
+   "seguidores_28d": 2,
    "dia": [
-    [
-     "2026-12-04",
-     2
-    ],
     [
      "2026-12-05",
      2
@@ -275,6 +271,10 @@
     [
      "2026-12-29",
      22
+    ],
+    [
+     "2026-12-30",
+     17
     ]
    ],
    "top": [
@@ -288,7 +288,7 @@
     {
      "titulo": "Erro, defeito ou falha? 3 perguntas do CTFL 4.0",
      "url": "https://youtu.be/64nht-X4Eww",
-     "views": 24,
+     "views": 25,
      "retencao": 19,
      "likes": 0
     },
@@ -321,7 +321,7 @@
    "seguidores": 124,
    "curtidas": 995,
    "videos": 52,
-   "views_total": 7043,
+   "views_total": 7044,
    "top": [
     {
      "titulo": "Como um bastão brilha sem bateria nem fogo? 🟢  O segredo está numa reação química escondid",
@@ -409,15 +409,6 @@
   }
  },
  "agenda": [
-  {
-   "quando": "2027-01-01T18:00:00-03:00",
-   "plataforma": "Vini QA (YouTube)",
-   "chave": "vini_qa",
-   "titulo": "Funcional ou não funcional? 3 perguntas do CTFL 4.0",
-   "tipo": "short",
-   "id": "OyaFSopG9rw",
-   "url": "https://studio.youtube.com/video/OyaFSopG9rw/edit"
-  },
   {
    "quando": "2027-01-02T12:00:00-03:00",
    "plataforma": "Vini QA (YouTube)",
